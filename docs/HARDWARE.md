@@ -242,7 +242,7 @@ Rückfall bei negativer Antwort: Newhaven NHD-6.8 mit Adapterplatine nach Anhang
 | --- | --- | --- |
 | O5 | Ist A11 noch eingebaut? | DI5 nur loggen |
 | O6 | Wahrheitstabelle Dach, Pegel aller Ein-/Ausgänge | aus Messmodus |
-| O7 | Kennlinien G817, G249, G120, G126, Heizungs-Sollwert | `TODO_MEASURE` |
+| O7 | Kennlinien G817, G249, G120, G126, Heizungs-Sollwert. Startwerte: Fremdmessung Pozzi (Q, ein Fahrzeug): `reference/Fremdmessung_Pozzi_2026-12.md` | `TODO_MEASURE` |
 | O8 | D+ an T32b/29? | nur loggen |
 | O10 | MQTT über Access Point des Cerbo | Rückfall Switch |
 | O14 | Geschwindigkeitssignal | Flankenzähler SM-I-009 (gelöst, am Fahrzeug bestätigen) |
@@ -275,5 +275,5 @@ Touch-Stecker (6-pol., 1,0 mm, Molex 52271-0679): 1 VDD (3,3 V dauernd), 2 GND, 
 
 Layout: 4 Lagen, impedanzkontrolliert, durchgehende Massefläche, DSI-Paare 100 Ω differenziell, längengleich, unter 5 cm, Boost-Treiber räumlich getrennt.
 | O21 | Kühlbox: Elektronik-Typ, Pegel T32b/9 und /10, G817-Kennlinie, Sollbereich und Hysterese | nur Simulation; `docs/KUEHLBOX.md` |
-| O22 | Ausgangsart K1–K4 (+12 V, Masse, Open-Drain, potentialfreier Kontakt) | `drive: TODO_MEASURE`, Kanal schaltet nicht |
-| O23 | Heizungs-Sollwert: zehn Stufen am T2p messen, Regelrichtung, Leiter-Entwurf | Leiter stromlos, Pos. 16/17 nicht bestellen |
+| O22 | Ausgangsart K1–K4 (+12 V, Masse, Open-Drain, potentialfreier Kontakt). Kühlbox: Hinweis auf High-Side +12 V, ca. 0,3 mA aus Fremdmessung Pozzi | `drive: TODO_MEASURE`, Kanal schaltet nicht |
+| O23 | Heizungs-Sollwert: zehn Stufen am T2p messen, Regelrichtung, Leiter-Entwurf. Fremdmessung Pozzi: Quelle ca. 4,9 V über 2,06 kΩ, Stufen 1/4/5/10 | Leiter stromlos, Pos. 16/17 nicht bestellen |
