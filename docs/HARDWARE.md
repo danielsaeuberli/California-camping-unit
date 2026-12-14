@@ -24,6 +24,7 @@ Ein ESP32-P4 übernimmt Regelung, Anzeige und Victron-Anbindung. Pi 5, XIAO ESP3
 - Keine eigene Platine für die Anzeige, sofern Viewe die Versorgung und das Abschalten der Hintergrundbeleuchtung ohne Zusatzleitungen löst. FPC1 führt nur 3,3 V; das Viewe-BSP schaltet die Hintergrundbeleuchtung über GPIO23 und den LCD-Reset über GPIO22, beide nicht auf FPC1 (O15).
 - Dimmen ist nicht nötig (Entscheid Daniel 2.11.2026). Nötig ist nur Ein/Aus der Hintergrundbeleuchtung (Ruhestrom O19, Blendung nachts).
 - Rückfall, falls Viewe den 2-Lane-Betrieb nicht bestätigt: Newhaven NHD-6.8 mit eigener Adapterplatine (Anhang A) oder Waveshare 7,9" (207,8 × 69,8 mm, grössere Frontblende).
+- Rückfall 2, falls der Bauraum für 181 mm Aussenbreite nicht reicht (Messung B1, max. 18 cm): EastRising ER-TFT062-1, 6,2" 360 × 960, Aussenmass 156 × 59,9 mm, mit RGB-Schnittstelle und Adapter (Anhang B).
 - Die Oberfläche wird in LVGL neu gebaut; die React-Oberfläche entfällt. Fernzugriff nur über eine einfache Weboberfläche auf dem P4.
 - **Ruhestrom:** Ziel bleibt geparkt mit aktiver Regelung unter 1 W. Der P4 mit dauernd aktivem WLAN liegt ohne Stromsparmodus darüber. Light Sleep des P4 und Modem Sleep des C6 sind dafür Pflicht. Auf dem Prüfstand messen, bevor der Einbau festgelegt wird.
 
@@ -239,7 +240,7 @@ Erste Anfrage gesendet (Bestellnummer mit Touch, 2 Lanes, FPC, Hintergrundbeleuc
 6. Passt das FPC direkt auf FPC1 oder braucht es ein Zwischenkabel; Datenblatt und Zeichnung mit FPC-Belegung
 7. Preis und Lieferzeit
 
-Rückfall bei negativer Antwort: Newhaven NHD-6.8 mit Adapterplatine nach Anhang A.
+Rückfall bei negativer Antwort: Newhaven NHD-6.8 mit Adapterplatine nach Anhang A. Ist der Bauraum für 181 mm zu schmal: EastRising ER-TFT062-1 nach Anhang B.
 
 ## 7. Vor dem Einbau messen (Daniel)
 
@@ -295,3 +296,24 @@ Layout: 4 Lagen, impedanzkontrolliert, durchgehende Massefläche, DSI-Paare 100 
 | O21 | Kühlbox: Elektronik-Typ, Pegel T32b/9 und /10, G817-Kennlinie, Sollbereich und Hysterese | nur Simulation; `docs/KUEHLBOX.md` |
 | O22 | Ausgangsart K1–K4 (+12 V, Masse, Open-Drain, potentialfreier Kontakt) | `drive: TODO_MEASURE`, Kanal schaltet nicht |
 | O23 | Heizungs-Sollwert: zehn Stufen am T2p messen, Regelrichtung, Leiter-Entwurf | Leiter stromlos, Pos. 16/17 nicht bestellen |
+
+## Anhang B: Rückfall 2 – schmaleres Display EastRising ER-TFT062-1
+
+Nur falls der Bauraum hinter dem E153-Ausschnitt die 181 mm Aussenbreite des 6,8" nicht zulässt (Messung B1). Recherche 2. November 2026: Kein Hersteller (Viewe, Newhaven, DisplayMan, Wisecoco, Raystar) bietet ein Balken-Display mit MIPI DSI unter 6,8" an. Das einzige kleinere Display im gleichen Seitenverhältnis 3:8 ist dieses.
+
+| Merkmal | Wert | Herkunft |
+| --- | --- | --- |
+| Modell | EastRising (BuyDisplay) ER-TFT062-1 | Händlerseite, Inhalt nur aus Suchergebnissen (Seite gesperrt) |
+| Grösse, Auflösung | 6,2", 360 × 960, IPS | dito |
+| Aussenmass | 156 × 59,9 × 2,3 mm (statt 181 × 66,6 mm) | dito |
+| Treiber, Schnittstelle | GC9503V; paralleles RGB, Initialisierung über SPI | dito |
+| Touch | kapazitiv, optional; Controller und INT ungeprüft | dito |
+| Helligkeit, Temperaturbereich | ungeprüft | Datenblatt anfordern |
+
+**Folgen, falls gewählt:**
+- Paralleles RGB braucht ca. 20 GPIOs (RGB565 + PCLK, HSYNC, VSYNC, DE) plus SPI für die Initialisierung. Neben den ca. 14 Pins aus 4.4 reicht der Header des ESP32-P4-Pi-VIEWE dafür nicht. Nötig ist eine Adapterplatine, z. B. mit I²C-Port-Expander für H1–H4 und Summer.
+- Der Rechner bleibt; Display-Treiber hinter `display_t` (SPEC Kapitel 3), Logik unverändert.
+- Die Oberfläche wird von 1280 × 480 auf 960 × 360 skaliert (Faktor 0,75). Schriften neu erzeugen (`tools/gen_fonts.sh`), Layout prüfen.
+- Vor einer Bestellung: Datenblatt mit Pinbelegung, Touch-Controller mit INT, Helligkeit und Temperaturbereich beim Hersteller bestätigen lassen.
+
+Verworfen: Waveshare 6,25" DSI (720 × 1560, ca. 159 × 75 mm; Seitenverhältnis 2,2:1, Treiber nur für Raspberry Pi, ursprüngliche Version abgekündigt), CDTech 5,8" 800 × 320 (TN-Panel), Balken-Displays 480 × 128 (zu wenig Auflösung).
