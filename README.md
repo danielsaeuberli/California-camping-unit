@@ -11,6 +11,23 @@ https://danielsaeuberli.github.io/California-camping-unit/v1/
 
 Start with `CLAUDE.md`, `docs/SOFTWARE_SPEC.md`, `docs/HARDWARE.md`. Open work: `docs/TODO.md`.
 
+## Open measurements on the vehicle
+
+Nothing switches in the real profile until these are measured. Details and blank fields:
+[`docs/MESSBLATT.md`](docs/MESSBLATT.md). Pins: T32b = 32-pin, T6ap = 6-pin, T2p = 2-pin at the E153.
+
+| Function | Pins | Still missing |
+| --- | --- | --- |
+| Fridge | T32b/10, /9, /7–8 | Demand output level and current (off, on, cooling); diagnostic line D; G817 curve (3+ points); switching temperatures per level |
+| Heater | T2p, T6ap/2–3 | Setpoint resistance for all ten levels; which pin is S+ and which the operating indication; S+ current; temperature per level |
+| Roof | T32b/11, /12, /14, /15 | Command level and polarity; feedback truth table in all four states; pump run-on time |
+| Vehicle | T32b/3, /27–30, T6ap/4 | Speed pulses per km; 86s, D+, 15a; which 58d line is fitted |
+| Tanks, sensors | T32b/16–21, /25–26 | G120 per level, G126 switching direction, G249 curve, shunt N162 value and sign |
+
+Most of this has to be measured with the original E153 plugged in and running. That needs a
+Y-cable / breakout adapter for T32b, T6ap and T2p, which is not available yet.
+Measurements from other T6 Californias (MY 2016–2019) are welcome, with vehicle and method.
+
 ## Build
 
 Host (macOS/Linux) needs CMake ≥ 3.20, Ninja, a C compiler, Python 3 and SDL2
