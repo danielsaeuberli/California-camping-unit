@@ -5,6 +5,29 @@ Widerstände am elektrisch getrennten Bauteil messen. Spannungen immer mit Bezug
 
 Kopf je Messung: Datum · Fahrzeug (FIN-Ende, MJ, PR-Codes) · Messgerät · Umgebungstemperatur · Original-E153 angeschlossen ja/nein.
 
+## Übersicht: was noch fehlt (Stand 19.12.2026)
+
+Ohne diese Werte bleibt der jeweilige Teil im echten Profil `TODO_MEASURE` und schaltet nicht.
+Reihenfolge = Priorität. Fast alles muss **mit eingestecktem, laufendem Original-E153** gemessen
+werden. Dafür fehlt noch ein **Y-Kabel/Breakout-Adapter für T32b, T6ap und T2p** (alle Leitungen
+durchgeschleift, Messpunkte zugänglich). Ein fertiges Kabel ist angeboten, aber teuer; Alternative:
+selbst bauen, sobald die VW-Teilenummern der Gehäuse und Kontakte bekannt sind.
+
+| Prio | Funktion | Pins | Fehlt | Profilwert |
+| --- | --- | --- | --- | --- |
+| 1 | Kühlbox-Ausgang | T32b/10 gegen /31 | Pegel aus / ein ohne Bedarf / Kühlung, Steuerstrom, Abschaltübergang | `outputs.fridge.drive` |
+| 1 | Heizung S+ / Anzeige | T6ap/2, /3 | Welcher Pin ist S+; Pegel aus, Start, Heizen, Nachlauf; Strom auf S+ | `outputs.heater.drive` |
+| 1 | Heizungs-Sollwert | T2p/1–2 | Widerstand aller zehn Stufen, Regelrichtung, Temperatur je Stufe | `heater.level_ohm`, `level_bits`, `level_to_c` |
+| 2 | Dachbefehl | T32b/11, /12 | Pegel und Polarität beim Öffnen und Schliessen | `outputs.roof_a/b.*` |
+| 2 | Dachrückmeldung | T32b/14, /15 | Wahrheitstabelle zu / öffnet / offen / schliesst; Pumpen-Nachlauf | `roof.truth_table`, `pump_afterrun_s` |
+| 3 | Kühlbox-Fühler, Thermostat | T32b/7–8 | G817 bei mind. 3 Temperaturen; Ein-/Ausschalttemperatur je Stufe 1–7 | `curves.g817`, `fridge.*` |
+| 3 | Kühlbox-Diagnose | T32b/9 | Pegel, Polarität, Rohaufzeichnung Start/Stopp/Fehler | `fridge.diag_polarity` |
+| 3 | Tanks, Aussenfühler | T32b/16–21 | G120 je Stufe, G126 Schaltrichtung, G249 Kennlinie | `curves.g120_steps_ohm`, `g126_full_below_ohm`, `g249` |
+| 4 | Geschwindigkeit | T32b/3 | Pulse pro km bzw. Frequenz | `speed.moving_min_edges` |
+| 4 | Fahrzeugsignale | T32b/27–30, T6ap/4 | 86s, D+ (O8), 15a; welche 58d-Leitung belegt ist | – |
+| 4 | Energie | T32b/22, /25–26, /32 | Status A11 (O5), Shunt N162 Wert und Vorzeichen, Abfall über SH21 | – |
+| – | ohne Pin | – | Typenschilder Kühlbox/Kompressor/Elektronik/Heizung, Bauraum B1, Victron Mindest-Eingangsstrom | `victron.current_limit_a.min` |
+
 ## 1. Kühlbox (siehe `docs/KUEHLBOX.md`)
 
 | Messpunkt | Zustand / Messung | Zu protokollieren | Wert | Datum |

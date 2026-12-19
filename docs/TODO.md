@@ -9,7 +9,7 @@
 | M3 | Gerät: Board, Display, Touch, Hintergrundbeleuchtung | wartet auf Hardware und Viewe-Antwort (O15, O16) |
 | M4 | Treiber SM-I-009, SM-H-001, Sollwertleiter; Cerbo-MQTT | wartet auf Hardware auf dem Tisch |
 | M5 | Messmodus, SD-Logger, Kalibrier-Assistent, Webui | offen |
-| M6 | (Daniel) Messungen am Fahrzeug → `docs/MESSBLATT.md` | offen |
+| M6 | (Daniel) Messungen am Fahrzeug → `docs/MESSBLATT.md` (Übersicht oben; Y-Kabel/Breakout fehlt noch) | offen |
 | M7 | Betriebszustände, Light Sleep, Unterspannung, Ruhestrom | offen |
 | M8 | Schaltfunktionen freigeben (Heizung, Kühlbox, Dach) | erst nach M6 |
 | M9 | OTA, Ereignislog, Feinschliff | offen |
