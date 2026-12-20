@@ -1,79 +1,79 @@
-# Cali Camping Unit – Software-Spezifikation
+# Cali Camping Unit – Software Specification
 
-Version 2.2 | 1. November 2026 | Fahrzeug: VW T6 California 2.0 TDI 4Motion, MJ 2018, Campingausrüstung A8L/A8R
+Version 2.2 | 1 November 2026 | Vehicle: VW T6 California 2.0 TDI 4Motion, model year 2018, camping equipment A8L/A8R
 
-Version 2.2 (M2): MultiPlus-Umschaltung wieder im Umfang (5.1, Entscheid Daniel 1.11.2026), alle Seiten der Weboberfläche im Simulator, Tag/Nacht (9).
+Version 2.2 (M2): MultiPlus switching back in scope (5.1, decision by Daniel, 1 November 2026), all pages of the web interface in the simulator, day/night (9).
 
-Version 2.1 (Umsetzung M1): Dach per Antippen mit STOPP (7.1, S3), Kühlbox nach Evidenz getrennt (7.2, `docs/KUEHLBOX.md`), Ausgangsart je Kanal und Freigabe je Funktion im Profil (6), Heizungs-Sollwert nach Quellenwert/Schätzung getrennt (7.3), Vorlage der Oberfläche ist die aktuelle Weboberfläche aus v1 (9), Lichtmaschinen-Leistung gelesen (5).
+Version 2.1 (implementation M1): roof by tap with STOP (7.1, S3), fridge separated by evidence (7.2, `docs/FRIDGE.md`), output type per channel and release per function in the profile (6), heater setpoint separated by source value/estimate (7.3), the template for the user interface is the current web interface from v1 (9), alternator power read (5).
 
-Ersetzt Version 1.0 (Raspberry Pi 5, Python, React, Wake-MCU). Neu: eine Firmware auf einem ESP32-P4 in C mit ESP-IDF, Oberfläche in LVGL. Fachlogik, Sicherheitsregeln, Messmodus und Oberflächenkonzept bleiben inhaltlich gleich.
+Replaces version 1.0 (Raspberry Pi 5, Python, React, wake MCU). New: one firmware on an ESP32-P4 in C with ESP-IDF, user interface in LVGL. Domain logic, safety rules, measuring mode and user interface concept remain the same in content.
 
-Hardware: `docs/HARDWARE.md` (= `HARDWARE_v2_0.md`, Version 2.1). Pinbelegung und Kalibrierwerte: `profiles/t6-california-a8l-2018.json`.
-
----
-
-## 1. Umfang
-
-Die Unit ersetzt das Bedienteil E153. Die Original-Steuergeräte bleiben im Fahrzeug und werden nur angesteuert:
-
-| Gerät | VW-Bezeichnung | Was die Unit tut |
-| --- | --- | --- |
-| Dachhydraulik | J768 | Fahranforderung AUF/ZU (K1/K2), Rückmeldungen lesen |
-| Kühlbox | J698 / J1029 (Kompressor-Elektronik unbestätigt, Hypothese Secop BD35F) | Kühlanforderung (K3), Thermostat auf G817, Diagnose T32b/9 aufzeichnen (`docs/KUEHLBOX.md`) |
-| Standheizung | J604, Eberspächer Airtronic | Ein/Aus über S+ (K4), Sollwert über Widerstandsleiter (H1–H4), Betriebsanzeige lesen |
-| Tanks | G120 Frisch, G126 Abwasser | Stufen anzeigen |
-| Temperaturfühler | G817 Kühlbox, G249 aussen | anzeigen |
-| Victron | Cerbo GX, MultiPlus Compact 12/1600/70-16 | Batterie, Laden, 230 V anzeigen; MultiPlus-Modus und Landstrom-Begrenzung umschalten (5.1) |
-| Fahrzeug | 15a, 86s, D+, 58d, Geschwindigkeit | Betriebszustände, Fahrsperre, Nachtmodus |
-
-**Nicht im Umfang v2:** CAN/LIN zum Fahrzeug, Zugriff aus dem Internet, Schreiben auf den Cerbo ausser MultiPlus-Modus und Landstrom-Begrenzung (5.1), Licht-Dimmer, Batterie-Management.
+Hardware: `docs/HARDWARE.md` (= `HARDWARE_v2_0.md`, version 2.1). Pin assignment and calibration values: `profiles/t6-california-a8l-2018.json`.
 
 ---
 
-## 2. Plattform
+## 1. Scope
 
-### 2.1 Hardware (Kurzfassung)
+The unit replaces the control panel E153. The original control units remain in the vehicle and are only controlled:
 
-| Teil | Modell | Anbindung |
+| Device | VW designation | What the unit does |
 | --- | --- | --- |
-| Rechner | Viewe ESP32-P4-Pi-VIEWE (ESP32-P4 + ESP32-C6) | – |
-| Anzeige | Viewe 6,8" 480 × 1280, MIPI DSI 2 Lanes, CTP | DSI über FPC; Touch I²C 1 + INT über FPC |
-| Ausgänge, Analog | Sequent SM-H-001 | I²C 0 |
-| Digitaleingänge | Sequent SM-I-009, Adresse 0x27 | I²C 0 |
-| Heizungs-Sollwert | 4-fach-Relaismodul H1–H4 | 4 GPIO |
-| Summer | aktiv, über Transistor | 1 GPIO |
-| Victron | Cerbo GX | WLAN (C6) am Access Point des Cerbo, MQTT |
-| Service | Router im Camper | Ethernet des Boards |
+| Roof hydraulics | J768 | Movement request OPEN/CLOSE (K1/K2), read feedback signals |
+| Fridge | J698 / J1029 (compressor electronics unconfirmed, hypothesis Secop BD35F) | Cooling request (K3), thermostat on G817, record diagnostics T32b/9 (`docs/FRIDGE.md`) |
+| Parking heater | J604, Eberspächer Airtronic | On/off via S+ (K4), setpoint via resistor ladder (H1–H4), read operating indicator |
+| Tanks | G120 fresh water, G126 waste water | Display levels |
+| Temperature sensors | G817 fridge, G249 outside | Display |
+| Victron | Cerbo GX, MultiPlus Compact 12/1600/70-16 | Display battery, charging, 230 V; switch MultiPlus mode and shore current limit (5.1) |
+| Vehicle | 15a, 86s, D+, 58d, speed | Operating states, lock while driving, night mode |
 
-Noch offen bei Viewe (Hardware O15, HARDWARE 6.2): Bestellnummer der MIPI-Version mit Touch, Touch-INT und LCD-Reset (nicht auf dem Display-Stecker FPC1), Versorgung und Ein/Aus der Hintergrundbeleuchtung, Init-Sequenz für das 6,8" (in Viewes Repositories nicht vorhanden). Rückfall: Newhaven NHD-6.8 (Treiber NV3051F-L, Touch FT5426G). Der Display-Treiber muss deshalb hinter einer eigenen Schnittstelle liegen (Kapitel 3).
+**Not in scope of v2:** CAN/LIN to the vehicle, access from the internet, writing to the Cerbo except MultiPlus mode and shore current limit (5.1), light dimmer, battery management.
 
-### 2.2 Werkzeuge
+---
 
-- ESP-IDF, aktuelle stabile Version mit ESP32-P4-Unterstützung. Beim Aufsetzen festlegen und in `README.md` und `.devcontainer` oder `tools/idf-version` pinnen.
-- C11, keine dynamische Speicherverwaltung im Regelpfad nach dem Start.
-- LVGL 9 über den ESP-Komponentenmanager (`idf_component.yml`, Versionen gepinnt).
-- WLAN des C6 über `esp_wifi_remote` / `esp_hosted` (wie in den Espressif-Beispielen für P4 + C6).
-- MQTT: `esp-mqtt`. Webserver: `esp_http_server`. Dateisystem: FAT auf microSD für Messdaten, LittleFS in Flash für Profil und Einstellungen.
-- Host-Build für Tests und Simulator (Kapitel 3.4).
+## 2. Platform
 
-### 2.3 Ziele
+### 2.1 Hardware (summary)
 
-| Grösse | Ziel |
+| Part | Model | Connection |
+| --- | --- | --- |
+| Computer | Viewe ESP32-P4-Pi-VIEWE (ESP32-P4 + ESP32-C6) | – |
+| Display | Viewe 6.8" 480 × 1280, MIPI DSI 2 lanes, CTP | DSI via FPC; touch I²C 1 + INT via FPC |
+| Outputs, analogue | Sequent SM-H-001 | I²C 0 |
+| Digital inputs | Sequent SM-I-009, address 0x27 | I²C 0 |
+| Heater setpoint | 4-channel relay module H1–H4 | 4 GPIO |
+| Buzzer | active, via transistor | 1 GPIO |
+| Victron | Cerbo GX | WLAN (C6) on the access point of the Cerbo, MQTT |
+| Service | Router in the camper | Ethernet of the board |
+
+Still open with Viewe (hardware O15, HARDWARE 6.2): order number of the MIPI version with touch, touch INT and LCD reset (not on the display connector FPC1), supply and on/off of the backlight, init sequence for the 6.8" (not present in Viewe's repositories). Fallback: Newhaven NHD-6.8 (driver NV3051F-L, touch FT5426G). The display driver must therefore sit behind its own interface (chapter 3).
+
+### 2.2 Tools
+
+- ESP-IDF, current stable version with ESP32-P4 support. Define it during setup and pin it in `README.md` and `.devcontainer` or `tools/idf-version`.
+- C11, no dynamic memory allocation in the control path after start-up.
+- LVGL 9 via the ESP Component Manager (`idf_component.yml`, versions pinned).
+- WLAN of the C6 via `esp_wifi_remote` / `esp_hosted` (as in the Espressif examples for P4 + C6).
+- MQTT: `esp-mqtt`. Web server: `esp_http_server`. File system: FAT on microSD for measurement data, LittleFS in flash for profile and settings.
+- Host build for tests and simulator (chapter 3.4).
+
+### 2.3 Targets
+
+| Quantity | Target |
 | --- | --- |
-| Kaltstart bis bedienbare Oberfläche | ≤ 2 s |
-| Berührung bei dunklem Display bis bedienbar | ≤ 300 ms |
-| Regelzyklus | DI 20 ms, AI 100 ms, Module 50 ms |
-| Ruhestrom geparkt, Display aus, Regelung aktiv | Ziel < 1 W an 12 V (messen, Hardware O19) |
-| Flash-Schreibzugriffe | nur bei Änderung von Einstellungen und Profil |
+| Cold start to operable user interface | ≤ 2 s |
+| Touch on dark display to operable | ≤ 300 ms |
+| Control cycle | DI 20 ms, AI 100 ms, modules 50 ms |
+| Quiescent current parked, display off, control active | Target < 1 W at 12 V (measure, hardware O19) |
+| Flash write accesses | only on change of settings and profile |
 
 ---
 
-## 3. Architektur
+## 3. Architecture
 
-### 3.1 Übersicht
+### 3.1 Overview
 
 ```
-Fahrzeug ─ Breakout X1–X5 ─ SM-H-001 / SM-I-009 / H1–H4
+Vehicle ── Breakout X1–X5 ─ SM-H-001 / SM-I-009 / H1–H4
                                    │ I²C 0, GPIO
 Cerbo GX ─ WLAN (C6), MQTT ─┐      │
 Touch ─ I²C 1 + INT ───────┐│      │
@@ -83,211 +83,211 @@ Touch ─ I²C 1 + INT ───────┐│      │
               ui (LVGL) · webui (HTTP) · measure (SD) · power
                            │ DSI
                            ▼
-                    Viewe 6,8", quer 1280 × 480
+                    Viewe 6.8", landscape 1280 × 480
 ```
 
-### 3.2 Komponenten (`components/`)
+### 3.2 Components (`components/`)
 
-| Komponente | Aufgabe |
+| Component | Task |
 | --- | --- |
-| `hal` | Schnittstelle `hal_io_t` mit `read_di()`, `read_ai()`, `write_relay(ch,on)`, `write_ladder(bits)`, `read_edges(ch)`. Implementierungen: `hal_sim`, `hal_sequent` (SM-H-001 + SM-I-009 über I²C 0), `hal_ladder` (GPIO H1–H4). |
-| `display` | Schnittstelle `display_t` mit `init()`, `on()`, `off()`, `set_brightness(pct)`. Implementierungen: `display_viewe68`, Rückfall `display_nhd68`, und `display_sdl` für den Host. |
-| `touch` | Treiber hinter `touch_t`, INT als Weckquelle. |
-| `profile` | Lädt und validiert `profile.json` (Standard im Flash, Änderungen in LittleFS). Unbekannte Schlüssel → Fehler. Wert `"TODO_MEASURE"` → «nicht kalibriert». |
-| `signals` | Rohwert → Wert mit Zeitstempel und Qualität: `ok`, `stale`, `open`, `short`, `implausible`, `uncalibrated`. Entprellen, Median, Flanken, Frequenz. |
-| `modules` | Zustandsmaschinen `roof`, `fridge`, `heater`, `tanks`, `climate`, `vehicle`, `energy`. Reines C ohne I/O und ohne FreeRTOS, Uhr als Parameter. |
-| `state_bus` | Ein Zustandsobjekt mit Versionszähler; UI und Webui lesen Schnappschüsse, Befehle laufen über eine Queue in den Regeltask. |
-| `cerbo` | MQTT-Client, nur lesen (Kapitel 5). |
-| `power` | Betriebszustände, Display an/aus, Light Sleep, Unterspannung (Kapitel 10). |
-| `measure` | Messmodus, Logger auf SD, Kalibrier-Assistent (Kapitel 8). |
-| `ui` | LVGL-Oberfläche (Kapitel 9). |
-| `webui` | Kleine Service-Seite über Ethernet/WLAN: Zustand, Profil herunter- und hochladen, Messdateien, OTA. |
-| `safety` | Prüft Sicherheitsregeln und hält den Ausgabezustand (Kapitel 6). |
+| `hal` | Interface `hal_io_t` with `read_di()`, `read_ai()`, `write_relay(ch,on)`, `write_ladder(bits)`, `read_edges(ch)`. Implementations: `hal_sim`, `hal_sequent` (SM-H-001 + SM-I-009 via I²C 0), `hal_ladder` (GPIO H1–H4). |
+| `display` | Interface `display_t` with `init()`, `on()`, `off()`, `set_brightness(pct)`. Implementations: `display_viewe68`, fallback `display_nhd68`, and `display_sdl` for the host. |
+| `touch` | Driver behind `touch_t`, INT as wake-up source. |
+| `profile` | Loads and validates `profile.json` (default in flash, changes in LittleFS). Unknown keys → error. Value `"TODO_MEASURE"` → "not calibrated". |
+| `signals` | Raw value → value with timestamp and quality: `ok`, `stale`, `open`, `short`, `implausible`, `uncalibrated`. Debouncing, median, edges, frequency. |
+| `modules` | State machines `roof`, `fridge`, `heater`, `tanks`, `climate`, `vehicle`, `energy`. Pure C without I/O and without FreeRTOS, clock as a parameter. |
+| `state_bus` | One state object with a version counter; UI and web UI read snapshots, commands go through a queue into the control task. |
+| `cerbo` | MQTT client, read only (chapter 5). |
+| `power` | Operating states, display on/off, Light Sleep, undervoltage (chapter 10). |
+| `measure` | Measuring mode, logger on SD, calibration assistant (chapter 8). |
+| `ui` | LVGL user interface (chapter 9). |
+| `webui` | Small service page via Ethernet/WLAN: state, profile download and upload, measurement files, OTA. |
+| `safety` | Checks safety rules and holds the output state (chapter 6). |
 
 ### 3.3 Tasks
 
-| Task | Priorität | Zyklus | Aufgabe |
+| Task | Priority | Cycle | Function |
 | --- | --- | --- | --- |
-| `io` | hoch | 20 ms | Eingänge lesen, Ausgänge schreiben, Sicherheitsprüfung |
-| `logic` | hoch | 50 ms | Module rechnen, Befehle aus der Queue anwenden |
-| `ui` | mittel | LVGL-Takt | Anzeige, Touch |
-| `net` | niedrig | Ereignis | MQTT, Webui |
-| `measure` | niedrig | Puffer | SD-Schreiben |
+| `io` | high | 20 ms | Read inputs, write outputs, safety check |
+| `logic` | high | 50 ms | Compute modules, apply commands from the queue |
+| `ui` | medium | LVGL tick | Display, touch |
+| `net` | low | event | MQTT, web UI |
+| `measure` | low | buffer | SD writing |
 
-Nur der `io`-Task schreibt Ausgänge. Die UI sendet ausschliesslich Befehle an die Queue (wie die Wünsche des Pi in der früheren Architektur).
+Only the `io` task writes outputs. The UI exclusively sends commands to the queue (like the requests from the Pi in the earlier architecture).
 
-### 3.4 Host-Build und Simulator
+### 3.4 Host build and simulator
 
-- `host/` baut `signals`, `modules`, `safety`, `profile` und die `ui` mit `hal_sim` und `display_sdl` auf macOS/Linux. Das ersetzt `make dev` aus Version 1.0.
-- Simulator-Bedienfeld (Tastatur oder kleines Zusatzfenster): Zündung, Fahrt, DI-Pegel, AI-Werte, Cerbo-Werte.
-- Unit-Tests mit Unity oder einem anderen kleinen C-Testframework, laufen ohne Hardware: `make test`.
+- `host/` builds `signals`, `modules`, `safety`, `profile` and the `ui` with `hal_sim` and `display_sdl` on macOS/Linux. This replaces `make dev` from version 1.0.
+- Simulator control panel (keyboard or small additional window): ignition, driving, DI levels, AI values, Cerbo values.
+- Unit tests with Unity or another small C test framework, run without hardware: `make test`.
 
 ---
 
-## 4. Treiber
+## 4. Drivers
 
-### 4.1 SM-I-009 (Sixteen LV Digital Inputs, Hardware ≥ 3.0)
+### 4.1 SM-I-009 (Sixteen LV Digital Inputs, hardware ≥ 3.0)
 
-Quelle: `github.com/SequentMicrosystems/16inpind-rpi`, `src/data.h`. Adresse `(0x20 + Stacklevel) ^ 0x07`, Level 0 = 0x27. Mehrbyte-Werte Little-Endian.
+Source: `github.com/SequentMicrosystems/16inpind-rpi`, `src/data.h`. Address `(0x20 + Stacklevel) ^ 0x07`, level 0 = 0x27. Multi-byte values little-endian.
 
-| Register | Länge | Inhalt |
+| Register | Length | Content |
 | --- | --- | --- |
-| 8 | 2 | Eingänge 1–16 als Bitmaske (Bit 0 = DI1) |
-| 10 | 2 | Eingänge mit Wechselspannung |
-| 18 / 20 | 2 / 2 | Flankenzählung steigend / fallend aktivieren, Bit je Kanal |
-| 22 | 1 | Zähler zurücksetzen (Kanalnummer) |
-| 25 | 16 × 4 | Flankenzähler je Kanal |
-| 157 / 159 / 160 | 2 / 1 / 2 | Diagnose 3,3 V mV, Temperatur, 5 V mV |
-| 202 ff. | | Watchdog (beim Start lesen und deaktivieren, falls aktiv) |
-| 222 | 2 | Interrupt bei Änderung, Bit je Kanal |
-| 251–254 | 1 je | Hardware- und Firmware-Version |
+| 8 | 2 | Inputs 1–16 as bit mask (bit 0 = DI1) |
+| 10 | 2 | Inputs with AC voltage |
+| 18 / 20 | 2 / 2 | Enable rising / falling edge counting, one bit per channel |
+| 22 | 1 | Reset counter (channel number) |
+| 25 | 16 × 4 | Edge counter per channel |
+| 157 / 159 / 160 | 2 / 1 / 2 | Diagnostics 3.3 V mV, temperature, 5 V mV |
+| 202 and following | | Watchdog (read at start and deactivate if active) |
+| 222 | 2 | Interrupt on change, one bit per channel |
+| 251–254 | 1 each | Hardware and firmware version |
 
-Beim Start Version lesen und loggen. DI6 (Geschwindigkeit) über den Flankenzähler auswerten, nicht über Abfrage.
+At start, read the version and log it. Evaluate DI6 (speed) via the edge counter, not via polling.
 
 ### 4.2 SM-H-001 (Home Automation HAT)
 
-Registerkarte aus dem offenen Sequent-Repository für die Home Automation Card portieren (Relais, Analogeingänge, Version). Adresse nach Stack-Jumper, muss sich von 0x27 unterscheiden. Beim Start Platinenversion lesen: Analogeingänge max. 3,0 V, v3 mit eingebautem 15-kΩ-Pull-up (HARDWARE 4.3).
+Port the register map from the open Sequent repository for the Home Automation Card (relays, analogue inputs, version). Address according to the stack jumper; it must differ from 0x27. At start, read the board version: analogue inputs maximum 3.0 V, v3 with built-in 15 kΩ pull-up (HARDWARE 4.3).
 
-**Wichtig:** Die Karte hat einen eigenen Prozessor und hält die Relais, wenn der P4 neu startet. Deshalb Regel S1 und S11.
+**Important:** The card has its own processor and holds the relays when the P4 restarts. Hence rules S1 and S11.
 
-### 4.3 Sollwertleiter
+### 4.3 Setpoint ladder
 
-H1–H4 über GPIO, stromlos = alle Segmente überbrückt = Basiswiderstand. Welche Bitkombination welche der zehn Stufen ergibt, steht in `heater.level_bits` (`TODO_MEASURE`); bis dahin bleibt die Leiter stromlos. Widerstandswerte siehe 7.3 und HARDWARE 4.1 (O23); die frühere Leiter 1750 Ω + 27,4 / 54,9 / 110 / 237 Ω ist ein unvalidierter Entwurf.
+H1–H4 via GPIO; de-energised = all segments bridged = base resistance. Which bit combination gives which of the ten levels is defined in `heater.level_bits` (`TODO_MEASURE`); until then the ladder stays de-energised. For resistance values see 7.3 and HARDWARE 4.1 (O23); the earlier ladder 1750 Ω + 27.4 / 54.9 / 110 / 237 Ω is an unvalidated draft.
 
-### 4.4 Anzeige und Touch
+### 4.4 Display and touch
 
-- Viewe-Komponente `esp_lcd_dsi` mit der Init-Sequenz für das 6,8"-Panel. Nativ 480 × 1280 hochkant; LVGL arbeitet quer mit 1280 × 480. Drehung über den PPA des P4 oder die Rotation des Panels, je nachdem, was die Init-Sequenz anbietet.
-- Hintergrundbeleuchtung: an/aus genügt (Entscheid Daniel 2.11.2026, Dimmen nicht nötig). `set_brightness` dimmt nur, wenn das Panel es ohne Zusatzaufwand kann. Wecken: Touch-INT nur mit eigener Leitung (HARDWARE 6.1); sonst Touch aus Light Sleep zyklisch abfragen.
-- Touch: Controller laut Viewe-Datenblatt, INT als Weckquelle aus Light Sleep.
+- Viewe component `esp_lcd_dsi` with the init sequence for the 6.8" panel. Native 480 × 1280 portrait; LVGL works in landscape at 1280 × 480. Rotation via the PPA of the P4 or the rotation of the panel, depending on what the init sequence offers.
+- Backlight: on/off is sufficient (decision by Daniel, 2 November 2026, dimming not needed). `set_brightness` dims only if the panel can do so without additional effort. Wake-up: touch INT only with its own line (HARDWARE 6.1); otherwise poll touch cyclically from Light Sleep.
+- Touch: controller according to the Viewe data sheet, INT as wake-up source from Light Sleep.
 
 ---
 
 ## 5. Victron Cerbo GX (MQTT)
 
-- WLAN-Station am Access Point des Cerbo. SSID, Passwort und Broker-IP im Profil. Reconnect mit Backoff 1–30 s.
-- Portal-ID beim Start aus `N/+/system/0/Serial`. VE.Bus-Instanz aus `N/<id>/vebus/+/ProductId`.
-- Keepalive: alle 30 s `R/<id>/keepalive` (Payload nach dbus-flashmq-README der installierten Venus-OS-Version; im Code verlinken).
-- Gelesen:
-  - `system/0/Dc/Battery/{Soc,Voltage,Current,Power}`, `system/0/Dc/Pv/Power`, `system/0/Dc/Charger/Power`, `system/0/Dc/Alternator/Power` (Orion XS, in v1 am Cerbo bestätigt)
+- WLAN station on the access point of the Cerbo. SSID, password and broker IP in the profile. Reconnect with backoff 1–30 s.
+- Portal ID at start from `N/+/system/0/Serial`. VE.Bus instance from `N/<id>/vebus/+/ProductId`.
+- Keepalive: every 30 s `R/<id>/keepalive` (payload according to the dbus-flashmq README of the installed Venus OS version; link it in the code).
+- Read:
+  - `system/0/Dc/Battery/{Soc,Voltage,Current,Power}`, `system/0/Dc/Pv/Power`, `system/0/Dc/Charger/Power`, `system/0/Dc/Alternator/Power` (Orion XS, confirmed on the Cerbo in v1)
   - `vebus/<inst>/{State,Mode,Ac/ActiveIn/ActiveInput,Ac/ActiveIn/L1/{V,I,F,P},Ac/Out/L1/{V,I,F,P,S},Ac/PowerMeasurementType,Dc/0/Power}`
   - `vebus/<inst>/Alarms/{L1/Overload,LowBattery,HighTemperature,L1/Ripple}`
-- Jeder Wert mit Empfangszeit. Alter > 10 s → Anzeige grau mit Alter. Fehlender Wert → leer, nie ein Ersatzwert.
-- Auf `W/…` nur nach 5.1.
-- Zusätzlich gelesen (aus v1 übernommen): `vebus/<inst>/Ac/In/1/{CurrentLimit,CurrentLimitIsAdjustable}`, `system/0/Dc/System/Power`, `solarcharger/+/State`, `alternator/+/{State,Dc/In/V}` (Ladephase MPPT/Orion XS, Starterbatterie), `vebus/<inst>/Dc/0/Power` (Ladeleistung des MultiPlus).
+- Each value with its reception time. Age > 10 s → display grey with age. Missing value → empty, never a substitute value.
+- Writing to `W/…` only according to 5.1.
+- Additionally read (adopted from v1): `vebus/<inst>/Ac/In/1/{CurrentLimit,CurrentLimitIsAdjustable}`, `system/0/Dc/System/Power`, `solarcharger/+/State`, `alternator/+/{State,Dc/In/V}` (charging phase MPPT/Orion XS, starter battery), `vebus/<inst>/Dc/0/Power` (charging power of the MultiPlus).
 
-### 5.1 MultiPlus umschalten
+### 5.1 Switching the MultiPlus
 
-- **Nur zwei Werte werden je geschrieben:** `W/<id>/vebus/<inst>/Mode` (1 Nur Laden, 3 Ein, 4 Aus; erlaubte Modi in `victron.modes`) und `W/<id>/vebus/<inst>/Ac/In/1/CurrentLimit` (Grenzen `victron.current_limit_a`; `max` 16 A laut Typenschild, `min` `TODO_MEASURE` → Begrenzung bis dahin gesperrt). Die Funktion `victron_write_topic` kennt keine anderen Topics.
-- Nur auf Bedienung (zweimal tippen), nur mit `victron.control: true` (Standard `false`), höchstens alle `min_interval_s`, nie bei getrenntem Cerbo; offene Befehle verfallen beim Verbindungsabbruch.
-- Bestätigung durch Rücklesen innert `confirm_s`; sonst Meldung «MultiPlus hat die Änderung nicht übernommen» (Schalter am Gerät, BMS, Panel). Begrenzung nur, wenn `CurrentLimitIsAdjustable = 1`.
-- Ort: Modul `victron_ctl` (reines C, Tests `tests/unit/test_victron_control.c`); die Oberfläche hat den Umschalter auf «Batterie und Strom» und die Begrenzung in der Expertenansicht (MultiPlus).
-- Stromsparen: Modem Sleep des C6 zulassen; Keepalive-Intervall danach ausrichten.
+- **Only two values are ever written:** `W/<id>/vebus/<inst>/Mode` (1 Charger only, 3 On, 4 Off; permitted modes in `victron.modes`) and `W/<id>/vebus/<inst>/Ac/In/1/CurrentLimit` (limits `victron.current_limit_a`; `max` 16 A according to the type plate, `min` `TODO_MEASURE` → current limit locked until then). The function `victron_write_topic` knows no other topics.
+- Only on user operation (tap twice), only with `victron.control: true` (default `false`), at most every `min_interval_s`, never with the Cerbo disconnected; pending commands expire when the connection is lost.
+- Confirmation by reading back within `confirm_s`; otherwise the message "MultiPlus did not accept the change" (switch on the unit, BMS, panel). Current limit only if `CurrentLimitIsAdjustable = 1`.
+- Location: module `victron_ctl` (pure C, tests `tests/unit/test_victron_control.c`); the user interface has the mode switch on "Battery & power" and the current limit in the expert view (MultiPlus).
+- Power saving: allow Modem Sleep of the C6; align the keepalive interval with it.
 
 ---
 
-## 6. Sicherheitsregeln (mit Tests, vor jeder Hardware-Freigabe)
+## 6. Safety rules (with tests, before any hardware release)
 
-| Nr. | Regel |
+| No. | Rule |
 | --- | --- |
-| S1 | Erste Aktion nach jedem Start, vor UI und Netzwerk: K1–K4 aus (SM-H-001), H1–H4 stromlos. Innert 500 ms nach Reset. |
-| S2 | K1 und K2 nie gleichzeitig. Richtungswechsel nur nach 300 ms mit beiden aus. |
-| S3 | Dachrelais fällt ab, wenn 300 ms keine Laufmeldung der Oberfläche kommt (Finger weg beim Halten, STOPP oder Berührung beim Antippen, Touch-Fehler, UI-Task hängt) oder 60 s Laufzeit pro Fahrt erreicht sind (Profil). Beim Antippen bestätigt die Oberfläche die Fahrt alle 100 ms bis Endlage, STOPP oder irgendeine Berührung. Nach einem Stopp durch eine Sperre oder Zeitüberschreitung braucht es ein neues Antippen bzw. Drücken. |
-| S4 | Öffnen des Dachs gesperrt, solange das Fahrzeug fährt (Flankenzähler DI6, Schwelle im Profil). Schliessen bleibt erlaubt. Läuft Öffnen beim Anfahren: sofort stoppen. |
-| S5 | Fällt der SM-I-009 aus (3 I²C-Fehler in Folge): DI-Werte `stale`, Dach gesperrt, Meldung. |
-| S6 | Kühlbox: Mindestlaufzeit 2 min, Mindestpause 3 min (Profil). |
-| S7 | Heizungsstufe: H-Relais einzeln umschalten, 50 ms Abstand. |
-| S8 | Display-Aus oder Light Sleep nie, solange das Dach fährt. |
-| S9 | Ausfall des Cerbo ändert nichts an Dach, Kühlbox und Heizung. |
-| S10 | Task-Watchdog von ESP-IDF auf `io` und `logic` (1 s). Hängt ein Task: Neustart, danach greift S1. |
-| S11 | Fällt der SM-H-001 aus (3 I²C-Fehler in Folge): Dach gesperrt, Meldung, weiter versuchen, K1/K2 auszuschalten. Offener Punkt: Bietet die Karte eine Relais-Abschaltung bei ausbleibender Kommunikation? Falls ja, mit 1 s einschalten. |
+| S1 | First action after every start, before UI and network: K1–K4 off (SM-H-001), H1–H4 de-energised. Within 500 ms after reset. |
+| S2 | K1 and K2 never at the same time. Change of direction only after 300 ms with both off. |
+| S3 | The roof relay drops out if no run message comes from the user interface for 300 ms (finger lifted while holding, STOP or touch during tap operation, touch fault, UI task hangs) or if 60 s run time per movement is reached (profile). In tap operation, the user interface confirms the movement every 100 ms until end position, STOP or any touch. After a stop caused by a lock or a timeout, a new tap or a new press is required. |
+| S4 | Opening the roof is locked while the vehicle is moving (edge counter DI6, threshold in the profile). Closing remains permitted. If opening is in progress when the vehicle starts moving: stop immediately. |
+| S5 | If the SM-I-009 fails (3 consecutive I²C errors): DI values `stale`, roof locked, message. |
+| S6 | Fridge: minimum run time 2 min, minimum pause 3 min (profile). |
+| S7 | Heater level: switch the H relays one at a time, 50 ms interval. |
+| S8 | Never switch the display off or enter Light Sleep while the roof is moving. |
+| S9 | A failure of the Cerbo changes nothing for roof, fridge and heater. |
+| S10 | ESP-IDF task watchdog on `io` and `logic` (1 s). If a task hangs: restart; S1 then applies. |
+| S11 | If the SM-H-001 fails (3 consecutive I²C errors): roof locked, message, keep trying to switch off K1/K2. Open point: does the card offer a relay shutdown when communication stops? If yes, enable it with 1 s. |
 
-Jede Regel hat mindestens einen Host-Test in `tests/safety/`, benannt nach der Nummer (`test_s3_roof_hold_timeout.c`).
+Every rule has at least one host test in `tests/safety/`, named after the number (`test_s3_roof_hold_timeout.c`).
 
-**Freigabe und Ausgangsart je Kanal (Profil):** `release.roof/fridge/heater` (false = Messung ausstehend) und `outputs.<kanal>.drive` (`relay_plus`, `relay_ground`, `open_drain`, `dry_contact` oder `TODO_MEASURE`). Ein Kanal schaltet nur mit Freigabe **und** bestätigter Ausgangsart; sonst bleibt er aus und die Funktion läuft nur im Simulator. Test: `tests/safety/test_release_gate.c`, `tests/unit/test_fridge.c`.
-
----
-
-## 7. Funktionsmodule
-
-Inhalt wie Version 1.0, Kapitel 7. Kurzfassung:
-
-### 7.1 Dach (`roof`)
-- Eingänge DI1 (T32b/15), DI2 (T32b/14), Fahrt aus DI6, Zündung DI10. Ausgänge K1 (T32b/11), K2 (T32b/12); welche Richtung K1/K2 bedeuten, steht als `outputs.roof_a/b.meaning` im Profil (`TODO_MEASURE`, O6).
-- **Bedienung per Antippen** (`roof.tap_to_run`, Entscheid Daniel): ein Tippen fährt bis zur Endlage; während der Fahrt ersetzt eine rote STOPP-Taste beide Tasten, und jede Berührung hält sofort an. Antippen nur mit gemessener Wahrheitstabelle und Richtung; sonst Halten (Hold-to-run) als Rückfall.
-- Fährt nur mit Zündung (`roof.require_ignition`, wie das Original). Öffnen gesperrt bei Fahrt (S4).
-- **Pumpen-Nachlauf** (`roof.pump_afterrun_s`, `TODO_MEASURE`): Richtungswechsel erst nach Nachlauf; solange gilt «Pumpe läuft nach» und kein Display-Aus (S8). Ohne Messwert nur die 300 ms aus S2.
-- Wahrheitstabelle im Profil (`roof.truth_table`, `TODO_MEASURE`). Ohne Tabelle: Stellung `unknown`, nur Halten.
-- **Abnahme:** S2, S3, S4 grün. Im Simulator: Öffnen antippen → K1 an, STOPP sichtbar; Endlage → aus.
-
-### 7.2 Kühlbox (`fridge`)
-Evidenz und offene Punkte: `docs/KUEHLBOX.md`. Messaufträge: `docs/MESSBLATT.md`.
-- **Getrennte Teile:** Temperatur (Rohspannung AI1 → Ohm → °C mit Qualität und Zeitstempel), Thermostat, Kühlanforderung als Ausgang K3, Diagnose T32b/9.
-- **Thermostat:** an bei `temp ≥ Soll + fridge.on_above_c`, aus bei `temp ≤ Soll − fridge.off_below_c`, Sollbereich `fridge.target_min_c … target_max_c`. **Alle diese Werte sind für das E153 nicht belegt und stehen auf `TODO_MEASURE`**; ohne sie fordert das Thermostat nichts an («Thermostat nicht kalibriert»). Die Simulationswerte (1,5 / 1,0 °C, 1–10 °C) stehen nur in `profiles/sim/`.
-- G817 ohne gemessene Kennlinie: keine Temperatur, nur Rohwert. `open`/`short`/`stale`/`uncalibrated` → keine Anforderung (nach S6-Mindestlaufzeit), Meldung.
-- **Anforderung ≠ Ausgang ≠ Kompressor:** Der Thermostat-Wunsch, der tatsächlich angesteuerte Ausgang (nur mit Freigabe und bestätigter Ausgangsart) und der Kompressorstatus werden getrennt geführt. Der Kompressorstatus ist «unbekannt», solange es keine Rückmeldung gibt.
-- **Diagnose T32b/9:** Pegelwechsel werden immer roh aufgezeichnet. Ein Decoder läuft nur mit gewähltem Profil (`fridge.diag_decoder`) und gemessener Polarität. Der vorhandene Decoder `secop_hypothesis` (1–5 Impulse à ca. 250 ms, ca. 4 s Pause, Code nach zwei gleichen Folgen) ist eine Hypothese, kein Fahrzeugprotokoll; Code 6 ist unbelegt.
-- **Neustart:** Anforderung aus, S6-Mindestpause gilt. **Datenverlust:** wie Fühlerfehler. Keine alten Befehle: Befehle kommen nur über die interne Queue.
-- Anzeige «Kühlung angefordert», nie «Kompressor läuft».
-- **Abnahme:** S6; `tests/unit/test_fridge.c` (unbestätigtes Profil schaltet nicht, Anforderung und Ausgang getrennt, Datenverlust, Neustart, Rohaufzeichnung ohne Decoder); Decoder-Test mit synthetischen Folgen für die Hypothese.
-
-### 7.3 Standheizung (`heater`)
-- K4 = S+ (T6ap/3), DI4 = Betriebsanzeige (T6ap/2); Zuordnung noch messen.
-- Phasen `off` → `start` → (DI4 an) `heating` → (aus) `afterrun` → (DI4 aus) `off`. `start` ohne DI4 nach 120 s → `fault`.
-- **10 Stufen** (Daniel, SSP 329). Sollwert über T2p/1–T2p/2. Belegte Quellenwerte nur für Stufe 1 = 333 Ω, 5 = 839 Ω, 10 = 1993 Ω (Pekaway-Forum, kein Fahrzeugnachweis); Zwischenwerte sind frühere Schätzungen und werden nicht verwendet (`heater.level_ohm`, `docs/MESSBLATT.md` 2). Welche Relaiskombination welche Stufe ergibt (`heater.level_bits`), folgt erst aus Messung und Leiter-Entwurf; bis dahin bleibt die Leiter stromlos und die Stufe fest.
-- Anzeige in Stufen, bis `heater.level_to_c` kalibriert ist.
-- **Abnahme:** S7; Phasenwechsel im Simulator inkl. Nachlauf.
-
-### 7.4 Tanks, 7.5 Temperaturen, 7.6 Fahrzeug, 7.7 Energie
-Wie Version 1.0. Änderung 7.6: Geschwindigkeit über den Flankenzähler des SM-I-009, Fenster 1 s, «fährt» ab `speed.moving_min_edges`.
+**Release and output type per channel (profile):** `release.roof/fridge/heater` (false = measurement pending) and `outputs.<channel>.drive` (`relay_plus`, `relay_ground`, `open_drain`, `dry_contact` or `TODO_MEASURE`). A channel switches only with release **and** a confirmed output type; otherwise it stays off and the function runs only in the simulator. Test: `tests/safety/test_release_gate.c`, `tests/unit/test_fridge.c`.
 
 ---
 
-## 8. Messmodus (`measure`)
+## 7. Function modules
 
-Wie Version 1.0, Kapitel 8, mit diesen Änderungen:
-- Ablage auf microSD (`/sdcard/measure/<datum>.csv`), Profil-Änderungen in LittleFS mit Backup.
-- DI-Flanken mit Zeitstempel aus dem Flankenzähler und der Abfrage (20 ms); 1-ms-Auflösung nur, falls der Interrupt des SM-I-009 genutzt wird.
-- Auswertung `tools/plot_measure.py` auf dem Mac. Dateien über die Webui herunterladen.
-- Relais gesperrt, solange `measure.outputs_locked` gesetzt ist.
+Content as in version 1.0, chapter 7. Summary:
+
+### 7.1 Roof (`roof`)
+- Inputs DI1 (T32b/15), DI2 (T32b/14), driving from DI6, ignition DI10. Outputs K1 (T32b/11), K2 (T32b/12); which direction K1/K2 mean is defined as `outputs.roof_a/b.meaning` in the profile (`TODO_MEASURE`, O6).
+- **Tap operation** (`roof.tap_to_run`, decision by Daniel): one tap moves the roof to the end position; during the movement a red STOP button replaces both buttons, and every touch stops immediately. Tap operation only with a measured truth table and direction; otherwise holding (hold-to-run) as fallback.
+- Moves only with ignition on (`roof.require_ignition`, like the original). Opening locked while driving (S4).
+- **Pump run-on** (`roof.pump_afterrun_s`, `TODO_MEASURE`): change of direction only after the run-on; during the run-on "Pump running on" applies and the display does not switch off (S8). Without a measured value, only the 300 ms from S2.
+- Truth table in the profile (`roof.truth_table`, `TODO_MEASURE`). Without a table: position `unknown`, holding only.
+- **Acceptance:** S2, S3, S4 green. In the simulator: tap Open → K1 on, STOP visible; end position → off.
+
+### 7.2 Fridge (`fridge`)
+Evidence and open points: `docs/FRIDGE.md`. Measurement tasks: `docs/MEASUREMENTS.md`.
+- **Separate parts:** temperature (raw voltage AI1 → ohms → °C with quality and timestamp), thermostat, cooling request as output K3, diagnostics T32b/9.
+- **Thermostat:** on at `temp ≥ setpoint + fridge.on_above_c`, off at `temp ≤ setpoint − fridge.off_below_c`, setpoint range `fridge.target_min_c … target_max_c`. **None of these values is substantiated for the E153; all are set to `TODO_MEASURE`**; without them the thermostat requests nothing ("Thermostat not calibrated"). The simulation values (1.5 / 1.0 °C, 1–10 °C) are only in `profiles/sim/`.
+- G817 without a measured characteristic curve: no temperature, raw value only. `open`/`short`/`stale`/`uncalibrated` → no request (after the S6 minimum run time), message.
+- **Request ≠ output ≠ compressor:** the thermostat demand, the output actually driven (only with release and confirmed output type) and the compressor status are kept separately. The compressor status is "unknown" as long as there is no feedback.
+- **Diagnostics T32b/9:** level changes are always recorded raw. A decoder runs only with a selected profile (`fridge.diag_decoder`) and measured polarity. The existing decoder `secop_hypothesis` (1–5 pulses of approximately 250 ms each, approximately 4 s pause, code after two identical sequences) is a hypothesis, not a vehicle protocol; code 6 is unsubstantiated.
+- **Restart:** request off, S6 minimum pause applies. **Data loss:** handled like a sensor fault. No old commands: commands come only through the internal queue.
+- Display "Cooling requested", never "Compressor running".
+- **Acceptance:** S6; `tests/unit/test_fridge.c` (unconfirmed profile does not switch, request and output separate, data loss, restart, raw recording without decoder); decoder test with synthetic sequences for the hypothesis.
+
+### 7.3 Parking heater (`heater`)
+- K4 = S+ (T6ap/3), DI4 = operating indicator (T6ap/2); assignment still to be measured.
+- Phases `off` → `start` → (DI4 on) `heating` → (off) `afterrun` → (DI4 off) `off`. `start` without DI4 after 120 s → `fault`.
+- **10 levels** (Daniel, SSP 329). Setpoint via T2p/1–T2p/2. Source values with a reference exist only for level 1 = 333 Ω, 5 = 839 Ω, 10 = 1993 Ω (Pekaway forum, no evidence from the vehicle); intermediate values are earlier estimates and are not used (`heater.level_ohm`, `docs/MEASUREMENTS.md` 2). Which relay combination gives which level (`heater.level_bits`) follows only from measurement and the ladder design; until then the ladder stays de-energised and the level stays fixed.
+- Display in levels until `heater.level_to_c` is calibrated.
+- **Acceptance:** S7; phase changes in the simulator including run-on.
+
+### 7.4 Tanks, 7.5 Temperatures, 7.6 Vehicle, 7.7 Energy
+As in version 1.0. Change in 7.6: speed via the edge counter of the SM-I-009, window 1 s, "moving" at or above `speed.moving_min_edges`.
 
 ---
 
-## 9. Oberfläche (LVGL)
+## 8. Measuring mode (`measure`)
 
-Vorlage: die aktuelle Weboberfläche aus v1, abgelegt in `ui/reference/web_v1/` (Demo https://danielsaeuberli.github.io/California-camping-unit/). Layout, Farben, Navigation und Texte von dort übernehmen und in LVGL nachbauen; `ui/reference/Camping_Unit_Oberflaeche_v2.html` ist der ältere Klick-Prototyp. Keine Webtechnik auf dem Gerät.
-
-- Übersicht wie v1: oben die breite Kachel «Batterie und Strom» (Batteriegrafik, Status je Situation, Ladequellen- und 230-V-Chip) und Kühlbox; unten Heizung, Wasser, Dach.
-- Seiten wie v1: Batterie und Strom (Batterie, Laden je Gerät, MultiPlus mit Umschalter), Kühlbox, Heizung, Wasser, Dach, Einstellungen (Helligkeit, Tag/Nacht/Automatisch, Rückkehrzeit), Expertenansicht mit Signale, Stecker T32b, MultiPlus, Verbindung, Netzwerk (Bildschirmtastatur), Messmodus. Sprache Deutsch/Englisch in den Einstellungen wie in v1 (Texte aus `ui/i18n/de.json` und `en.json`; Dezimalkomma deutsch, Dezimalpunkt englisch).
-- Tag/Nacht: Farben der v1-Weboberfläche; «Automatisch» = Nacht bei eingeschalteter Armaturenbeleuchtung (58d).
-
-- Leinwand 1280 × 480 quer: Kopfzeile 64 px, Inhalt 416 px.
-- Navigation: Übersicht (6 Kacheln) → Detailseite → «‹ Übersicht». Zahnrad → Einstellungen → Expertenansicht mit Reitern Signale / Stecker T32b / MultiPlus / Verbindung / Messmodus.
-- Rückkehr zur Übersicht nach 1/2/5 min ohne Bedienung (Standard 2 min), nie während das Dach fährt.
-- Tastengrössen: Plus/Minus 112 px, Ein/Aus 88 px hoch, Dachtasten volle Höhe, sonst mindestens 52 px.
-- Eine Akzentfarbe; Grün/Gelb/Rot nur für Zustände. Tag- und Nachtschema, Automatik über 58d.
-- Texte aus `ui/i18n/de.json` und `en.json`, beim Build in C-Tabellen übersetzt. Keine Texte im C-Code.
-- Schrift: mit `lv_font_conv` erzeugen, inkl. ä ö ü Ä Ö Ü ° – ‹ und Ziffern mit fester Breite.
-- Dachtasten: Antippen startet die Fahrt, die Oberfläche sendet die Laufmeldung im 100-ms-Takt bis Endlage, STOPP oder Berührung; im Rückfall Halten nur solange der Finger liegt (Grundlage für S3).
-- Erste Berührung nach dem Aufwecken: Summer, Display an, keine Bedienung.
-- Helligkeit: Regler wirkt nur, wenn das Panel dimmbar ist; sonst an/aus (Dimmen nicht nötig).
-
-**Abnahme:** Jede Seite des Prototyps läuft im Host-Simulator. Zustandswechsel erscheinen innert 200 ms. Auf dem Gerät mindestens 30 Bilder/s beim Seitenwechsel.
+As in version 1.0, chapter 8, with these changes:
+- Storage on microSD (`/sdcard/measure/<date>.csv`), profile changes in LittleFS with backup.
+- DI edges with timestamp from the edge counter and from polling (20 ms); 1 ms resolution only if the interrupt of the SM-I-009 is used.
+- Evaluation with `tools/plot_measure.py` on the Mac. Download files via the web UI.
+- Relays locked as long as `measure.outputs_locked` is set.
 
 ---
 
-## 10. Betriebszustände und Stromsparen
+## 9. User interface (LVGL)
 
-Die Firmware läuft immer. Kein Herunterfahren, keine Wake-MCU.
+Template: the current web interface from v1, stored in `ui/reference/web_v1/` (demo https://danielsaeuberli.github.io/California-camping-unit/). Adopt layout, colours, navigation and texts from there and rebuild them in LVGL; `ui/reference/Camping_Unit_Oberflaeche_v2.html` is the older click prototype. No web technology on the device.
 
-| Zustand | Eintritt | Display | Austritt |
+- Overview as in v1: at the top the wide tile "Battery & power" (battery graphic, status per situation, charging source chip and 230 V chip) and fridge; at the bottom heater, water, roof.
+- Pages as in v1: Battery & power (battery, charging per device, MultiPlus with mode switch), Fridge, Heater, Water, Roof, Settings (brightness, Day/Night/Automatic, return time), Expert view with Signals, Connector T32b, MultiPlus, Connection, Network (on-screen keyboard), Measuring mode. Language German/English in the settings as in v1 (texts from `ui/i18n/de.json` and `en.json`; decimal comma in German, decimal point in English).
+- Day/night: colours of the v1 web interface; "Automatic" = night when the dashboard lighting (58d) is switched on.
+
+- Canvas 1280 × 480 landscape: header 64 px, content 416 px.
+- Navigation: Overview (6 tiles) → detail page → "‹ Overview". Gear icon → Settings → Expert view with the tabs Signals / Connector T32b / MultiPlus / Connection / Measuring mode.
+- Return to the overview after 1/2/5 min without user operation (default 2 min), never while the roof is moving.
+- Button sizes: plus/minus 112 px, on/off 88 px high, roof buttons full height, otherwise at least 52 px.
+- One accent colour; green/yellow/red only for states. Day and night scheme, automatic switching via 58d.
+- Texts from `ui/i18n/de.json` and `en.json`, converted into C tables at build time. No texts in the C code.
+- Font: generate with `lv_font_conv`, including ä ö ü Ä Ö Ü ° – ‹ and fixed-width digits.
+- Roof buttons: a tap starts the movement; the user interface sends the run message at 100 ms intervals until end position, STOP or touch; in the fallback, holding works only as long as the finger stays on the screen (basis for S3).
+- First touch after wake-up: buzzer, display on, no operation triggered.
+- Brightness: the slider has an effect only if the panel can be dimmed; otherwise on/off (dimming not needed).
+
+**Acceptance:** Every page of the prototype runs in the host simulator. State changes appear within 200 ms. On the device at least 30 frames/s during page changes.
+
+---
+
+## 10. Operating states and power saving
+
+The firmware always runs. No shutdown, no wake MCU.
+
+| State | Entry | Display | Exit |
 | --- | --- | --- | --- |
-| `drive` | 15a an | an, Nachtmodus über 58d | 15a aus → `active` |
-| `active` | Berührung, 15a aus | an | 60 s ohne Bedienung (Einstellung) → `idle` |
-| `idle` | – | aus, Hintergrundbeleuchtung aus | Berührung oder 15a an |
+| `drive` | 15a on | on, night mode via 58d | 15a off → `active` |
+| `active` | touch, 15a off | on | 60 s without user operation (setting) → `idle` |
+| `idle` | – | off, backlight off | touch or 15a on |
 
-- In `idle` Light Sleep zwischen den Zyklen, soweit der Regelzyklus es zulässt; Modem Sleep des C6.
-- Unterspannung (Cerbo-Spannung, sonst AI8 < Schwelle im Profil, 60 s): Kühlanforderung aus, Meldung, Display bleibt aus. Heizungsnachlauf wird nie unterbrochen.
-- Ruhestrom in `idle` messen und dokumentieren (Hardware O19).
+- In `idle`, Light Sleep between the cycles as far as the control cycle allows; Modem Sleep of the C6.
+- Undervoltage (Cerbo voltage, otherwise AI8 < threshold in the profile, 60 s): cooling request off, message, display stays off. Heater run-on is never interrupted.
+- Measure and document the quiescent current in `idle` (hardware O19).
 
 ---
 
@@ -298,51 +298,51 @@ camping-unit/
   CLAUDE.md
   README.md
   docs/            HARDWARE.md, SOFTWARE_SPEC.md, E153_Pin_Check_Nr133.md
-  profiles/        t6-california-a8l-2018.json (+ JSON-Schema)
-  firmware/        ESP-IDF-Projekt: main/, components/, sdkconfig.defaults, partitions.csv
-  host/            Simulator und Tests (CMake), hal_sim, display_sdl
+  profiles/        t6-california-a8l-2018.json (+ JSON schema)
+  firmware/        ESP-IDF project: main/, components/, sdkconfig.defaults, partitions.csv
+  host/            simulator and tests (CMake), hal_sim, display_sdl
   tests/           unit/, safety/
   ui/              reference/Camping_Unit_Oberflaeche_v2.html, i18n/de.json + en.json, fonts/
   tools/           plot_measure.py, i18n_gen.py
 ```
 
-`make test` (Host), `make sim` (Simulator), `make build` / `make flash` (Gerät).
+`make test` (host), `make sim` (simulator), `make build` / `make flash` (device).
 
 ---
 
-## 12. Meilensteine
+## 12. Milestones
 
-| M | Inhalt | Fertig, wenn |
+| M | Content | Done when |
 | --- | --- | --- |
-| M1 | Repo-Gerüst, Profil und Schema, `signals`, `modules`, `safety` mit Host-Tests, Simulator mit LVGL über SDL, Übersicht und eine Detailseite | `make test` grün, `make sim` zeigt Übersicht und Dach-Detail, S1–S4 als Tests grün |
-| M2 | Ganze Oberfläche im Simulator, i18n, Schrift, Tag/Nacht | **erledigt** (1.11.2026): alle Seiten der v1-Weboberfläche im Simulator bedienbar |
-| M3 | Gerät: Board bringup, Display (Viewe-Komponente), Touch, Hintergrundbeleuchtung | Oberfläche auf dem Gerät, Touch geht, Startzeit gemessen |
-| M4 | Treiber SM-I-009, SM-H-001, Sollwertleiter auf dem Tisch; Cerbo-MQTT über WLAN | Rohwerte in der Expertenansicht, Victron-Werte vom echten Cerbo |
-| M5 | Messmodus, SD-Logger, Kalibrier-Assistent, Webui mit Dateidownload | Messfahrt mit Original-E153 möglich |
-| M6 | (Daniel) Messungen am Fahrzeug, Profil füllen | keine `TODO_MEASURE` in Pflichtfeldern |
-| M7 | Betriebszustände, Light Sleep, Unterspannung | `idle`-Ruhestrom gemessen und dokumentiert |
-| M8 | Schaltfunktionen Heizung, Kühlbox, Dach; alle S-Tests grün | jede Funktion einzeln am Fahrzeug freigegeben |
-| M9 | OTA, Ereignislog, Feinschliff | Einbau-Version 2.0 |
+| M1 | Repository skeleton, profile and schema, `signals`, `modules`, `safety` with host tests, simulator with LVGL via SDL, overview and one detail page | `make test` green, `make sim` shows overview and roof detail, S1–S4 green as tests |
+| M2 | Complete user interface in the simulator, i18n, font, day/night | **done** (1 November 2026): all pages of the v1 web interface operable in the simulator |
+| M3 | Device: board bring-up, display (Viewe component), touch, backlight | user interface on the device, touch works, start-up time measured |
+| M4 | Drivers SM-I-009, SM-H-001, setpoint ladder on the bench; Cerbo MQTT via WLAN | raw values in the expert view, Victron values from the real Cerbo |
+| M5 | Measuring mode, SD logger, calibration assistant, web UI with file download | measurement drive with the original E153 possible |
+| M6 | (Daniel) measurements on the vehicle, fill in the profile | no `TODO_MEASURE` in mandatory fields |
+| M7 | Operating states, Light Sleep, undervoltage | `idle` quiescent current measured and documented |
+| M8 | Switching functions heater, fridge, roof; all S tests green | each function released individually on the vehicle |
+| M9 | OTA, event log, refinement | installation version 2.0 |
 
-M1 und M2 laufen ohne Hardware und können sofort beginnen.
+M1 and M2 run without hardware and can start immediately.
 
 ---
 
-## 13. Offene Punkte
+## 13. Open points
 
-| Nr. | Frage | Standard bis zur Klärung |
+| No. | Question | Default until clarified |
 | --- | --- | --- |
-| O2 | Regelt J1029 selbst? | Thermostat in der Firmware |
-| O5 | Ist A11 noch eingebaut? | DI5 nur loggen |
-| O6 | Wahrheitstabelle Dach, Pegel aller Ein-/Ausgänge | aus Messmodus |
-| O7 | Kennlinien G817, G249, G120, G126, Heizungs-Sollwert | `TODO_MEASURE`, «nicht kalibriert» |
-| O8 | D+ an T32b/29? | nur loggen |
-| O11 | Unterspannungsschwelle | 11,8 V für 60 s |
-| O15 | Viewe: MIPI-Version mit Touch, Touch-INT, Hintergrundbeleuchtung ein/aus, Init-Sequenz 6,8" | `display_t`-Schnittstelle, Rückfall `display_nhd68` |
-| O16 | Belegung DSI-Stecker und 5-V-Einspeisung des Boards | Viewe-Schaltplan |
-| O17 | SM-H-001: Adresse, eigene Pull-ups, 3,3 V vom Header, Relais-Abschaltung ohne Kommunikation (S11) | Sequent-Repository und Schaltplan |
-| O19 | Ruhestrom P4 mit WLAN | messen in M7 |
-| O20 | SM-H-001 direkt auf den Header des Boards stecken? | abgesetzt, bis geklärt |
-| O21 | Kühlbox: Typ der Kompressor-Elektronik, Pegel T32b/9 und T32b/10, G817-Kennlinie, Sollbereich und Hysterese des E153 | `TODO_MEASURE`, nur Simulation (`docs/KUEHLBOX.md`) |
-| O22 | Ausgangsart je Kanal (K1–K4): +12 V, Masse, Open-Drain, potentialfreier Kontakt | `drive: TODO_MEASURE`, Kanal schaltet nicht |
-| O23 | Heizungs-Sollwert: Widerstand je Stufe, Regelrichtung, Leiter-Entwurf | Leiter stromlos (`docs/MESSBLATT.md` 2) |
+| O2 | Does J1029 regulate on its own? | Thermostat in the firmware |
+| O5 | Is A11 still installed? | Log DI5 only |
+| O6 | Truth table of the roof, levels of all inputs/outputs | From measuring mode |
+| O7 | Characteristic curves G817, G249, G120, G126, heater setpoint | `TODO_MEASURE`, "not calibrated" |
+| O8 | D+ on T32b/29? | Log only |
+| O11 | Undervoltage threshold | 11.8 V for 60 s |
+| O15 | Viewe: MIPI version with touch, touch INT, backlight on/off, init sequence 6.8" | `display_t` interface, fallback `display_nhd68` |
+| O16 | Assignment of the DSI connector and 5 V supply of the board | Viewe schematic |
+| O17 | SM-H-001: address, own pull-ups, 3.3 V from the header, relay shutdown without communication (S11) | Sequent repository and schematic |
+| O19 | Quiescent current of the P4 with WLAN | Measure in M7 |
+| O20 | Plug the SM-H-001 directly onto the header of the board? | Mounted separately until clarified |
+| O21 | Fridge: type of compressor electronics, levels T32b/9 and T32b/10, G817 characteristic curve, setpoint range and hysteresis of the E153 | `TODO_MEASURE`, simulation only (`docs/FRIDGE.md`) |
+| O22 | Output type per channel (K1–K4): +12 V, ground, open drain, potential-free contact | `drive: TODO_MEASURE`, channel does not switch |
+| O23 | Heater setpoint: resistance per level, control direction, ladder design | Ladder de-energised (`docs/MEASUREMENTS.md` 2) |

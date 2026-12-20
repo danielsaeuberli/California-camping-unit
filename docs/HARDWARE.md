@@ -1,321 +1,321 @@
 # Cali Camping Unit – Hardware
 
-Version 2.2 | 2. November 2026 | Ersetzt Version 1.0 (Pi 5 + XIAO). Änderung gegenüber 2.1: Befunde aus den Viewe-Repositories (Abschnitt 6.1): Display-Stecker FPC1 ohne Touch-INT, Reset und Hintergrundbeleuchtung; kein Treiber für das 6,8"; Dimmen nicht nötig (Entscheid Daniel 2.11.2026). Änderung gegenüber 2.0: Viewe-Board und Viewe-MIPI-Display statt Waveshare + Newhaven, keine eigene Adapterplatine. Grundlage: Pin-Check Nr. 133, Hardware 1.0, Verkabelungsplan Entwurf 0.1
+Version 2.2 | 2 November 2026 | Replaces version 1.0 (Pi 5 + XIAO). Change from 2.1: findings from the Viewe repositories (section 6.1): display connector FPC1 without touch INT, reset and backlight; no driver for the 6.8"; dimming not required (decision by Daniel, 2 November 2026). Change from 2.0: Viewe board and Viewe MIPI display instead of Waveshare + Newhaven, no dedicated adapter board. Basis: pin check Nr. 133, Hardware 1.0, wiring plan draft 0.1
 
-Preise sind Budgetwerte in CHF, keine Offerten. Status «Bestätigen/Anfragen/Prüfen» heisst: vor der Bestellung klären.
+Prices are budget values in CHF, not quotations. Status "Confirm/Request/Check" means: clarify before ordering.
 
-## 0. Architekturentscheid 1.11.2026: ESP32-P4 regelt und zeigt an
+## 0. Architecture decision 1 November 2026: ESP32-P4 controls and displays
 
-Ein ESP32-P4 übernimmt Regelung, Anzeige und Victron-Anbindung. Pi 5, XIAO ESP32-S3, DCDC-USB, HDMI-Treiberplatine und die UART-Verbindung Pi ↔ XIAO entfallen. Board und Display kommen beide von Viewe und werden mit einem FPC-Kabel verbunden.
+An ESP32-P4 takes over control, display and the Victron connection. Pi 5, XIAO ESP32-S3, DCDC-USB, HDMI driver board and the UART connection Pi ↔ XIAO are removed. Board and display both come from Viewe and are connected with an FPC cable.
 
-| Thema | Entscheid |
+| Topic | Decision |
 | --- | --- |
-| Rechner | Viewe ESP32-P4-Pi-VIEWE (P4 + ESP32-C6 für WLAN, Ethernet, 2-Lane-DSI, 40-pol. Header in Pi-Belegung, 85 × 56 mm). Läuft dauernd. |
-| Regelung | Der P4 ist einziger Master für alle Ausgänge: Kühlschrank-Thermostat, Heizung (S+, Sollwertleiter), Dach inkl. Freigabe Zündung + Stillstand. |
-| Anzeige | Viewe 6,8" 480 × 1280, MIPI-DSI-Version mit kapazitivem Touch über I²C. Dasselbe Panel wie die bisher geplante HDMI-Version, Aussenmass 181 × 66,6 mm. Touch: Viewe-Wiki «Cap (I2C)», eine Viewe-Produktseite «kein Touch»; Variante mit Touch über die Bestellnummer klären (O15). Der Display-Stecker FPC1 des Boards führt nur DSI (2 Lanes), I²C und 3,3 V (Abschnitt 6.1). Für das 6,8" gibt es in Viewes Repositories keinen Treiber und keine Init-Sequenz (O15). |
-| Wecken | Display und Hintergrundbeleuchtung aus, wenn nicht bedient; Touch bleibt versorgt. Erste Berührung quittiert der Summer, sie löst keine Bedienung aus. **Offen:** Touch-INT liegt nicht auf FPC1. Entweder eigene INT-Leitung, falls das Panel sie herausführt, oder Touch aus Light Sleep zyklisch über I²C abfragen (Ruhestrom, O19). Entscheid nach Antwort Viewe (O15). |
-| Zündung | über DI10 des SM-I-009 (Optokoppler). Kein 12-V-Signal direkt an einen GPIO. |
-| I²C | Bus 0: SM-H-001 und SM-I-009. Bus 1: Touch über FPC1 an GPIO7 (SDA) / GPIO8 (SCL); im Viewe-BSP hängen dort auch die Audio-Codecs. P4 ist auf beiden einziger Master. |
-| Sequent-Karten | Abgesetzt wie bisher. Option: SM-H-001 direkt auf den Pi-kompatiblen Header stecken; eine Rückspeisung wie beim Pi entfällt, weil Board und Karten an derselben Dauerschiene hängen (O20). |
-| Software | ESP-IDF (C), Oberfläche in LVGL nach Vorlage `Camping_Unit_Oberflaeche_v2.html`. `SOFTWARE_SPEC_v1_0.md` muss neu geschrieben werden. |
-| Netzwerk | WLAN (C6) am Access Point des Cerbo für MQTT; Ethernet des P4 am LAN-Port des Camper-Routers für Fernzugriff, wenn der Router an ist. |
+| Computer | Viewe ESP32-P4-Pi-VIEWE (P4 + ESP32-C6 for WLAN, Ethernet, 2-lane DSI, 40-pin header with Pi pin assignment, 85 × 56 mm). Runs continuously. |
+| Control | The P4 is the only master for all outputs: fridge thermostat, heater (S+, setpoint ladder), roof including release by ignition + standstill. |
+| Display | Viewe 6.8" 480 × 1280, MIPI DSI version with capacitive touch via I²C. Same panel as the HDMI version planned up to now, outside dimensions 181 × 66.6 mm. Touch: Viewe wiki "Cap (I2C)", one Viewe product page "no touch"; clarify the variant with touch via the order number (O15). The display connector FPC1 of the board carries only DSI (2 lanes), I²C and 3.3 V (section 6.1). Viewe's repositories contain no driver and no init sequence for the 6.8" (O15). |
+| Wake-up | Display and backlight off when not operated; touch remains supplied. The buzzer acknowledges the first touch; it does not trigger any operation. **Open:** Touch INT is not on FPC1. Either a dedicated INT line, if the panel brings it out, or poll touch cyclically via I²C from Light Sleep (quiescent current, O19). Decision after Viewe's answer (O15). |
+| Ignition | via DI10 of the SM-I-009 (optocoupler). No 12 V signal directly to a GPIO. |
+| I²C | Bus 0: SM-H-001 and SM-I-009. Bus 1: touch via FPC1 on GPIO7 (SDA) / GPIO8 (SCL); in the Viewe BSP the audio codecs are also connected there. The P4 is the only master on both. |
+| Sequent cards | Remote-mounted as before. Option: plug the SM-H-001 directly onto the Pi-compatible header; back-feeding as with the Pi does not occur, because board and cards are connected to the same permanent supply rail (O20). |
+| Software | ESP-IDF (C), user interface in LVGL based on the template `Camping_Unit_Oberflaeche_v2.html`. `SOFTWARE_SPEC_v1_0.md` must be rewritten. |
+| Network | WLAN (C6) on the access point of the Cerbo for MQTT; Ethernet of the P4 on the LAN port of the camper router for remote access when the router is on. |
 
-**Folgen:**
-- Keine eigene Platine für die Anzeige, sofern Viewe die Versorgung und das Abschalten der Hintergrundbeleuchtung ohne Zusatzleitungen löst. FPC1 führt nur 3,3 V; das Viewe-BSP schaltet die Hintergrundbeleuchtung über GPIO23 und den LCD-Reset über GPIO22, beide nicht auf FPC1 (O15).
-- Dimmen ist nicht nötig (Entscheid Daniel 2.11.2026). Nötig ist nur Ein/Aus der Hintergrundbeleuchtung (Ruhestrom O19, Blendung nachts).
-- Rückfall, falls Viewe den 2-Lane-Betrieb nicht bestätigt: Newhaven NHD-6.8 mit eigener Adapterplatine (Anhang A) oder Waveshare 7,9" (207,8 × 69,8 mm, grössere Frontblende).
-- Rückfall 2, falls der Bauraum für 181 mm Aussenbreite nicht reicht (Messung B1, max. 18 cm): EastRising ER-TFT062-1, 6,2" 360 × 960, Aussenmass 156 × 59,9 mm, mit RGB-Schnittstelle und Adapter (Anhang B).
-- Die Oberfläche wird in LVGL neu gebaut; die React-Oberfläche entfällt. Fernzugriff nur über eine einfache Weboberfläche auf dem P4.
-- **Ruhestrom:** Ziel bleibt geparkt mit aktiver Regelung unter 1 W. Der P4 mit dauernd aktivem WLAN liegt ohne Stromsparmodus darüber. Light Sleep des P4 und Modem Sleep des C6 sind dafür Pflicht. Auf dem Prüfstand messen, bevor der Einbau festgelegt wird.
+**Consequences:**
+- No dedicated board for the display, provided Viewe solves the supply and the switching off of the backlight without additional lines. FPC1 carries only 3.3 V; the Viewe BSP switches the backlight via GPIO23 and the LCD reset via GPIO22, neither of them on FPC1 (O15).
+- Dimming is not required (decision by Daniel, 2 November 2026). Only on/off of the backlight is required (quiescent current O19, glare at night).
+- Fallback if Viewe does not confirm 2-lane operation: Newhaven NHD-6.8 with a dedicated adapter board (appendix A) or Waveshare 7.9" (207.8 × 69.8 mm, larger front bezel).
+- Fallback 2 if the installation space is not sufficient for 181 mm outside width (measurement B1, maximum 18 cm): EastRising ER-TFT062-1, 6.2" 360 × 960, outside dimensions 156 × 59.9 mm, with RGB interface and adapter (appendix B).
+- The user interface is rebuilt in LVGL; the React user interface is removed. Remote access only via a simple web interface on the P4.
+- **Quiescent current:** The target remains below 1 W when parked with active control. The P4 with permanently active WLAN exceeds this without power-saving mode. Light Sleep of the P4 and Modem Sleep of the C6 are therefore mandatory. Measure on the test bench before the installation is fixed.
 
-## 1. Übersicht
+## 1. Overview
 
 ```
-12 V Zweitbatterie ── F1 7,5 A ── Verpolschutz ── TVS ──┬── DC/DC 5 V 3 A (immer an) ──┬── ESP32-P4-Pi-VIEWE ── FPC1 (DSI 2 Lanes, I²C, 3,3 V) ── Viewe 6,8" MIPI
-                                                       │                              ├── SM-H-001, SM-I-009 (I²C 0)
-                                                       │                              └── Relaismodul H1–H4
-                                                       └── F2 2 A ── COM K1–K4
-Fahrzeug T32b / T6ap / T2p ── Breakout X1–X5 ── SM-H-001 (K1–K4, AI1–AI8) / SM-I-009 (DI1–DI16) / H1–H4
-P4 WLAN (C6) ── Access Point Cerbo GX (MQTT)
-P4 Ethernet ── LAN-Port Camper-Router (nur wenn Router an)
-Touch ── I²C 1 (GPIO7/8) über FPC1 ── P4; Touch-INT, LCD-Reset, Hintergrundbeleuchtung: Weg offen (O15)
+12 V second battery ── F1 7.5 A ── reverse-polarity protection ── TVS ──┬── DC/DC 5 V 3 A (always on) ──┬── ESP32-P4-Pi-VIEWE ── FPC1 (DSI 2 lanes, I²C, 3.3 V) ── Viewe 6.8" MIPI
+                                                                        │                               ├── SM-H-001, SM-I-009 (I²C 0)
+                                                                        │                               └── relay module H1–H4
+                                                                        └── F2 2 A ── COM K1–K4
+Vehicle T32b / T6ap / T2p ── breakout X1–X5 ── SM-H-001 (K1–K4, AI1–AI8) / SM-I-009 (DI1–DI16) / H1–H4
+P4 WLAN (C6) ── access point Cerbo GX (MQTT)
+P4 Ethernet ── LAN port camper router (only when router on)
+Touch ── I²C 1 (GPIO7/8) via FPC1 ── P4; touch INT, LCD reset, backlight: path open (O15)
 ```
 
-## 2. Bereits im Fahrzeug (nicht kaufen)
+## 2. Already in the vehicle (do not buy)
 
-| Gerät | Rolle | Zu prüfen |
+| Device | Role | To check |
 | --- | --- | --- |
-| Victron Cerbo GX | Datenquelle Batterie, Laden, 230 V über MQTT | MQTT einschalten; Access Point an lassen; MQTT über den Access Point testen (O10) |
-| Camper-Router (WLAN) | Fernzugriff, nur zeitweise an | Modell und freier LAN-Port |
-| Victron MultiPlus Compact (Annahme 12/1600/70) | Wechselrichter, Ladegerät, Netzumschaltung | Typenschild |
-| Batteriemonitor (SmartShunt/BMV?) | SoC | vorhanden? Ohne Shunt kein SoC |
-| J768, J698/J1029, J604, G817, G249, G120, G126 | VW-Originalgeräte, bleiben | – |
-| A11 VW-Ladegerät | evtl. durch MultiPlus ersetzt | eingebaut oder nicht (O5) |
-| N162 VW-Shunt | wird nicht mehr gebraucht | T32b/25, /26 nur auf Breakout |
+| Victron Cerbo GX | Data source for battery, charging, 230 V via MQTT | Enable MQTT; leave the access point on; test MQTT via the access point (O10) |
+| Camper router (WLAN) | Remote access, only on at times | Model and free LAN port |
+| Victron MultiPlus Compact (assumption 12/1600/70) | Inverter, charger, mains transfer | Rating plate |
+| Battery monitor (SmartShunt/BMV?) | SoC | Present? Without a shunt, no SoC |
+| J768, J698/J1029, J604, G817, G249, G120, G126 | VW original devices, remain | – |
+| A11 VW charger | possibly replaced by the MultiPlus | installed or not (O5) |
+| N162 VW shunt | no longer needed | T32b/25, /26 to breakout only |
 
-## 3. Stückliste
+## 3. Bill of materials
 
-Bezugsquellen pro Position: [STUECKLISTE.md](STUECKLISTE.md).
+Sources per item: [PARTS_LIST.md](PARTS_LIST.md).
 
-| Pos | Gruppe | Bauteil | Modell | Menge | Status | CHF/Stk | CHF | Funktion | Hinweis |
+| Item | Group | Component | Model | Quantity | Status | CHF/unit | CHF | Function | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Rechner | ESP32-P4-Board mit C6, Ethernet, 2-Lane-DSI | Viewe ESP32-P4-Pi-VIEWE | 1 | Bestellen | 18.00 | 18.00 | Regelung, Anzeige, Netzwerk | 17.99 USD; Schaltpläne auf GitHub |
-| 3 | Rechner | microSD 32 GB High Endurance | A1 | 1 | Bestätigen | 18.00 | 18.00 | Messdaten, Ereignislog | Kartenslot am Board prüfen |
-| 4 | Rechner | RTC-Batterie oder -Akku | passend zum Board | 1 | Bestätigen | 6.00 | 6.00 | Uhrzeit ohne Netz | RTC am Board prüfen |
-| 5 | Anzeige | 6,8" 480×1280 IPS, MIPI DSI, CTP über I²C | Viewe, Bestellnummer angefragt | 1 | Anfragen | 45.00 | 45.00 | Anzeige und Bedienung | nicht die -HMD-H-Version |
-| 6 | Anzeige | FPC- oder Zwischenkabel Board ↔ Display | Viewe | 1 | Anfragen | 5.00 | 5.00 | DSI, I²C, 3,3 V | Länge nach Einbau; Zusatzleitungen INT/Reset/Hintergrundbeleuchtung? (O15) |
-| 11 | I/O | Home Automation HAT | Sequent SM-H-001 | 1 | Geplant | 80.00 | 80.00 | K1–K4, AI1–AI8 | abgesetzt, nicht gesteckt |
-| 12 | Strom | DC/DC 12 → 5 V, 3 A, kleiner Ruhestrom | Pololu D36V28F5 (Vorschlag) | 1 | Prüfen | 30.00 | 30.00 | 5 V Dauer | Ruhestrom und Wirkungsgrad bei kleiner Last prüfen |
-| 13 | I/O | 16 LV-Digitaleingänge | Sequent SM-I-009 | 1 | Geplant | 60.00 | 60.00 | DI1–DI16 (3–24 V) | Adresse 0x27 (Level 0) |
-| 14 | Heizung | 4-fach-Relaismodul, getrennte COM/NC/NO | Purecrea 420053 | 1 | Geplant | 12.90 | 12.90 | H1–H4 Sollwertleiter | Einschaltpegel bei 3,3-V-Logik prüfen |
-| 15 | Bedienung | Summer 5 V + Transistor | Piezo aktiv | 1 | Bestellen | 4.00 | 4.00 | Quittung Berührung | |
-| 16 | Heizung | Präzisionswiderstand Basis der Sollwertleiter | Metallfilm 0,1 % | 1 | **Nicht bestellen** | 4.00 | 4.00 | Basis der Sollwertleiter | Wert erst nach Messung T2p je Stufe (O23). Der frühere Wert 1750 Ω ist ein unvalidierter Entwurf |
-| 17 | Heizung | Präzisionswiderstände Segmente H1–H4 | Metallfilm 0,1 % | 1 | **Nicht bestellen** | 8.00 | 8.00 | Segmente H1–H4 | dito; 27,4 / 54,9 / 110 / 237 Ω gehören zum unvalidierten Entwurf |
-| 18 | Fahrzeug | Gegenstecker T32b | VW, Codierung am E153 ablesen | 1 | Bestätigen | 35.00 | 35.00 | Originalkabelbaum | Teilenummer nach Gehäusefoto |
-| 19 | Fahrzeug | MQS-Kontakte/Reparaturleitungen | 32 + 6 Reserve | 38 | Bestellen | 2.20 | 83.60 | alle 32 Pins | |
-| 20 | Fahrzeug | Gegenstecker T6ap komplett | VW | 1 | Bestätigen | 18.00 | 18.00 | Heizung, Zündung | |
-| 21 | Fahrzeug | Gegenstecker T2p komplett | VW | 1 | Bestätigen | 10.00 | 10.00 | Heizungssollwert | |
-| 22 | Breakout | 8-pol. Panel-Durchführung | Phoenix DFK-MSTB 2,5/8 | 5 | Bestellen | 22.00 | 110.00 | X1–X4 T32b, X5 T6ap + T2p | X5 neu |
-| 23 | Breakout | 8-pol. Gegenstecker | Phoenix MSTB 2,5/8-STF-5,08 | 10 | Bestellen | 10.00 | 100.00 | 5 innen, 5 aussen | |
-| 24 | Verdrahtung | FLRY-B 0,35 mm², farbig | Meter | 25 | Bestellen | 1.20 | 30.00 | Signalleitungen | |
-| 25 | Verdrahtung | FLRY-B 1,0 mm² rot/braun | Meter | 5 | Bestellen | 2.00 | 10.00 | Versorgung, Masse | |
-| 26 | Verdrahtung | Adermarker 01–32 + Schrumpfschlauch | Set | 1 | Bestellen | 22.00 | 22.00 | Beschriftung beidseitig | |
-| 27 | Verdrahtung | Micro-Fit-Serviceverbinder 12-pol. | Molex | 3 | Bestellen | 12.00 | 36.00 | Module trennbar | |
-| 28 | Strom | ATO-Sicherungshalter + 7,5 A | Inline | 1 | Bestellen | 12.00 | 12.00 | 12-V-Zuleitung Unit (F1) | eigene Zuleitung, nicht über SH21 |
-| 29 | Strom | Lastabwurf-TVS | Littelfuse SLD15-018 | 1 | Abstimmen | 22.00 | 22.00 | 12-V-Eingang | Klemmspannung mit Wandler abstimmen |
-| 30 | Strom | Verpolschutz 10 A | Ideal-Diode-Modul | 1 | Bestätigen | 35.00 | 35.00 | 12-V-Eingang | |
-| 36 | Service | Panel-USB-C-Verlängerung | mit Kappe | 1 | Bestellen | 18.00 | 18.00 | Flashen, Service | |
-| 41 | I/O | I²C-Leitung zu beiden Sequent-Karten | LiYCY 4×0,25 mm² + 2×20-Adapter | 1 | Bestätigen | 15.00 | 15.00 | I²C 0 | max. ca. 30 cm; Pull-ups 2,2 kΩ |
-| 42 | Netz | Patchkabel Cat 6, flach | Länge nach Einbau | 1 | Bestellen | 8.00 | 8.00 | P4 ↔ Camper-Router | |
-| 43 | Messung | Messnetzwerk: Pull-ups, Teiler, BAT54S | Metallfilm 0,1 %, Sortiment | 1 | Bestellen | 12.00 | 12.00 | AI1–AI8 | |
-| 44 | Strom | ATO-Sicherungshalter + 2 A | Inline | 1 | Bestellen | 6.00 | 6.00 | COM K1–K4 (F2) | |
-| | | **Zwischensumme** | | | | | **873.50** | | |
-| | | Reserve 15 % | | | | | 131.03 | | |
-| | | **Planungsbudget** | | | | | **1'004.53** | | |
+| 1 | Computer | ESP32-P4 board with C6, Ethernet, 2-lane DSI | Viewe ESP32-P4-Pi-VIEWE | 1 | Order | 18.00 | 18.00 | Control, display, network | 17.99 USD; schematics on GitHub |
+| 3 | Computer | microSD 32 GB High Endurance | A1 | 1 | Confirm | 18.00 | 18.00 | Measurement data, event log | Check card slot on the board |
+| 4 | Computer | RTC battery or rechargeable cell | to suit the board | 1 | Confirm | 6.00 | 6.00 | Time of day without network | Check RTC on the board |
+| 5 | Display | 6.8" 480×1280 IPS, MIPI DSI, CTP via I²C | Viewe, order number requested | 1 | Request | 45.00 | 45.00 | Display and operation | not the -HMD-H version |
+| 6 | Display | FPC or intermediate cable board ↔ display | Viewe | 1 | Request | 5.00 | 5.00 | DSI, I²C, 3.3 V | Length according to installation; additional lines INT/reset/backlight? (O15) |
+| 11 | I/O | Home Automation HAT | Sequent SM-H-001 | 1 | Planned | 80.00 | 80.00 | K1–K4, AI1–AI8 | remote-mounted, not stacked |
+| 12 | Power | DC/DC 12 → 5 V, 3 A, low quiescent current | Pololu D36V28F5 (proposal) | 1 | Check | 30.00 | 30.00 | 5 V permanent | Check quiescent current and efficiency at low load |
+| 13 | I/O | 16 LV digital inputs | Sequent SM-I-009 | 1 | Planned | 60.00 | 60.00 | DI1–DI16 (3–24 V) | Address 0x27 (level 0) |
+| 14 | Heater | 4-channel relay module, separate COM/NC/NO | Purecrea 420053 | 1 | Planned | 12.90 | 12.90 | H1–H4 setpoint ladder | Check switch-on level with 3.3 V logic |
+| 15 | Operation | Buzzer 5 V + transistor | Active piezo | 1 | Order | 4.00 | 4.00 | Touch acknowledgement | |
+| 16 | Heater | Precision resistor, base of the setpoint ladder | Metal film 0.1 % | 1 | **Do not order** | 4.00 | 4.00 | Base of the setpoint ladder | Value only after measuring T2p at each step (O23). The earlier value 1750 Ω is an unvalidated draft |
+| 17 | Heater | Precision resistors, segments H1–H4 | Metal film 0.1 % | 1 | **Do not order** | 8.00 | 8.00 | Segments H1–H4 | Same as above; 27.4 / 54.9 / 110 / 237 Ω belong to the unvalidated draft |
+| 18 | Vehicle | Mating connector T32b | VW, read the coding on the E153 | 1 | Confirm | 35.00 | 35.00 | Original wiring harness | Part number from housing photo |
+| 19 | Vehicle | MQS contacts/repair wires | 32 + 6 spare | 38 | Order | 2.20 | 83.60 | All 32 pins | |
+| 20 | Vehicle | Mating connector T6ap, complete | VW | 1 | Confirm | 18.00 | 18.00 | Heater, ignition | |
+| 21 | Vehicle | Mating connector T2p, complete | VW | 1 | Confirm | 10.00 | 10.00 | Heater setpoint | |
+| 22 | Breakout | 8-pole panel feed-through | Phoenix DFK-MSTB 2,5/8 | 5 | Order | 22.00 | 110.00 | X1–X4 T32b, X5 T6ap + T2p | X5 new |
+| 23 | Breakout | 8-pole mating plug | Phoenix MSTB 2,5/8-STF-5,08 | 10 | Order | 10.00 | 100.00 | 5 inside, 5 outside | |
+| 24 | Wiring | FLRY-B 0.35 mm², coloured | Metre | 25 | Order | 1.20 | 30.00 | Signal wires | |
+| 25 | Wiring | FLRY-B 1.0 mm² red/brown | Metre | 5 | Order | 2.00 | 10.00 | Supply, ground | |
+| 26 | Wiring | Wire markers 01–32 + heat-shrink tubing | Set | 1 | Order | 22.00 | 22.00 | Labelling at both ends | |
+| 27 | Wiring | Micro-Fit service connector, 12-pole | Molex | 3 | Order | 12.00 | 36.00 | Modules separable | |
+| 28 | Power | ATO fuse holder + 7.5 A | Inline | 1 | Order | 12.00 | 12.00 | 12 V supply line of the unit (F1) | Dedicated supply line, not via SH21 |
+| 29 | Power | Load-dump TVS | Littelfuse SLD15-018 | 1 | Coordinate | 22.00 | 22.00 | 12 V input | Match the clamping voltage to the converter |
+| 30 | Power | Reverse-polarity protection 10 A | Ideal-diode module | 1 | Confirm | 35.00 | 35.00 | 12 V input | |
+| 36 | Service | Panel-mount USB-C extension | With cap | 1 | Order | 18.00 | 18.00 | Flashing, service | |
+| 41 | I/O | I²C cable to both Sequent cards | LiYCY 4×0.25 mm² + 2×20 adapter | 1 | Confirm | 15.00 | 15.00 | I²C 0 | Maximum approximately 30 cm; pull-ups 2.2 kΩ |
+| 42 | Network | Patch cable Cat 6, flat | Length according to installation | 1 | Order | 8.00 | 8.00 | P4 ↔ camper router | |
+| 43 | Measurement | Measurement network: pull-ups, dividers, BAT54S | Metal film 0.1 %, assortment | 1 | Order | 12.00 | 12.00 | AI1–AI8 | |
+| 44 | Power | ATO fuse holder + 2 A | Inline | 1 | Order | 6.00 | 6.00 | COM K1–K4 (F2) | |
+| | | **Subtotal** | | | | | **873.50** | | |
+| | | Contingency 15 % | | | | | 131.03 | | |
+| | | **Planning budget** | | | | | **1004.53** | | |
 
-Entfallen gegenüber 1.0: Raspberry Pi 5, Active Cooler, HDMI-Treiberplatine, separater Touch, Micro-HDMI-Kabel, DCDC-USB, Pololu D36V6F5, XIAO ESP32-S3. Entfallen gegenüber 2.0: Waveshare ESP32-P4-NANO, Newhaven-Display, DSI-Adapterplatine, LED-Treiber, 3,3-V-Regler, Molex-Stecker.
+Removed compared with 1.0: Raspberry Pi 5, Active Cooler, HDMI driver board, separate touch panel, Micro-HDMI cable, DCDC-USB, Pololu D36V6F5, XIAO ESP32-S3. Removed compared with 2.0: Waveshare ESP32-P4-NANO, Newhaven display, DSI adapter board, LED driver, 3.3 V regulator, Molex connectors.
 
-Noch nicht budgetiert (Menge erst nach Bauraumaufnahme): Pos. 31 Aluträger, 32 Gehäuse, 33 Frontblende für den E153-Ausschnitt, 34 Abstandshalter, 35 EPDM-Dichtung, 37 Testbuchsen, 38 Kabelschutz, 39 Lötstützpunkte, 40 MQS-Crimpwerkzeug. Richtwert zusammen rund CHF 400.
+Not yet budgeted (quantity only after the survey of the installation space): items 31 aluminium carrier, 32 enclosure, 33 front bezel for the E153 cutout, 34 standoffs, 35 EPDM seal, 37 test sockets, 38 cable protection, 39 solder tag strips, 40 MQS crimp tool. Guide value for all of these together approximately CHF 400.
 
-### Prüfstand (für Entwicklung, nicht im Fahrzeug)
+### Test bench (for development, not in the vehicle)
 
-| Teil | Zweck | CHF |
+| Part | Purpose | CHF |
 | --- | --- | --- |
-| Labornetzteil 0–15 V / 5 A | Unit am Tisch, Unterspannung testen | vorhanden? |
-| Prüfbrett: 8 Kippschalter (12 V), 4 Potis 0–2 kΩ, 4 LEDs mit Vorwiderstand | DI, Tankgeber/NTC und K1–K4 nachbilden | 25 |
-| USB-Logikanalysator 8 Kanäle (optional) | Pulse und Wahrheitstabelle mitschreiben | 20 |
-| USB-Leistungsmesser oder Shunt-Messung 12 V | Ruhestrom messen | 25 |
+| Laboratory power supply 0–15 V / 5 A | Unit on the bench, test undervoltage | Available? |
+| Test board: 8 toggle switches (12 V), 4 potentiometers 0–2 kΩ, 4 LEDs with series resistor | Emulate DI, tank senders/NTC and K1–K4 | 25 |
+| USB logic analyser, 8 channels (optional) | Record pulses and truth table | 20 |
+| USB power meter or shunt measurement 12 V | Measure quiescent current | 25 |
 
-## 4. Kanalbelegung
+## 4. Channel assignment
 
-Quelle der Wahrheit für die Software ist `profiles/t6-california-a8l-2018.json`. Diese Tabelle muss damit übereinstimmen. Die Fahrzeugseite ist unverändert gegenüber 1.0.
+The source of truth for the software is `profiles/t6-california-a8l-2018.json`. This table must match it. The vehicle side is unchanged compared with 1.0.
 
-### 4.1 Ausgänge
+### 4.1 Outputs
 
-| Kanal | Karte | VW-Pin | Gerät | Schaltet | Bemerkung |
+| Channel | Card | VW pin | Device | Switches | Remark |
 | --- | --- | --- | --- | --- | --- |
-| K1 | SM-H-001 Relais 1 | T32b/11 | J768 Dach Befehl A | +12 V über COM (Annahme) | Richtung und Pegel messen (O6) |
-| K2 | SM-H-001 Relais 2 | T32b/12 | J768 Dach Befehl B | +12 V | dito |
-| K3 | SM-H-001 Relais 3 | T32b/10 | J1029 Kühlanforderung (Klemme K4) | **unbekannt** (+12 V war Entwurfsannahme) | Ausgangsart erst nach Messung und Elektronik-Datenblatt (`docs/KUEHLBOX.md`) |
-| K4 | SM-H-001 Relais 4 | T6ap/3 | J604 S+ | +12 V | Zuordnung zu T6ap/2 messen |
-| K5–K8 | SM-H-001 Relais 5–8 | – | frei | – | nicht für Sollwertleiter (gemeinsame COM) |
-| H1 | Relaismodul IN1, P4-GPIO | T2p | Segment, Wert offen (O23) | NC überbrückt | Relais an = Segment wirksam |
-| H2 | Relaismodul IN2, P4-GPIO | T2p | Segment, Wert offen (O23) | NC | |
-| H3 | Relaismodul IN3, P4-GPIO | T2p | Segment, Wert offen (O23) | NC | |
-| H4 | Relaismodul IN4, P4-GPIO | T2p | Segment, Wert offen (O23) | NC | Werte erst nach Messung |
+| K1 | SM-H-001 relay 1 | T32b/11 | J768 roof command A | +12 V via COM (assumption) | Measure direction and level (O6) |
+| K2 | SM-H-001 relay 2 | T32b/12 | J768 roof command B | +12 V | Same as above |
+| K3 | SM-H-001 relay 3 | T32b/10 | J1029 cooling request (terminal K4) | **unknown** (+12 V was a design assumption) | Output type only after measurement and the electronics datasheet (`docs/FRIDGE.md`) |
+| K4 | SM-H-001 relay 4 | T6ap/3 | J604 S+ | +12 V | Measure the assignment relative to T6ap/2 |
+| K5–K8 | SM-H-001 relays 5–8 | – | free | – | not for the setpoint ladder (common COM) |
+| H1 | Relay module IN1, P4 GPIO | T2p | Segment, value open (O23) | NC bridged | Relay on = segment effective |
+| H2 | Relay module IN2, P4 GPIO | T2p | Segment, value open (O23) | NC | |
+| H3 | Relay module IN3, P4 GPIO | T2p | Segment, value open (O23) | NC | |
+| H4 | Relay module IN4, P4 GPIO | T2p | Segment, value open (O23) | NC | Values only after measurement |
 
-**COM K1–K4:** Die vier Relais teilen sich eine COM. Annahme: alle schalten +12 V über F2 (2 A). Zeigt die Messung, dass ein Eingang nach Masse geschaltet werden muss, braucht dieser Kanal ein Relais aus der zweiten Gruppe (K5–K8) mit COM auf Masse.
+**COM K1–K4:** The four relays share one COM. Assumption: all of them switch +12 V via F2 (2 A). If the measurement shows that an input must be switched to ground, this channel needs a relay from the second group (K5–K8) with COM on ground.
 
-**Sollwertleiter (T2p/1–T2p/2, 10 Stufen):** Belegte Quellenwerte nur Stufe 1 = 333 Ω, Stufe 5 = 839 Ω, Stufe 10 = 1993 Ω (Tristan, Pekaway-Forum, Abschnitt «Eberspächer», https://forum.pekaway.de/t/webasto-und-der-w-bus-erklart-und-viele-gerate-implementieren/1897; kein Nachweis für dieses Fahrzeug). Die Zwischenstufen 2–4 und 6–9 (ca. 439, 558, 690, 1008, 1201, 1424, 1685 Ω) sind frühere, nicht belegte Schätzungen und werden nicht verwendet. **Unvalidierter anderer Entwurf:** Leiter 1750 Ω + Segmente 27,4 / 54,9 / 110 / 237 Ω (1750–2179,3 Ω, 16 Kombinationen); passt nicht zum Bereich 333–1993 Ω und ist keine Zehnstufen-Tabelle. Leiter-Entwurf erst nach Messung aller zehn Stufen am E153-seitigen T2p (`docs/MESSBLATT.md` 2): Zielwiderstand und tatsächlich erzeugten Widerstand je Stufe abgleichen. Stromlos überbrücken die NC-Kontakte alle Segmente.
+**Setpoint ladder (T2p/1–T2p/2, 10 steps):** Documented source values exist only for step 1 = 333 Ω, step 5 = 839 Ω, step 10 = 1993 Ω (Tristan, Pekaway forum, section "Eberspächer", https://forum.pekaway.de/t/webasto-und-der-w-bus-erklart-und-viele-gerate-implementieren/1897; no evidence for this vehicle). The intermediate steps 2–4 and 6–9 (approximately 439, 558, 690, 1008, 1201, 1424, 1685 Ω) are earlier, undocumented estimates and are not used. **Unvalidated other draft:** ladder 1750 Ω + segments 27.4 / 54.9 / 110 / 237 Ω (1750–2179.3 Ω, 16 combinations); it does not match the range 333–1993 Ω and is not a ten-step table. Ladder design only after measuring all ten steps at the E153-side T2p (`docs/MEASUREMENTS.md` 2): compare the target resistance and the resistance actually produced at each step. When de-energised, the NC contacts bridge all segments.
 
-### 4.2 Digitaleingänge (SM-I-009, 3–24 V, Adresse 0x27)
+### 4.2 Digital inputs (SM-I-009, 3–24 V, address 0x27)
 
-| Kanal | VW-Pin | Signal | Bemerkung |
+| Channel | VW pin | Signal | Remark |
 | --- | --- | --- | --- |
-| DI1 | T32b/15 | J768 Rückmeldung A | |
-| DI2 | T32b/14 | J768 Rückmeldung B | |
-| DI3 | T32b/9 | Kühlbox Diagnose Klemme D | Polarität und Protokoll unbekannt («low-aktiv» ist Hypothese); vorerst nur Rohaufzeichnung |
-| DI4 | T6ap/2 | J604 Betriebsanzeige | |
-| DI5 | T32b/22 | A11 Ladegerät Status | evtl. ohne Funktion (O5) |
-| DI6 | T32b/3 | Geschwindigkeitssignal J285 | Flankenzähler der Karte (Register 25 ff.) statt Abfrage; löst O14 |
-| DI7 | T32b/27 | Klemme 58d (dimmbare Instrumentenbeleuchtung) | |
-| DI8 | T32b/28 | Klemme 86s | |
-| DI9 | T32b/29 | J519 T73a/3, Hypothese D+ | messen |
-| DI10 | T32b/30 | Zündung 15a (SC34) | einziger Zündungseingang des P4 |
-| DI11 | T6ap/4 | 58d Variante ohne dimmbare Beleuchtung | nur falls belegt |
-| DI12 | T6ap/6 | 15a Variante (SC32) | Reserve |
-| DI13–16 | – | frei | |
+| DI1 | T32b/15 | J768 feedback A | |
+| DI2 | T32b/14 | J768 feedback B | |
+| DI3 | T32b/9 | Fridge diagnostics terminal D | Polarity and protocol unknown ("active low" is a hypothesis); for now raw recording only |
+| DI4 | T6ap/2 | J604 operating indicator | |
+| DI5 | T32b/22 | A11 charger status | possibly without function (O5) |
+| DI6 | T32b/3 | Speed signal J285 | Edge counter of the card (registers 25 onward) instead of polling; resolves O14 |
+| DI7 | T32b/27 | Terminal 58d (dimmable instrument lighting) | |
+| DI8 | T32b/28 | Terminal 86s | |
+| DI9 | T32b/29 | J519 T73a/3, hypothesis D+ | measure |
+| DI10 | T32b/30 | Ignition 15a (SC34) | only ignition input of the P4 |
+| DI11 | T6ap/4 | 58d variant without dimmable lighting | only if populated |
+| DI12 | T6ap/6 | 15a variant (SC32) | Spare |
+| DI13–16 | – | free | |
 
-### 4.3 Analogeingänge (SM-H-001, max. 3,0 V)
+### 4.3 Analogue inputs (SM-H-001, maximum 3.0 V)
 
-Die Analogeingänge des SM-H-001 messen 0–3,3 V, laut V4-Händlerangabe max. 3 V. Keine Schutzdioden; v3 hat pro Kanal einen eingebauten 15-kΩ-Pull-up auf 3,3 V. Pull-ups nur von 3,3 V, alle 12-V-Teiler auf ≤ 3,0 V (z. B. 47 kΩ / 10 kΩ), Serienwiderstand plus Klemmdiode auf 3,3 V (BAT54S). Platinenversion und eingebauten Pull-up vor der Auslegung prüfen.
+The analogue inputs of the SM-H-001 measure 0–3.3 V, according to the V4 dealer specification maximum 3 V. No protection diodes; v3 has a built-in 15 kΩ pull-up to 3.3 V on each channel. Pull-ups only from 3.3 V, all 12 V dividers to ≤ 3.0 V (for example 47 kΩ / 10 kΩ), series resistor plus clamping diode to 3.3 V (BAT54S). Check the board version and the built-in pull-up before dimensioning.
 
-| Kanal | VW-Pin | Geber | Messnetzwerk |
+| Channel | VW pin | Sender | Measurement network |
 | --- | --- | --- | --- |
-| AI1 | T32b/7 (A), /8 (B) | G817 Kühlbox-Fühler (Typ und Kennlinie unbekannt) | Pull-up nach Messung (`TODO_MEASURE`) |
-| AI2 | T32b/20, /21 | G120 Frischwasser, 4 Stufen | Pull-up nach Messung der Stufenwiderstände |
-| AI3 | T32b/18, /19 | G126 Abwasser, voll/nicht voll | dito |
-| AI4 | T32b/16, /17 | G249 NTC aussen | dito |
-| AI5 | – | Referenz 3,3-V-Schiene (ratiometrisch) | Teiler auf ≤ 3,0 V |
-| AI6 | T32b/11 | Dachbefehl A (Messmodus) | Teiler 16 V → ≤ 3,0 V + Klemmdiode |
-| AI7 | T32b/12 | Dachbefehl B (Messmodus) | dito |
-| AI8 | T32b/32 | Batteriespannung, Rückfall ohne Cerbo | dito |
+| AI1 | T32b/7 (A), /8 (B) | G817 fridge sensor (type and characteristic unknown) | Pull-up after measurement (`TODO_MEASURE`) |
+| AI2 | T32b/20, /21 | G120 fresh water, 4 steps | Pull-up after measuring the step resistances |
+| AI3 | T32b/18, /19 | G126 waste water, full/not full | Same as above |
+| AI4 | T32b/16, /17 | G249 NTC outside | Same as above |
+| AI5 | – | Reference 3.3 V rail (ratiometric) | Divider to ≤ 3.0 V |
+| AI6 | T32b/11 | Roof command A (measurement mode) | Divider 16 V → ≤ 3.0 V + clamping diode |
+| AI7 | T32b/12 | Roof command B (measurement mode) | Same as above |
+| AI8 | T32b/32 | Battery voltage, fallback without Cerbo | Same as above |
 
-**Achtung Messmodus:** Solange das Original-E153 angeschlossen ist, keine Pull-ups an AI1–AI4. Im Messmodus die Pull-ups über die Patchstecker abtrennen und nur hochohmig mithören.
+**Caution, measurement mode:** As long as the original E153 is connected, no pull-ups on AI1–AI4. In measurement mode, disconnect the pull-ups via the patch connectors and only monitor at high impedance.
 
-### 4.4 GPIO-Budget ESP32-P4
+### 4.4 GPIO budget ESP32-P4
 
-GPIO-Nummern nach dem Pinout des ESP32-P4-Pi-VIEWE festlegen. Display-Signale auf FPC1 siehe Abschnitt 6.1; GPIO22/23 sind die Belegung im Viewe-BSP.
+Define the GPIO numbers according to the pinout of the ESP32-P4-Pi-VIEWE. For the display signals on FPC1, see section 6.1; GPIO22/23 are the assignment in the Viewe BSP.
 
-| Funktion | Richtung | Ziel | Bemerkung |
+| Function | Direction | Target | Remark |
 | --- | --- | --- | --- |
-| I2C0 SDA, SCL | bidir. | SM-H-001, SM-I-009 | Pull-ups 2,2 kΩ auf 3,3 V |
-| I2C1 SDA, SCL | bidir. | Touch | GPIO7 / GPIO8, auf FPC1; im BSP mit den Audio-Codecs geteilt |
-| Touch INT | ein | Touch | nicht auf FPC1; eigene Leitung nur, wenn das Panel INT herausführt (O15). Sonst Abfrage über I²C |
-| Touch RST | aus | Touch | im BSP nicht belegt |
-| Display Reset | aus | Panel | GPIO22 im BSP, nicht auf FPC1 (O15) |
-| Hintergrundbeleuchtung ein/aus | aus | Panel | GPIO23 im BSP (LEDC), nicht auf FPC1; Dimmen nicht nötig (O15) |
-| H1–H4 | aus | Relaismodul | Ruhezustand stromlos |
-| Summer | aus | Transistor | |
-| SM-I-009 INT | ein | Karte | optional, Pin laut Schaltplan |
-| **Summe** | | | **ca. 14 Pins** plus DSI |
+| I2C0 SDA, SCL | Bidirectional | SM-H-001, SM-I-009 | Pull-ups 2.2 kΩ to 3.3 V |
+| I2C1 SDA, SCL | Bidirectional | Touch | GPIO7 / GPIO8, on FPC1; shared with the audio codecs in the BSP |
+| Touch INT | In | Touch | not on FPC1; dedicated line only if the panel brings out INT (O15). Otherwise polling via I²C |
+| Touch RST | Out | Touch | not assigned in the BSP |
+| Display Reset | Out | Panel | GPIO22 in the BSP, not on FPC1 (O15) |
+| Backlight on/off | Out | Panel | GPIO23 in the BSP (LEDC), not on FPC1; dimming not required (O15) |
+| H1–H4 | Out | Relay module | Idle state de-energised |
+| Buzzer | Out | Transistor | |
+| SM-I-009 INT | In | Card | optional, pin according to the schematic |
+| **Total** | | | **approximately 14 pins** plus DSI |
 
-## 5. Stromversorgung
+## 5. Power supply
 
-### 5.1 Leistungsbudget 5 V
+### 5.1 Power budget 5 V
 
-| Verbraucher | typ. A | Spitze A | Bemerkung |
+| Load | Typical A | Peak A | Remark |
 | --- | --- | --- | --- |
-| ESP32-P4-Pi-VIEWE inkl. C6 | 0,25 | 0,60 | mit Stromsparmodus tiefer |
-| SM-H-001 | 0,15 | 0,60 | 8 Relais an |
-| SM-I-009 | 0,05 | 0,10 | |
-| Relaismodul H1–H4 | 0,00 | 0,30 | |
-| Display inkl. Hintergrundbeleuchtung | 0,35 | 0,50 | Schätzung; Datenblatt der MIPI-Version abwarten. Nur wenn Display an. FPC1 liefert nur 3,3 V; Weg der Versorgung offen (O15) |
-| Touch | 0,01 | 0,02 | dauernd versorgt |
-| Summer | 0,00 | 0,03 | |
-| **Gesamt** | **0,81** | **2,15** | Display an |
+| ESP32-P4-Pi-VIEWE including C6 | 0.25 | 0.60 | lower with power-saving mode |
+| SM-H-001 | 0.15 | 0.60 | 8 relays on |
+| SM-I-009 | 0.05 | 0.10 | |
+| Relay module H1–H4 | 0.00 | 0.30 | |
+| Display including backlight | 0.35 | 0.50 | Estimate; wait for the datasheet of the MIPI version. Only when the display is on. FPC1 supplies only 3.3 V; supply path open (O15) |
+| Touch | 0.01 | 0.02 | permanently supplied |
+| Buzzer | 0.00 | 0.03 | |
+| **Total** | **0.81** | **2.15** | Display on |
 
-Geparkt mit dunklem Display ohne angezogene Relais: P4, Touch, Karten. Schätzung 0,3–0,5 A an 5 V (1,5–2,5 W) ohne Stromsparmodus. Mit Light Sleep und Modem Sleep Ziel unter 1 W. Auf dem Prüfstand messen.
+Parked with dark display and no energised relays: P4, touch, cards. Estimate 0.3–0.5 A at 5 V (1.5–2.5 W) without power-saving mode. With Light Sleep and Modem Sleep, target below 1 W. Measure on the test bench.
 
-### 5.2 Regeln
+### 5.2 Rules
 
-- Eigene 12-V-Zuleitung mit 7,5 A (F1). T32b/32 (über SH21, 5 A, 0,5 mm²) nur als Messpunkt.
-- Alle 12-V-Signale nie direkt an einen GPIO. Zündung über DI10 des SM-I-009.
-- Masse der Unit an T32b/31 und T6ap/5 und an die Zuleitungsmasse, sternförmig.
-- Das P4-Board über die 5-V-Pins des Headers speisen (laut Schaltplan bestätigen) oder über USB-C, nicht beides gleichzeitig. USB-C nur für Service bei abgeklemmter Unit oder mit Diode.
+- Dedicated 12 V supply line with 7.5 A (F1). T32b/32 (via SH21, 5 A, 0.5 mm²) only as a measuring point.
+- Never connect any 12 V signal directly to a GPIO. Ignition via DI10 of the SM-I-009.
+- Ground of the unit to T32b/31 and T6ap/5 and to the supply line ground, in star topology.
+- Supply the P4 board via the 5 V pins of the header (confirm according to the schematic) or via USB-C, not both at the same time. USB-C only for service with the unit disconnected or with a diode.
 
-### 5.3 Netzwerk
+### 5.3 Network
 
-- Ethernet-Port des Cerbo bleibt am Camper-Router. Fernzugriff auf den Cerbo (VRM, Remote Console) wie heute.
-- P4 ↔ Cerbo über WLAN (ESP32-C6) am Access Point des Cerbo. Der Access Point ist immer an.
-- P4-Ethernet am LAN-Port des Routers für Fernzugriff auf die Weboberfläche, wenn der Router an ist.
-- Bluetooth des C6 aus.
-- **O10:** Prüfen, ob MQTT über den Access Point antwortet. Falls nicht: kleiner ungemanagter Switch (Cerbo, Router, P4), Mehrverbrauch 0,5–1,5 W.
+- The Ethernet port of the Cerbo stays connected to the camper router. Remote access to the Cerbo (VRM, Remote Console) as today.
+- P4 ↔ Cerbo via WLAN (ESP32-C6) on the access point of the Cerbo. The access point is always on.
+- P4 Ethernet on the LAN port of the router for remote access to the web interface when the router is on.
+- Bluetooth of the C6 off.
+- **O10:** Check whether MQTT responds via the access point. If not: small unmanaged switch (Cerbo, router, P4), additional consumption 0.5–1.5 W.
 
-## 6. Anzeige-Anschluss
+## 6. Display connection
 
-Ein FPC-Kabel vom Display-Stecker FPC1 des ESP32-P4-Pi-VIEWE zum Display. Ob Touch-INT, LCD-Reset und Hintergrundbeleuchtung zusätzliche Leitungen brauchen, hängt von der Antwort Viewe ab (O15). Keine eigene Platine, solange das ohne Zusatzschaltung geht.
+One FPC cable from the display connector FPC1 of the ESP32-P4-Pi-VIEWE to the display. Whether touch INT, LCD reset and backlight need additional lines depends on Viewe's answer (O15). No dedicated board as long as this works without additional circuitry.
 
-### 6.1 Befunde aus den Viewe-Repositories (2. November 2026)
+### 6.1 Findings from the Viewe repositories (2 November 2026)
 
-Quelle: github.com/VIEWESMART, Repositories `ESP32-P4-Core` (Schaltplan `SCH_ESP32-ESP32-P4-Pi-VIEWE-V1.1_2025-10-23.pdf`), `ESP32-P4-Pi` (Beispiele), `Viewe-esp32-components` (BSP `bsp/esp32_p4_pi`), `wiki` (Produkttabellen). Gelesen, nicht am Gerät geprüft.
+Source: github.com/VIEWESMART, repositories `ESP32-P4-Core` (schematic `SCH_ESP32-ESP32-P4-Pi-VIEWE-V1.1_2025-10-23.pdf`), `ESP32-P4-Pi` (examples), `Viewe-esp32-components` (BSP `bsp/esp32_p4_pi`), `wiki` (product tables). Read, not checked on the device.
 
-| Thema | Befund | Folge |
+| Topic | Finding | Consequence |
 | --- | --- | --- |
-| Display-Stecker FPC1 | 15-pol., 1,0 mm, Belegung wie der DSI-Stecker des Raspberry Pi: DSI D0, D1, CLK (2 Lanes), I²C SCL GPIO8 / SDA GPIO7, 3,3 V, Masse. Kein Touch-INT, kein Reset, keine Hintergrundbeleuchtung, keine 5 V | Wecken über Touch-INT nur mit eigener Leitung; Versorgung der Hintergrundbeleuchtung klären |
-| BSP `esp32_p4_pi` | Touch GT911 über I²C; Touch-INT und -RST «not connected»; Hintergrundbeleuchtung GPIO23 (LEDC), LCD-Reset GPIO22; Audio-Codecs am selben I²C | Pinbelegung GPIO22/23 als Ausgangspunkt; I²C-Bus 1 teilen |
-| Unterstützte Panels | nur 7" 1024 × 600 (EK79007) und 800 × 1280 (ILI9881C) | Treiber und Init-Sequenz für das 6,8" fehlen (O15) |
-| DSI | BSP: 2 Lanes, 600 Mbit/s je Lane | reicht für 480 × 1280 bei 60 Hz |
-| 6,8" MIPI | Wiki-Tabelle: 480 × 1280, Touch «Cap (I2C)», für RPi und P4, Touch-Signale über das FPC. Eine Viewe-Produktseite nennt dagegen kein Touch | Variante mit Touch über die Bestellnummer klären |
-| 6,8" HDMI | UEDX48128068L-HMD: Touch über USB, 300 cd/m², AA 60 × 160 mm, Aussenmass 66 × 181 mm | nicht für dieses Projekt |
-| Weitere Unterlagen | Schaltplan Board und Core-Modul, 3D-Modell Core-Modul, Datenblätter aller Chips, LVGL-9-Beispiel (`12_7inch_lvgl_demo_v9`) | Vorlage für M3 |
+| Display connector FPC1 | 15-pin, 1.0 mm, assignment as on the DSI connector of the Raspberry Pi: DSI D0, D1, CLK (2 lanes), I²C SCL GPIO8 / SDA GPIO7, 3.3 V, ground. No touch INT, no reset, no backlight, no 5 V | Wake-up via touch INT only with a dedicated line; clarify the backlight supply |
+| BSP `esp32_p4_pi` | Touch GT911 via I²C; touch INT and RST "not connected"; backlight GPIO23 (LEDC), LCD reset GPIO22; audio codecs on the same I²C | Pin assignment GPIO22/23 as the starting point; share I²C bus 1 |
+| Supported panels | only 7" 1024 × 600 (EK79007) and 800 × 1280 (ILI9881C) | Driver and init sequence for the 6.8" are missing (O15) |
+| DSI | BSP: 2 lanes, 600 Mbit/s per lane | sufficient for 480 × 1280 at 60 Hz |
+| 6.8" MIPI | Wiki table: 480 × 1280, touch "Cap (I2C)", for RPi and P4, touch signals via the FPC. One Viewe product page, by contrast, states no touch | Clarify the variant with touch via the order number |
+| 6.8" HDMI | UEDX48128068L-HMD: touch via USB, 300 cd/m², AA 60 × 160 mm, outside dimensions 66 × 181 mm | not for this project |
+| Further documents | Schematic of the board and of the core module, 3D model of the core module, datasheets of all chips, LVGL 9 example (`12_7inch_lvgl_demo_v9`) | Template for M3 |
 
-### 6.2 Fragen an Viewe (O15)
+### 6.2 Questions to Viewe (O15)
 
-Erste Anfrage gesendet (Bestellnummer mit Touch, 2 Lanes, FPC, Hintergrundbeleuchtung, Touch-INT, ESP-IDF-Komponente, Datenblatt). Nachfrage nach den Befunden 6.1: Punkte 1–5. Offen sind alle Punkte, bis Viewe antwortet.
+First request sent (order number with touch, 2 lanes, FPC, backlight, touch INT, ESP-IDF component, datasheet). Follow-up request after the findings in 6.1: items 1–5. All items are open until Viewe answers.
 
-1. Bestellnummer der 6,8"-MIPI-Version **mit** kapazitivem Touch; Touch-IC und I²C-Adresse
-2. Führt das Panel Touch-INT heraus, und wie wird es am ESP32-P4-Pi-VIEWE angeschlossen, da FPC1 es nicht führt?
-3. Versorgung der Hintergrundbeleuchtung, da FPC1 nur 3,3 V führt; Ein/Aus über GPIO; Stromaufnahme mit Hintergrundbeleuchtung an und aus. Dimmen nicht nötig
-4. LCD-Reset: über FPC1 oder eigene Leitung?
-5. Treiber-IC, Init-Sequenz und Timing für ESP-IDF `esp_lcd` mit 2 Lanes
-6. Passt das FPC direkt auf FPC1 oder braucht es ein Zwischenkabel; Datenblatt und Zeichnung mit FPC-Belegung
-7. Preis und Lieferzeit
+1. Order number of the 6.8" MIPI version **with** capacitive touch; touch IC and I²C address
+2. Does the panel bring out touch INT, and how is it connected to the ESP32-P4-Pi-VIEWE, given that FPC1 does not carry it?
+3. Backlight supply, given that FPC1 carries only 3.3 V; on/off via GPIO; current consumption with backlight on and off. Dimming not required
+4. LCD reset: via FPC1 or a dedicated line?
+5. Driver IC, init sequence and timing for ESP-IDF `esp_lcd` with 2 lanes
+6. Does the FPC fit FPC1 directly, or is an intermediate cable required; datasheet and drawing with the FPC pin assignment
+7. Price and delivery time
 
-Rückfall bei negativer Antwort: Newhaven NHD-6.8 mit Adapterplatine nach Anhang A. Ist der Bauraum für 181 mm zu schmal: EastRising ER-TFT062-1 nach Anhang B.
+Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board according to appendix A. If the installation space is too narrow for 181 mm: EastRising ER-TFT062-1 according to appendix B.
 
-## 7. Vor dem Einbau messen (Daniel)
+## 7. Measure before installation (Daniel)
 
-1. Widerstand T2p am Original-Panel bei Minimum und Maximum
-2. Pegel und Polarität an T32b/10, /11, /12 und T6ap/3 im Betrieb
-3. Wahrheitstabelle T32b/14 und /15 beim Öffnen und Schliessen
-4. T32b/29 bei Motor aus und an (D+?)
-5. Widerstände G120 je Stufe, G126 leer/voll, Kennlinien G817 und G249
-6. Typenschild Kühlbox-Kompressor und -Elektronik
-7. Typenschild MultiPlus, Batteriemonitor vorhanden?
-8. Bauraum hinter dem E153-Ausschnitt (max. 18 cm Breite)
-9. MQTT über den Access Point des Cerbo (O10); Router-Modell und freier LAN-Port
-10. Zuordnung T6ap/2 und /3 (S+ oder Betriebsanzeige)
+1. Resistance of T2p on the original panel at minimum and maximum
+2. Level and polarity at T32b/10, /11, /12 and T6ap/3 in operation
+3. Truth table of T32b/14 and /15 during opening and closing
+4. T32b/29 with engine off and on (D+?)
+5. Resistances of G120 at each step, G126 empty/full, characteristics of G817 and G249
+6. Rating plate of the fridge compressor and of the fridge electronics
+7. Rating plate of the MultiPlus; battery monitor present?
+8. Installation space behind the E153 cutout (maximum 18 cm width)
+9. MQTT via the access point of the Cerbo (O10); router model and free LAN port
+10. Assignment of T6ap/2 and /3 (S+ or operating indicator)
 
-## 8. Offene Punkte
+## 8. Open points
 
-| Nr. | Frage | Standard bis zur Klärung |
+| Number | Question | Default until clarified |
 | --- | --- | --- |
-| O5 | Ist A11 noch eingebaut? | DI5 nur loggen |
-| O6 | Wahrheitstabelle Dach, Pegel aller Ein-/Ausgänge | aus Messmodus |
-| O7 | Kennlinien G817, G249, G120, G126, Heizungs-Sollwert | `TODO_MEASURE` |
-| O8 | D+ an T32b/29? | nur loggen |
-| O10 | MQTT über Access Point des Cerbo | Rückfall Switch |
-| O14 | Geschwindigkeitssignal | Flankenzähler SM-I-009 (gelöst, am Fahrzeug bestätigen) |
-| O15 | Viewe: Bestellnummer MIPI-Version mit Touch, Touch-INT und LCD-Reset (nicht auf FPC1), Versorgung und Ein/Aus der Hintergrundbeleuchtung, Init-Sequenz 6,8" (Abschnitt 6.2) | Anfrage gesendet, Nachfrage nach 6.2; Rückfall Newhaven + Adapter |
-| O16 | 5-V-Einspeisung ESP32-P4-Pi-VIEWE über den Header | Belegung FPC1 geklärt (6.1); Einspeisung im Schaltplan prüfen |
-| O17 | Brauchen die Sequent-Karten 3,3 V vom Header? Eigene Pull-ups auf SDA/SCL? Adresse SM-H-001, Interrupt-Pin SM-I-009 | Schaltpläne Sequent |
-| O18 | Schaltet das Relaismodul sicher mit 3,3-V-Logik? | am Tisch prüfen; sonst Transistorstufe |
-| O19 | Ruhestrom P4 mit WLAN im Parkbetrieb | Prüfstand; Ziel unter 1 W |
-| O20 | SM-H-001 direkt auf den Header des P4-Boards stecken? Belegt die Karte Pins, die das Board anders nutzt? | abgesetzt montieren, bis geklärt |
+| O5 | Is A11 still installed? | Log DI5 only |
+| O6 | Truth table of the roof, levels of all inputs/outputs | from measurement mode |
+| O7 | Characteristics of G817, G249, G120, G126, heater setpoint | `TODO_MEASURE` |
+| O8 | D+ on T32b/29? | log only |
+| O10 | MQTT via the access point of the Cerbo | Fallback switch |
+| O14 | Speed signal | Edge counter SM-I-009 (resolved, confirm on the vehicle) |
+| O15 | Viewe: order number of the MIPI version with touch, touch INT and LCD reset (not on FPC1), supply and on/off of the backlight, init sequence 6.8" (section 6.2) | Request sent, follow-up request according to 6.2; fallback Newhaven + adapter |
+| O16 | 5 V supply of the ESP32-P4-Pi-VIEWE via the header | FPC1 assignment clarified (6.1); check the supply in the schematic |
+| O17 | Do the Sequent cards need 3.3 V from the header? Own pull-ups on SDA/SCL? Address of the SM-H-001, interrupt pin of the SM-I-009 | Sequent schematics |
+| O18 | Does the relay module switch reliably with 3.3 V logic? | check on the bench; otherwise transistor stage |
+| O19 | Quiescent current of the P4 with WLAN in parked mode | Test bench; target below 1 W |
+| O20 | Plug the SM-H-001 directly onto the header of the P4 board? Does the card occupy pins that the board uses differently? | mount remotely until clarified |
+| O21 | Fridge: electronics type, levels at T32b/9 and /10, G817 characteristic, target range and hysteresis | simulation only; `docs/FRIDGE.md` |
+| O22 | Output type K1–K4 (+12 V, ground, open drain, potential-free contact) | `drive: TODO_MEASURE`, channel does not switch |
+| O23 | Heater setpoint: measure ten steps at T2p, control direction, ladder design | Ladder de-energised, do not order items 16/17 |
 
-## Anhang A: Rückfall Newhaven NHD-6.8 mit DSI-Adapterplatine
+## Appendix A: Fallback Newhaven NHD-6.8 with DSI adapter board
 
-Nur falls Viewe den 2-Lane-Betrieb nicht bestätigt. Die Platine setzt den DSI-Stecker des Boards auf den 40-poligen FFC des Newhaven um (Molex 54132-4062) und erzeugt die Versorgung: 3,3 V mit Enable für VDD (55 mA typ.) und einen Boost-LED-Treiber 18 V / 170 mA mit PWM (z. B. TI TPS61169, Messwiderstand ca. 1,2 Ω). Zusätzlicher Bedarf an 5 V mit Display an: ca. 0,8 A.
+Only if Viewe does not confirm 2-lane operation. The board maps the DSI connector of the board to the 40-pin FFC of the Newhaven (Molex 54132-4062) and generates the supply: 3.3 V with enable for VDD (55 mA typical) and a boost LED driver 18 V / 170 mA with PWM (for example TI TPS61169, sense resistor approximately 1.2 Ω). Additional demand at 5 V with the display on: approximately 0.8 A.
 
-| Newhaven-Pin | Signal | Anschluss |
+| Newhaven pin | Signal | Connection |
 | --- | --- | --- |
-| 1 / 2 | LED_K / LED_A | LED-Treiber |
-| 4 | VDD 3,3 V | Regler, Enable vom P4 |
-| 6 / 7 | MIPI D0− / D0+ | Board-DSI |
-| 9 / 10 | MIPI D1− / D1+ | Board-DSI |
-| 12 / 13 | MIPI CLK− / CLK+ | Board-DSI |
-| 5, 8, 11, 14, 23, 26, 29, 32, 35, 38 | GND | Massefläche |
-| 19 | TE | optional an GPIO |
-| 20 | RESX (aktiv low) | GPIO, 10 kΩ Pull-down |
-| 21 | IM0 | GND; 3,3 V tauscht alle Paare |
+| 1 / 2 | LED_K / LED_A | LED driver |
+| 4 | VDD 3.3 V | Regulator, enable from the P4 |
+| 6 / 7 | MIPI D0− / D0+ | Board DSI |
+| 9 / 10 | MIPI D1− / D1+ | Board DSI |
+| 12 / 13 | MIPI CLK− / CLK+ | Board DSI |
+| 5, 8, 11, 14, 23, 26, 29, 32, 35, 38 | GND | Ground plane |
+| 19 | TE | optional to GPIO |
+| 20 | RESX (active low) | GPIO, 10 kΩ pull-down |
+| 21 | IM0 | GND; 3.3 V swaps all pairs |
 | 22 | BIST_EN | GND |
-| 15–18, LVDS, 3, 39, 40 | SPI, LVDS, NC, VPP_OTP | offen |
+| 15–18, LVDS, 3, 39, 40 | SPI, LVDS, NC, VPP_OTP | open |
 
-Touch-Stecker (6-pol., 1,0 mm, Molex 52271-0679): 1 VDD (3,3 V dauernd), 2 GND, 3 SCL, 4 SDA (je 4,7 kΩ Pull-up), 5 /INT, 6 /RESET. Init-Code für den NV3051F-L mit 2 Lanes bei Newhaven anfordern.
+Touch connector (6-pin, 1.0 mm, Molex 52271-0679): 1 VDD (3.3 V permanent), 2 GND, 3 SCL, 4 SDA (each with 4.7 kΩ pull-up), 5 /INT, 6 /RESET. Request the init code for the NV3051F-L with 2 lanes from Newhaven.
 
-Layout: 4 Lagen, impedanzkontrolliert, durchgehende Massefläche, DSI-Paare 100 Ω differenziell, längengleich, unter 5 cm, Boost-Treiber räumlich getrennt.
-| O21 | Kühlbox: Elektronik-Typ, Pegel T32b/9 und /10, G817-Kennlinie, Sollbereich und Hysterese | nur Simulation; `docs/KUEHLBOX.md` |
-| O22 | Ausgangsart K1–K4 (+12 V, Masse, Open-Drain, potentialfreier Kontakt) | `drive: TODO_MEASURE`, Kanal schaltet nicht |
-| O23 | Heizungs-Sollwert: zehn Stufen am T2p messen, Regelrichtung, Leiter-Entwurf | Leiter stromlos, Pos. 16/17 nicht bestellen |
+Layout: 4 layers, impedance-controlled, continuous ground plane, DSI pairs 100 Ω differential, length-matched, shorter than 5 cm, boost driver physically separated.
 
-## Anhang B: Rückfall 2 – schmaleres Display EastRising ER-TFT062-1
+## Appendix B: Fallback 2 – narrower display EastRising ER-TFT062-1
 
-Nur falls der Bauraum hinter dem E153-Ausschnitt die 181 mm Aussenbreite des 6,8" nicht zulässt (Messung B1). Recherche 2. November 2026: Kein Hersteller (Viewe, Newhaven, DisplayMan, Wisecoco, Raystar) bietet ein Balken-Display mit MIPI DSI unter 6,8" an. Das einzige kleinere Display im gleichen Seitenverhältnis 3:8 ist dieses.
+Only if the installation space behind the E153 cutout does not allow the 181 mm outside width of the 6.8" (measurement B1). Research 2 November 2026: no manufacturer (Viewe, Newhaven, DisplayMan, Wisecoco, Raystar) offers a bar display with MIPI DSI smaller than 6.8". This is the only smaller display with the same aspect ratio 3:8.
 
-| Merkmal | Wert | Herkunft |
+| Property | Value | Source |
 | --- | --- | --- |
-| Modell | EastRising (BuyDisplay) ER-TFT062-1 | Händlerseite, Inhalt nur aus Suchergebnissen (Seite gesperrt) |
-| Grösse, Auflösung | 6,2", 360 × 960, IPS | dito |
-| Aussenmass | 156 × 59,9 × 2,3 mm (statt 181 × 66,6 mm) | dito |
-| Treiber, Schnittstelle | GC9503V; paralleles RGB, Initialisierung über SPI | dito |
-| Touch | kapazitiv, optional; Controller und INT ungeprüft | dito |
-| Helligkeit, Temperaturbereich | ungeprüft | Datenblatt anfordern |
+| Model | EastRising (BuyDisplay) ER-TFT062-1 | Dealer page, content only from search results (page blocked) |
+| Size, resolution | 6.2", 360 × 960, IPS | Same as above |
+| Outside dimensions | 156 × 59.9 × 2.3 mm (instead of 181 × 66.6 mm) | Same as above |
+| Driver, interface | GC9503V; parallel RGB, initialisation via SPI | Same as above |
+| Touch | capacitive, optional; controller and INT unchecked | Same as above |
+| Brightness, temperature range | unchecked | Request datasheet |
 
-**Folgen, falls gewählt:**
-- Paralleles RGB braucht ca. 20 GPIOs (RGB565 + PCLK, HSYNC, VSYNC, DE) plus SPI für die Initialisierung. Neben den ca. 14 Pins aus 4.4 reicht der Header des ESP32-P4-Pi-VIEWE dafür nicht. Nötig ist eine Adapterplatine, z. B. mit I²C-Port-Expander für H1–H4 und Summer.
-- Der Rechner bleibt; Display-Treiber hinter `display_t` (SPEC Kapitel 3), Logik unverändert.
-- Die Oberfläche wird von 1280 × 480 auf 960 × 360 skaliert (Faktor 0,75). Schriften neu erzeugen (`tools/gen_fonts.sh`), Layout prüfen.
-- Vor einer Bestellung: Datenblatt mit Pinbelegung, Touch-Controller mit INT, Helligkeit und Temperaturbereich beim Hersteller bestätigen lassen.
+**Consequences, if selected:**
+- Parallel RGB needs approximately 20 GPIOs (RGB565 + PCLK, HSYNC, VSYNC, DE) plus SPI for the initialisation. Together with the approximately 14 pins from 4.4, the header of the ESP32-P4-Pi-VIEWE is not sufficient for this. An adapter board is required, for example with an I²C port expander for H1–H4 and the buzzer.
+- The computer remains; display driver behind `display_t` (SPEC chapter 3), logic unchanged.
+- The user interface is scaled from 1280 × 480 to 960 × 360 (factor 0.75). Regenerate the fonts (`tools/gen_fonts.sh`), check the layout.
+- Before ordering: have the manufacturer confirm the datasheet with pin assignment, the touch controller with INT, the brightness and the temperature range.
 
-Verworfen: Waveshare 6,25" DSI (720 × 1560, ca. 159 × 75 mm; Seitenverhältnis 2,2:1, Treiber nur für Raspberry Pi, ursprüngliche Version abgekündigt), CDTech 5,8" 800 × 320 (TN-Panel), Balken-Displays 480 × 128 (zu wenig Auflösung).
+Rejected: Waveshare 6.25" DSI (720 × 1560, approximately 159 × 75 mm; aspect ratio 2.2:1, driver only for Raspberry Pi, original version discontinued), CDTech 5.8" 800 × 320 (TN panel), bar displays 480 × 128 (insufficient resolution).

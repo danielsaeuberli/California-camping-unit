@@ -14,7 +14,7 @@ Start with `CLAUDE.md`, `docs/SOFTWARE_SPEC.md`, `docs/HARDWARE.md`. Open work: 
 ## Open measurements on the vehicle
 
 Nothing switches in the real profile until these are measured. Details and blank fields:
-[`docs/MESSBLATT.md`](docs/MESSBLATT.md). Pins: T32b = 32-pin, T6ap = 6-pin, T2p = 2-pin at the E153.
+[`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Pins: T32b = 32-pin, T6ap = 6-pin, T2p = 2-pin at the E153.
 
 | Function | Pins | Still missing |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ keeps every unmeasured value as `TODO_MEASURE`; with it nothing switches
 ## Layout
 
 ```
-docs/       SOFTWARE_SPEC.md, HARDWARE.md, KUEHLBOX.md, MESSBLATT.md, TODO.md, reference/
+docs/       SOFTWARE_SPEC.md, HARDWARE.md, FRIDGE.md, MEASUREMENTS.md, PARTS_LIST.md, TODO.md, reference/
 profiles/   vehicle profile (JSON + schema), sim overlay
 firmware/   ESP-IDF project: main/, components/ (logic shared with the host, ui, device stubs)
 host/       host build: tests, LVGL/SDL simulator, hal_sim
