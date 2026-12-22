@@ -166,6 +166,45 @@ The curve applies to the E153 converter only. The firmware reads G817 with its o
 characteristic curve is measured as resistance against temperature, and these AN5 values do not go into
 `curves.g817`.
 
+### 5.2 Final curve (22 and 23 December 2026)
+
+Daniel ended the measurement after the cooling run. The curve below uses 15 points between 0 °C and
+approximately +13.5 °C (8 while warming, 7 while cooling; without 119 at +13 °C, read while the sensor
+was catching up, and without 139, which is not a display flip) plus the coldest point.
+
+![AN5 against temperature](an5_curve.svg)
+
+Curve, in three segments:
+
+| Range of AN5 | Formula | Basis |
+| --- | --- | --- |
+| 149 and below, down to 116 (approximately 0 °C to +13 °C) | T [°C] ≈ 55.61 − 0.3671 × AN5 | fit over 15 points, 0.55 °C RMS, at most 1.0 °C |
+| 149 to 154 (approximately 0 °C to −4 °C) | straight line from (149, +0.9 °C) to (154, −4 °C) | coldest point, its temperature known only to ±1 °C |
+| below 116 and above 154 | the neighbouring segment continued | extrapolated, not measured |
+
+| AN5 | 160 | 154 | 150 | 145 | 140 | 135 | 130 | 125 | 120 | 116 | 110 | 105 | 100 | 97 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| °C | (−10) | −4 | −0.1 | 2.4 | 4.2 | 6.1 | 7.9 | 9.7 | 11.6 | 13.0 | (15.2) | (17.1) | (18.9) | (20) |
+
+Values in brackets are extrapolated. For +20 °C the curve gives AN5 ≈ 97; the uncertainty there is
+estimated at ±2 °C, because the slope of an NTC divider changes outside the measured range. Below
+−4 °C the extrapolation is less reliable still.
+
+Findings:
+
+- Warming and cooling give the same AN5 at the same temperature when the reading is taken at the
+  moment the thermometer display changes (125 at approximately +9.5 °C in both directions). The cooling
+  points lie on average approximately 0.5 °C below the warming points.
+- The curve bends at the cold end: below 0 °C one count corresponds to approximately 0.8 °C, between
+  0 °C and +13 °C to approximately 0.37 °C.
+- Cooling on maximum from +10.5 °C to +5.5 °C took 12 minutes (approximately 1 °C per 2.5 minutes);
+  the fridge was switched on at approximately 23:31 and reached the +5/+4 °C flip after 33 minutes.
+  The compressor speed was not measured; the speed is set by R1 in J1029 and does not depend on the
+  fridge setting (`docs/FRIDGE.md`).
+- The curve relates the E153 raw value AN5 to the air temperature in the middle of the compartment.
+  It is evidence for the E153 and for the method; it does not go into `curves.g817`, because the
+  firmware measures G817 with its own hardware.
+
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
 AN5 has no physical unit. It is presumably the result of the analog-to-digital converter of the E153.
