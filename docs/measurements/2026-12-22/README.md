@@ -102,6 +102,8 @@ The fridge was switched off at approximately 20:13 local time (statement Daniel)
 
 Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only while the fridge is switched on, and holds the last value while it is off. This would explain both observations: AN5 stays at 154 after switching off, and in the morning AN5 showed 185 to 186 with the fridge off and directly after switching it on, a value held from the last time the fridge ran, colder than −3 °C. Daniel adds that a held value colder than −3 °C is plausible in winter: the vehicle and the fridge were cold when the sensor was last read. After switching on, the actual value (115, the warm fridge) appeared and rose while the fridge cooled. Not confirmed. Test: with the fridge off, AN5 must stay at 154 while the thermometer rises; after switching on again, AN5 must change to a lower value matching the warmer fridge, and the time until it changes should be noted. Consequence if confirmed: calibration points can only be recorded with the fridge switched on.
 
+The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools.
+
 One point is not a characteristic curve. Three or more points across the range are required before a
 value goes into `curves.g817` in the profile.
 
