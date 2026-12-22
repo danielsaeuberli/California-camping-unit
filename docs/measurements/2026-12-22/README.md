@@ -113,6 +113,8 @@ The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge s
 
 Thermometer position (statement Daniel): deliberately placed in the middle of the fridge compartment, not at the place of the sensor G817. The table therefore relates AN5 to the compartment air temperature, which is what the user interface should show; the temperature at G817 itself can differ, mainly while the fridge is cooling or warming.
 
+Lid (statement Daniel): the fridge was kept closed for all points up to +9 °C. Above approximately +10 °C Daniel plans to open the lid to speed up the warming, up to approximately +15 °C; points taken with the lid open are marked as such, because the air in the middle warms faster than the walls and the sensor G817.
+
 The same AN5 value was read at different thermometer temperatures while warming and while cooling
 (147 at +2 °C warming, 147 at +1 °C cooling). The thermometer and the sensor G817 are not at the same
 place and do not follow the fridge at the same speed. Readings in both directions at the same
