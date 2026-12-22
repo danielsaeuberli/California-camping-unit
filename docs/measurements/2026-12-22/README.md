@@ -89,6 +89,28 @@ photo not recorded.
 
 None of these values is transferred to the profile.
 
+### 4.1 Patterns across all photos (analysis of 23 December 2026, hypotheses)
+
+Evaluated over all 31 columns of the readings table (photos 01 to 34 without 07, 08 and 10); uncertain
+photo readings included as read.
+
+| Pattern | Evidence | Hypothesis |
+| --- | --- | --- |
+| AN0 is proportional to Ub | AN0 / Ub = 15.86 in every photo, scatter 0.2 % (AN0 208 at 13.10 V up to 213 at 13.40 V) | AN0 is the raw value of the supply voltage; Ub is computed from it (Ub ≈ AN0 / 15.86, full scale ≈ 16.1 V) |
+| AN6 is proportional to Ub | AN6 / Ub = 7.82 in every photo, scatter 0.4 % (102 to 105) | AN6 is fed from the same supply through a different divider or a resistive circuit supplied from Ub; its value then reflects a fixed resistance ratio, not a changing quantity |
+| AN1, AN3, AN4 are constant and do not follow Ub | AN1 126 in all photos; AN3 212 to 213, AN4 213 to 214 (±1) while Ub changes by 0.3 V | inputs measured against the regulated reference of the E153 with a constant source, for example tank senders at a constant level (assignment open) |
+| AN7 is always 0 | all photos | unused input or input tied to ground |
+| AN2 changed only in the evening | 169 to 171 in photos 01 to 30 (until approximately 12:15); 163, 166, 169?, 164? in photos 31 to 34 (18:30 to evening), independent of Ub | a slowly changing physical quantity, most probably a temperature (interior or outside); compare with the heater use and the outside temperature |
+| Shft2 bit 4, the sign of I and Ub ≥ 13.3 V occur together | in all 31 columns: bit 4 set (FF, FD) ⇔ I positive; bit 4 clear (ED, E5) ⇔ I negative; Ub 13.3 to 13.4 V with bit 4 set, 13.1 to 13.2 V with bit 4 clear (except shortly after the engine stopped, photos 09 and 11) | Shft2 bit 4 is the output that enables charging of the living-area battery while the engine runs (D+ dependent, for example the battery isolation relay); I is a battery current whose sign follows charging and discharging |
+| PortF bit 4 and PortH bits 0 and 4 always change together | every readable photo shows either PortF 42 with PortH 22 or PortF 52 with PortH 33 (photo 11: PortH not readable with certainty); the two states occur about equally often and do not follow the engine, ignition, heater or fridge | one signal that appears on three port bits, sampled at a random moment: a phase line of the rotary knob encoder or a periodic signal. Not a vehicle state |
+| PortF bit 5 only while driving | 72 once at 60 km/h; never while stationary | speed pulse T32b/3 (see table above) |
+| Terminal 15 group | AN8 = AN9 = 255, Shft1 bit 7 and Shft2 bit 3 set with the ignition on; 0, 0, clear, clear with the ignition off (photo 27); all four return in photo 28 | roof feedback inputs powered by terminal 15, and two outputs switched off with terminal 15 |
+| Heater | Shft2 bit 1 set only in photos 01 to 05 (heater on) | heater S+ output (one event) |
+
+Consequence for the firmware (H): AN0 and AN6 carry no information beyond the supply voltage; AN1 to
+AN4 and AN7 need one controlled change each (tank filled or drained, temperature changed) to be
+assigned.
+
 ## 5. Calibration points AN5 against thermometer
 
 | Elapsed time since the last switch-over | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source | Clock time (reference only) |
