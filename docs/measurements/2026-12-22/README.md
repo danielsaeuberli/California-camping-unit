@@ -93,15 +93,15 @@ None of these values is transferred to the profile.
 
 | Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 December 2026, approximately 20:15 | 154 | −5 °C to −1 °C | not recorded | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees"; temperature uncertain |
-| 22 December 2026, approximately 20:42 | 147 | +2 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:48 | 145 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:55 | 147 | +1 °C | not recorded | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:58 | 149 | 0 °C | not recorded | on, cooling | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 21:34 | 142 | +4 °C | not recorded | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:24 | 131 | +8 °C | not recorded | off, warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:42 | 128 | +9 °C | not recorded | off, warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:15 | 154 | −5 °C to −1 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees"; temperature uncertain |
+| 22 December 2026, approximately 20:42 | 147 | +2 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:45 | 146 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:48 | 145 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:55 | 147 | +1 °C | middle of the fridge compartment, not at G817 | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:58 | 149 | 0 °C | middle of the fridge compartment, not at G817 | on, cooling | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 21:34 | 142 | +4 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 22:24 | 131 | +8 °C | middle of the fridge compartment, not at G817 | off, warming | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 22:42 | 128 | +9 °C | middle of the fridge compartment, not at G817 | off, warming | off | direct reading, statement Daniel |
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
@@ -110,6 +110,8 @@ Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only w
 Result of the test (same evening): with the fridge switched off, AN5 changed from 147 (20:42) to 131 (22:24) while the thermometer rose from +2 °C to +8 °C, and was 128 at +9 °C at 22:42. The E153 therefore reads G817 with the fridge switched off as well; the hypothesis is not supported in this form. That AN5 read 154 for a short time after the switch-off at 20:13 is explained by the slow warming of the sensor. Why AN5 showed 185 to 186 in the morning (photos 01 to 17) remains open.
 
 The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools. The fridge was switched off again at approximately 20:59 (statement Daniel).
+
+Thermometer position (statement Daniel): deliberately placed in the middle of the fridge compartment, not at the place of the sensor G817. The table therefore relates AN5 to the compartment air temperature, which is what the user interface should show; the temperature at G817 itself can differ, mainly while the fridge is cooling or warming.
 
 The same AN5 value was read at different thermometer temperatures while warming and while cooling
 (147 at +2 °C warming, 147 at +1 °C cooling). The thermometer and the sensor G817 are not at the same
