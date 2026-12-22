@@ -89,7 +89,7 @@ Assignment of connector T10ba at J604 according to two threads in the TX-Board. 
 - VW California Club, "Redesigning control panel": https://mail.vwcaliforniaclub.com/goto/post?id=517624
 - VW California Club, "Control Panel Diagnostics": https://mail.vwcaliforniaclub.com/threads/control-panel-diagnostics.32662/latest
 - VW California Club, "Error Codes for the VW Cali": https://vwcaliforniaclub.com/goto/post?id=230437
-- VW California Club, "Roof code 1000": https://mail.vwcaliforniaclub.com/goto/post?id=557757
+- VW California Club, "Roof code 1000": https://mail.vwcaliforniaclub.com/goto/post?id=557757. Code 1000 is not in the code table of "Control Panel Diagnostics" (group 1 = roof); the thread reports it with a roof that refuses to operate, cause not confirmed
 - VW California Club, "Fresh water level sensor for T5": https://mail.vwcaliforniaclub.com/goto/post?id=571273
 - VW California Club, "Water Sensors": https://mail.vwcaliforniaclub.com/goto/post?id=204454
 - TX-Board, T10ba assignment Airtronic: https://tx-board.de/threads/hilfe-bei-kabelbelegung-von-t10ba-stecker-von-eberspaecher-airtronic-m-d3-plus-mit-easystart-timer.116767/

@@ -54,7 +54,7 @@ order of photos 01 to 05 relative to the switching of the heater and to starting
 ### Fault memory
 
 The diagnostic menu also has a page "DIAGNOSTIC CODES" (photo 10). It shows the entry `1000` and the
-instruction "ERASE: PRESS ESC 5S". The fault memory was not erased. Engine and ignition state for this
+instruction "ERASE: PRESS ESC 5S". The fault memory was not erased. The back key did not erase it when pressed (duration not recorded). Forum: erase by pressing the centre of the rotary knob, or hold the back key and press the rotary knob for 5 s; then switch the panel off with the I/O key, wait 30 s, switch on. Not checked. Engine and ignition state for this
 photo not recorded.
 
 ## 4. Observations and hypotheses
@@ -67,7 +67,7 @@ photo not recorded.
 | Photo 09 (engine off): I = -0.2 with a minus sign; photos 02 to 06 (engine running): 0.2 without sign | I is the current through the shunt N162 (discharge negative) | compare with the Victron battery monitor at the same time |
 | Photo 09 (engine off): PortF 52, PortH 33; photos 02 to 06 (engine running): PortF 42, PortH 22. Photo 01 shows the same port values as photo 09 | PortF bit 4 and PortH bits 0 and 4 are vehicle inputs that depend on the engine running (D+ or 86s/15a); photo 01 may have been taken before the engine was started | start and stop the engine with nothing else changed |
 | Shft2: FF heater on, FD heater off, ED engine off (bit 4 also clear) | bit 4 of Shft2 is an output that the E153 switches with the engine running (for example the charging release) | same as above |
-| Fault memory shows `1000` | a stored fault code; possibly related to the defective roof sensor. Meaning and format (one code or four status digits) unknown | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
+| Fault memory shows `1000` | roof fault: the first digit 1 is the roof group in the code table of the VW California Club thread "Control Panel Diagnostics" (WelshGas, 29 October 2019). Code 1000 itself is not in that table (listed: 1001, 1010, 1100, 1101, 1110, 1111). A separate thread "Roof code 1000" reports the code with a roof that refuses to operate; meaning not confirmed there. Consistent with the defective roof sensor | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
 | Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
 | AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
 | AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
