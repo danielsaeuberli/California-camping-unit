@@ -94,6 +94,8 @@ None of these values is transferred to the profile.
 | --- | --- | --- | --- | --- | --- | --- |
 | 22 December 2026, approximately 20:10 | 151 | −3 °C | not recorded | not recorded | maximum | photo 32, statement Daniel |
 
+The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up.
+
 One point is not a characteristic curve. Three or more points across the range are required before a
 value goes into `curves.g817` in the profile.
 
