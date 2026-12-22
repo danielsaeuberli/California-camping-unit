@@ -106,7 +106,7 @@ None of these values is transferred to the profile.
 | 2 h 14 min after the switch-off at 20:59; 8 min after closing the lid | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel | approximately 23:13 |
 | 2 h 30 min after the switch-off at 20:59 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel | approximately 23:29 |
 
-Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59. Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
+Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
@@ -153,7 +153,7 @@ resistor ≈ 17 kΩ) fits worse (2.4 counts RMS) than the straight line; the B v
 M. Pozzi fits even worse. The reference voltage and the circuit of the E153 input are unknown, so this
 model is not used.
 
-Test planned by Daniel (announced at 23:31): fridge on maximum, read AN5 when the thermometer reaches
+Test by Daniel: fridge switched on at maximum at approximately 23:31 (time of the announcement);  read AN5 when the thermometer reaches
 +10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C.
 
 The curve applies to the E153 converter only. The firmware reads G817 with its own hardware; there the
