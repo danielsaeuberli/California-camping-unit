@@ -51,6 +51,12 @@ order of photos 01 to 05 relative to the switching of the heater and to starting
 | Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
 | Shft2 | FF | FF | FF | FF | FF | FD | ED |
 
+### Fault memory
+
+The diagnostic menu also has a page "DIAGNOSTIC CODES" (photo 10). It shows the entry `1000` and the
+instruction "ERASE: PRESS ESC 5S". The fault memory was not erased. Engine and ignition state for this
+photo not recorded.
+
 ## 4. Observations and hypotheses
 
 | Observation | Hypothesis (H) | Check |
@@ -61,6 +67,7 @@ order of photos 01 to 05 relative to the switching of the heater and to starting
 | Photo 09 (engine off): I = -0.2 with a minus sign; photos 02 to 06 (engine running): 0.2 without sign | I is the current through the shunt N162 (discharge negative) | compare with the Victron battery monitor at the same time |
 | Photo 09 (engine off): PortF 52, PortH 33; photos 02 to 06 (engine running): PortF 42, PortH 22. Photo 01 shows the same port values as photo 09 | PortF bit 4 and PortH bits 0 and 4 are vehicle inputs that depend on the engine running (D+ or 86s/15a); photo 01 may have been taken before the engine was started | start and stop the engine with nothing else changed |
 | Shft2: FF heater on, FD heater off, ED engine off (bit 4 also clear) | bit 4 of Shft2 is an output that the E153 switches with the engine running (for example the charging release) | same as above |
+| Fault memory shows `1000` | a stored fault code; possibly related to the defective roof sensor. Meaning and format (one code or four status digits) unknown | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
 | Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
 | AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
 | AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
@@ -77,5 +84,6 @@ None of these values is transferred to the profile.
 | `07_part_number.jpg` | part number 7E7 906 453 C |
 | `08_software_version.jpg` | software 10.03 |
 | `09_menu_engine_off_ignition_on.jpg` | "Hardware List", engine off, ignition on |
+| `10_diagnostic_codes.jpg` | "DIAGNOSTIC CODES", entry 1000 |
 
 Metadata was removed from the photos before they were added to the repository.
