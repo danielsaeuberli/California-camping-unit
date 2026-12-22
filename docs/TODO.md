@@ -9,7 +9,7 @@
 | M3 | Device: board, display, touch, backlight | waiting for hardware and Viewe reply (O15, O16) |
 | M4 | Drivers SM-I-009, SM-H-001, setpoint ladder; Cerbo MQTT | waiting for hardware on the bench |
 | M5 | Measurement mode, SD logger, calibration assistant, web UI | open |
-| M6 | (Daniel) Measurements on the vehicle → `docs/MEASUREMENTS.md` (overview at the top; Y-cable/breakout still missing) | open |
+| M6 | (Daniel) Measurements on the vehicle → `docs/MEASUREMENTS.md` (overview at the top; method: back-probing, no Y-cable needed) | open |
 | M7 | Operating states, light sleep, undervoltage, quiescent current | open |
 | M8 | Enable switching functions (heater, fridge, roof) | only after M6 |
 | M9 | OTA, event log, finishing | open |

@@ -7,30 +7,33 @@ Aid: the original E153 shows raw values AN0 to AN5 in its hidden diagnostic menu
 
 Header per measurement: date · vehicle (end of VIN, MY, PR codes) · measuring instrument · ambient temperature · original E153 connected yes/no.
 
-## Overview: what is still missing (status 19 December 2026)
+## Overview: what is still missing (status 22 December 2026)
 
 Without these values the respective part stays `TODO_MEASURE` in the real profile and does not switch.
-Order = priority. Almost everything must be measured **with the original E153 plugged in and running**.
-For this, a **Y-cable/breakout adapter for T32b, T6ap and T2p** is still missing (all lines
-looped through, measuring points accessible). A ready-made cable is offered, but it is expensive. Alternatives:
-back-probing with thin needle probes from the wire side of the plugged-in connectors (method used by M. Pozzi),
-or building an adapter. Housing part numbers according to M. Pozzi, not checked: T32b 1J0 972 977, T6ap 4B0 971 833,
+Order = priority. **No value has been measured on our vehicle yet.** The column "External hint" lists
+values from one other vehicle (M. Pozzi, evidence class Q, `reference/External_Measurements_Pozzi_2026-12.md`).
+They narrow down the measurement but do not replace it.
+
+Almost everything must be measured **with the original E153 plugged in and running**. Method: back-probing
+with thin needle probes from the wire side of the plugged-in connectors (method used by M. Pozzi), compared
+with the raw values of the hidden diagnostic menu. A Y-cable or breakout adapter is not required. To build an
+adapter later: housing part numbers according to M. Pozzi, not checked: T32b 1J0 972 977, T6ap 4B0 971 833,
 T2p 8D0 972 623. The terminal part numbers are not known yet.
 
-| Priority | Function | Pins | Missing | Profile value |
-| --- | --- | --- | --- | --- |
-| 1 | Fridge output | T32b/10 to /31 | Signal level when off / on without demand / cooling, control current, switch-off transition | `outputs.fridge.drive` |
-| 1 | Heater S+ / operating indication | T6ap/2, /3 | Which pin is S+; level off, start, heating, after-run; current on S+ | `outputs.heater.drive` |
-| 1 | Heater setpoint | T2p/1–2 | Resistance of all ten levels, control direction, temperature per level | `heater.level_ohm`, `level_bits`, `level_to_c` |
-| 2 | Roof command | T32b/11, /12 | Level and polarity when opening and closing | `outputs.roof_a/b.*` |
-| 2 | Roof feedback | T32b/14, /15 | Truth table closed / opening / open / closing; pump after-run | `roof.truth_table`, `pump_afterrun_s` |
-| 3 | Fridge sensor, thermostat | T32b/7–8 | G817 at three or more temperatures; switch-on/switch-off temperature per level 1–7 | `curves.g817`, `fridge.*` |
-| 3 | Fridge diagnostics | T32b/9 | Level, polarity, raw recording start/stop/fault | `fridge.diag_polarity` |
-| 3 | Tanks, outside temperature sensor | T32b/16–21 | G120 per level, G126 switching direction, G249 characteristic curve | `curves.g120_steps_ohm`, `g126_full_below_ohm`, `g249` |
-| 4 | Speed | T32b/3 | Pulses per km or frequency | `speed.moving_min_edges` |
-| 4 | Vehicle signals | T32b/27–30, T6ap/4 | 86s, D+ (O8), 15a; which 58d line is used | – |
-| 4 | Energy | T32b/22, /25–26, /32 | Status A11 (O5), shunt N162 value and sign, voltage drop across SH21 | – |
-| – | without pin | – | Type plates fridge/compressor/electronics/heater, installation space B1, Victron minimum input current | `victron.current_limit_a.min` |
+| Priority | Function | Pins | Missing | External hint (Q) | Profile value |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Fridge output | T32b/10 to /31 | Signal level when off / on without demand / cooling, control current, switch-off transition | high side +12 V; load is the K4 relay coil in J1029, 74 Ω, approximately 160 mA | `outputs.fridge.drive` |
+| 1 | Heater S+ / operating indication | T6ap/2, /3 | Which pin is S+; level off, start, heating, after-run; current on S+ | T6ap/3 = S+, T6ap/2 = operating indication; S+ current contradictory, repeat measurement announced | `outputs.heater.drive` |
+| 1 | Heater setpoint | T2p/1–2 | Resistance of all ten levels, control direction, temperature per level | source approximately 4.9 V through 2.06 kΩ; levels 1, 5, 10 calculated from voltages; full table announced | `heater.level_ohm`, `level_bits`, `level_to_c` |
+| 2 | Roof command | T32b/11, /12 | Level and polarity when opening and closing | none (manual roof); assignment /12 open, /11 close is a hypothesis | `outputs.roof_a/b.*` |
+| 2 | Roof feedback | T32b/14, /15 | Truth table closed / opening / open / closing; pump after-run | diagnostic menu: 255 at idle, approximately 106 to 108 at the end position, 0 with ignition off; question sent | `roof.truth_table`, `pump_afterrun_s` |
+| 3 | Fridge sensor, thermostat | T32b/7–8 | G817 at three or more temperatures; switch-on/switch-off temperature per level 1–7 | NTC 10 kΩ, one point: 20.7 kΩ at 9 °C; levels 1–7 are switching thresholds | `curves.g817`, `fridge.*` |
+| 3 | Fridge diagnostics | T32b/9 | Level, polarity, raw recording start/stop/fault | none | `fridge.diag_polarity` |
+| 3 | Tanks, outside temperature sensor | T32b/16–21 | G120 per level, G126 switching direction, G249 characteristic curve | G120 6.16 / 2.02 / 0.86 / 0.465 kΩ; G126 6.17 kΩ not full, 0.44 kΩ full; G249 1.98 kΩ at 5 °C | `curves.g120_steps_ohm`, `g126_full_below_ohm`, `g249` |
+| 4 | Speed | T32b/3 | Pulses per km or frequency | none | `speed.moving_min_edges` |
+| 4 | Vehicle signals | T32b/27–30, T6ap/4 | 86s, D+ (O8), 15a; which 58d line is used | none | – |
+| 4 | Energy | T32b/22, /25–26, /32 | Status A11 (O5), shunt N162 value and sign, voltage drop across SH21 | shunt 2 mΩ, unconfirmed | – |
+| – | without pin | – | Type plates fridge/compressor/electronics/heater, installation space B1, Victron minimum input current | compressor Secop BD35F | `victron.current_limit_a.min` |
 
 ## 1. Fridge (see `docs/FRIDGE.md`)
 
