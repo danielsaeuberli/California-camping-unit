@@ -93,15 +93,18 @@ None of these values is transferred to the profile.
 
 | Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 December 2026, approximately 20:15 | 154 | −3 °C to −1 °C | not recorded | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees"; temperature uncertain |
-| 22 December 2026, approximately 20:42 | 147 | +2 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:48 | 145 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:55 | 147 | +1 °C | not recorded | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:58 | 149 | 0 °C | not recorded | on, cooling | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 21:34 | 142 | +4 °C | not recorded | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:24 | 131 | +8 °C | not recorded | off, warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:42 | 128 | +9 °C | not recorded | off, warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:15 | 154 | −5 °C to −3 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees", confirmed by Daniel as the valid statement ("−3 to −5"); the value −1 °C is withdrawn |
+| 22 December 2026, approximately 20:42 | 147 | +2 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:45 | 146 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:48 | 145 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:55 | 147 | +1 °C | middle of the fridge compartment, not at G817 | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:58 | 149 | 0 °C | middle of the fridge compartment, not at G817 | on, cooling | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 21:34 | 142 | +4 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 22:24 | 131 | +8 °C | middle of the fridge compartment, not at G817 | off, warming | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 22:42 | 128 | +9 °C | middle of the fridge compartment, not at G817 | off, warming | off | direct reading, statement Daniel |
+| 22 December 2026, 22:54 (time noted by Daniel when the thermometer changed to +10 °C) | 125 | +10 °C display, just changed from +9 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 23:13 | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 23:29 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
@@ -111,6 +114,10 @@ Result of the test (same evening): with the fridge switched off, AN5 changed fro
 
 The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools. The fridge was switched off again at approximately 20:59 (statement Daniel).
 
+Thermometer position (statement Daniel): deliberately placed in the middle of the fridge compartment, not at the place of the sensor G817. The table therefore relates AN5 to the compartment air temperature, which is what the user interface should show; the temperature at G817 itself can differ, mainly while the fridge is cooling or warming.
+
+Lid (statement Daniel): the fridge was kept closed for all points up to +9 °C. Above approximately +10 °C Daniel plans to open the lid to speed up the warming, up to approximately +15 °C; points taken with the lid open are marked as such, because the air in the middle warms faster than the walls and the sensor G817.
+
 The same AN5 value was read at different thermometer temperatures while warming and while cooling
 (147 at +2 °C warming, 147 at +1 °C cooling). The thermometer and the sensor G817 are not at the same
 place and do not follow the fridge at the same speed. Readings in both directions at the same
@@ -118,8 +125,38 @@ temperature are needed to separate this lag from the characteristic.
 
 Slope from the table (rough, thermometer resolution 1 °C): approximately 1.75 counts per °C between 0 °C and +4 °C, approximately 2.75 counts per °C between +4 °C and +8 °C. The curve is not linear, as expected for an NTC in a voltage divider; a straight line through the 0 °C slope would be wrong by approximately 4 °C at +8 °C.
 
-The points cover −3 °C to +9 °C only. Points over the full operating range (approximately −5 °C to
-+20 °C) are required before a value goes into `curves.g817` in the profile.
+The point AN5 154 at −5 °C to −3 °C is the coldest point reached (statement Daniel): the fridge had been on maximum from 11:46 to 20:13, approximately 8.5 hours. AN5 read 153 at approximately 18:30 (photo 31) and 151 at approximately 20:10 (photo 32), so the fridge was close to its steady state. This is the cold end of the range for the maximum setting on that day, not a lower limit of the sensor.
+
+Thermometer resolution (statement Daniel): the display shows whole degrees and rounds, so +10 °C is shown from approximately +9.5 °C. A reading taken at the moment the display changes is therefore at the rounding boundary (here approximately +9.5 °C) and is more exact than a reading taken at an arbitrary moment (±0.5 °C). Further points should preferably be taken at the moment the display changes.
+
+The points cover approximately −5 °C to +14 °C only. The coldest point should be repeated with the thermometer settled for several minutes, so that its temperature is known to ±1 °C. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
+
+### 5.1 Fitted curve (hypothesis, not in the profile)
+
+Fit over the ten points from 0 °C to approximately +13.5 °C (without the uncertain coldest point and
+without 119 at +13 °C, which was read while the sensor was still catching up after the lid had been open):
+
+    T [°C] ≈ 57.2 − 0.377 × AN5      (residual 0.56 °C RMS, at most 1.0 °C)
+
+| AN5 | 154 | 149 | 138 | 125 | 116 | 105 |
+| --- | --- | --- | --- | --- | --- | --- |
+| T from the fit | (−0.9) | 1.0 | 5.2 | 10.1 | 13.5 | (17.6) |
+
+Values in brackets are outside the fitted range. A straight line is adequate between 0 °C and +14 °C
+only. It does not hold outside: the coldest point (AN5 154) was −5 °C to −3 °C according to Daniel,
+while the line gives −0.9 °C. This is the expected behaviour of an NTC in a voltage divider: towards
+cold the NTC resistance rises and one count corresponds to more degrees. A model of a 10 kΩ NTC on the
+ground side of a divider with a fixed resistor and an 8-bit converter (best fit B ≈ 2900, fixed
+resistor ≈ 17 kΩ) fits worse (2.4 counts RMS) than the straight line; the B value of 3950 reported by
+M. Pozzi fits even worse. The reference voltage and the circuit of the E153 input are unknown, so this
+model is not used.
+
+Test planned by Daniel (announced at 23:31): fridge on maximum, read AN5 when the thermometer reaches
++10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C.
+
+The curve applies to the E153 converter only. The firmware reads G817 with its own hardware; there the
+characteristic curve is measured as resistance against temperature, and these AN5 values do not go into
+`curves.g817`.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
