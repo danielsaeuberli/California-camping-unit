@@ -118,8 +118,9 @@ temperature are needed to separate this lag from the characteristic.
 
 Slope from the table (rough, thermometer resolution 1 °C): approximately 1.75 counts per °C between 0 °C and +4 °C, approximately 2.75 counts per °C between +4 °C and +8 °C. The curve is not linear, as expected for an NTC in a voltage divider; a straight line through the 0 °C slope would be wrong by approximately 4 °C at +8 °C.
 
-The points cover −3 °C to +9 °C only. Points over the full operating range (approximately −5 °C to
-+20 °C) are required before a value goes into `curves.g817` in the profile.
+The point AN5 154 at −3 °C to −1 °C is the coldest point reached (statement Daniel): the fridge had been on maximum from 11:46 to 20:13, approximately 8.5 hours. AN5 read 153 at approximately 18:30 (photo 31) and 151 at approximately 20:10 (photo 32), so the fridge was close to its steady state. This is the cold end of the range for the maximum setting on that day, not a lower limit of the sensor.
+
+The points cover −3 °C to +9 °C only. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
