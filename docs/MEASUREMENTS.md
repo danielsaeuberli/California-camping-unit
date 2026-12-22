@@ -52,7 +52,7 @@ T2p 8D0 972 623. The terminal part numbers are not known yet.
 | G817 | Further points as required | ditto | | |
 | Fridge compartment and G817 | Several setpoints on the E153, full switch-on/switch-off cycles | Setpoint, temperature at switch-on and at switch-off, times, ambient temperature | | |
 | Sensor fault (only if tested deliberately) | Sensor open circuit | Reaction of E153, reaction of compressor, display fault, D signal; **do not assume code 6 in advance** | | |
-| Type plates | Fridge, compressor, electronics | Photos, part numbers, revisions | | |
+| Type plates | Fridge, compressor, electronics | Photos, part numbers, revisions | compressor BD35F and electronics 101N0650 photographed (`measurements/type-plates/`) | fridge, J1029 open |
 
 ## 2. Heater, setpoint T2p/1–T2p/2
 
