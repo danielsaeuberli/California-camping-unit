@@ -104,6 +104,7 @@ None of these values is transferred to the profile.
 | 22 December 2026, approximately 22:42 | 128 | +9 °C | middle of the fridge compartment, not at G817 | off, warming | off | direct reading, statement Daniel |
 | 22 December 2026, 22:54 (time noted by Daniel when the thermometer changed to +10 °C) | 125 | +10 °C display, just changed from +9 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
 | 22 December 2026, approximately 23:13 | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 23:29 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
@@ -128,7 +129,7 @@ The point AN5 154 at −5 °C to −3 °C is the coldest point reached (statemen
 
 Thermometer resolution (statement Daniel): the display shows whole degrees and rounds, so +10 °C is shown from approximately +9.5 °C. A reading taken at the moment the display changes is therefore at the rounding boundary (here approximately +9.5 °C) and is more exact than a reading taken at an arbitrary moment (±0.5 °C). Further points should preferably be taken at the moment the display changes.
 
-The points cover approximately −5 °C to +13 °C only. The coldest point should be repeated with the thermometer settled for several minutes, so that its temperature is known to ±1 °C. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
+The points cover approximately −5 °C to +14 °C only. The coldest point should be repeated with the thermometer settled for several minutes, so that its temperature is known to ±1 °C. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
