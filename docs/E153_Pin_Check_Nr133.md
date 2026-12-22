@@ -4,6 +4,8 @@ Version 0.1 | 27 October 2026 | Vehicle: VW T6 California 2.0 TDI 4Motion, 110 k
 
 Source: *Stromlaufplan Grundausstattung ab Juni 2015* (K0058981600), **Nr. 133 "Campingausrüstung (A8L),(A8R) ab Juni 2017"**, sheets 133/2 to 133/11 (PDF pages 1037–1046, issue 12.2019). Compared with the signal registry in *Camping_Unit_Software_and_Frontend_Plan_v0_1.md* (section 3).
 
+Edition check (14 December 2026): in K0058981600, Nr. 133/1 to 133/11 are PDF pages 1036–1046, issue 12.2019. Nr. 133 applies from June 2017. The base diagram is superseded by N0058981700 "Grundausstattung ab Mai 2019" (base equipment from May 2019). The diagram therefore covers this vehicle (MY 2018). The VW PDFs are licensed erWin documents and are not stored in this repository.
+
 Wiring diagrams show connections, wire colours and cross-sections. They do not show signal polarity, active level, sensor curves or timing. "Confirmed" below means the connection matches; it says nothing about electrical behaviour.
 
 Colour codes: br brown, sw black, rt red, ge yellow, gn green, bl blue, gr grey, vi/li violet, ws white, rs pink, or orange.
