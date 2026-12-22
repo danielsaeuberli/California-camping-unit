@@ -20,7 +20,7 @@ Not published: the ten resistance levels at T2p; whether more resistance means w
 - G817: T32b/8 gn/br, T32b/7 ws/br
 - Both variants J698 and J1029 exist; the type plate decides.
 
-Standard Secop BD35F at terminal D: 1–5 flash pulses, approximately 250 ms per pulse, approximately 4 s between groups: 1 battery protection, 2 fan overcurrent, 3 motor start, 4 minimum speed, 5 electronics overtemperature. **Code 6 is not defined for the standard BD35F**; "G817 disconnected = code 6" would be a VW-specific design (J698/J1029 or E153), test.
+Standard Secop BD35F at terminal D: 1–5 flash pulses, approximately 250 ms per pulse, approximately 4 s between groups: 1 battery protection, 2 fan overcurrent, 3 motor start, 4 minimum speed, 5 electronics overtemperature. **Code 6 is not defined for the standard BD35F**; addition of 22 December 2026: for the installed electronics 101N0650 the Secop operating instructions of July 2016 define 6 = NTC sensor failure (an NTC on `C`–`T` of the electronics) and 7 = communication error (`../measurements/type-plates/README.md`); "G817 disconnected = code 6" would be a VW-specific design (J698/J1029 or E153), test.
 
 Open: on/off voltage and current at T32b/10; electrical levels at terminal D (presumably low-side output, not documented for VW); characteristic curve G817; model of compressor and electronics.
 
