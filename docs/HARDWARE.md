@@ -263,7 +263,7 @@ Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board accor
 | --- | --- | --- |
 | O5 | Is A11 still installed? | Log DI5 only |
 | O6 | Truth table of the roof, levels of all inputs/outputs | from measurement mode |
-| O7 | Characteristics of G817, G249, G120, G126, heater setpoint | `TODO_MEASURE` |
+| O7 | Characteristics of G817, G249, G120, G126, heater setpoint. Starting values: external measurement Pozzi (Q, one vehicle): `reference/External_Measurements_Pozzi_2026-12.md` | `TODO_MEASURE` |
 | O8 | D+ on T32b/29? | log only |
 | O10 | MQTT via the access point of the Cerbo | Fallback switch |
 | O14 | Speed signal | Edge counter SM-I-009 (resolved, confirm on the vehicle) |
@@ -274,8 +274,8 @@ Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board accor
 | O19 | Quiescent current of the P4 with WLAN in parked mode | Test bench; target below 1 W |
 | O20 | Plug the SM-H-001 directly onto the header of the P4 board? Does the card occupy pins that the board uses differently? | mount remotely until clarified |
 | O21 | Fridge: electronics type, levels at T32b/9 and /10, G817 characteristic, target range and hysteresis | simulation only; `docs/FRIDGE.md` |
-| O22 | Output type K1–K4 (+12 V, ground, open drain, potential-free contact) | `drive: TODO_MEASURE`, channel does not switch |
-| O23 | Heater setpoint: measure ten steps at T2p, control direction, ladder design | Ladder de-energised, do not order items 16/17 |
+| O22 | Output type K1–K4 (+12 V, ground, open drain, potential-free contact). Fridge: indication of high side +12 V into a 74 Ω relay coil (approximately 160 mA), external measurement Pozzi | `drive: TODO_MEASURE`, channel does not switch |
+| O23 | Heater setpoint: measure ten steps at T2p, control direction, ladder design. External measurement Pozzi: source approximately 4.9 V through 2.06 kΩ; levels 1, 5, 10 calculated from voltages | Ladder de-energised, do not order items 16/17 |
 
 ## Appendix A: Fallback Newhaven NHD-6.8 with DSI adapter board
 

@@ -3,6 +3,8 @@
 Measurement tasks, **no measurements carried out**. Enter values only after the measurement, then transfer them to the profile (replace `TODO_MEASURE`) and name them in the commit.
 Measure resistances on the electrically disconnected component. Always state voltages with their reference point. For currents, state the measuring point and setup. Where possible, store raw recordings (logic analyser, oscilloscope) under `docs/measurements/<date>/`.
 
+Aid: the original E153 shows raw values AN0 to AN5 in its hidden diagnostic menu (hold the back key, press the rotary knob for approximately 2 s, "Diagnose" → "Hardware List"). Reported by M. Pozzi, not checked by us. First clarify which raw value belongs to which pin, then record the raw value together with the measured resistance.
+
 Header per measurement: date · vehicle (end of VIN, MY, PR codes) · measuring instrument · ambient temperature · original E153 connected yes/no.
 
 ## Overview: what is still missing (status 19 December 2026)
@@ -10,8 +12,10 @@ Header per measurement: date · vehicle (end of VIN, MY, PR codes) · measuring 
 Without these values the respective part stays `TODO_MEASURE` in the real profile and does not switch.
 Order = priority. Almost everything must be measured **with the original E153 plugged in and running**.
 For this, a **Y-cable/breakout adapter for T32b, T6ap and T2p** is still missing (all lines
-looped through, measuring points accessible). A ready-made cable is offered, but it is expensive; alternative:
-build one ourselves as soon as the VW part numbers of the housings and contacts are known.
+looped through, measuring points accessible). A ready-made cable is offered, but it is expensive. Alternatives:
+back-probing with thin needle probes from the wire side of the plugged-in connectors (method used by M. Pozzi),
+or building an adapter. Housing part numbers according to M. Pozzi, not checked: T32b 1J0 972 977, T6ap 4B0 971 833,
+T2p 8D0 972 623. The terminal part numbers are not known yet.
 
 | Priority | Function | Pins | Missing | Profile value |
 | --- | --- | --- | --- | --- |
@@ -51,24 +55,26 @@ build one ourselves as soon as the VW part numbers of the housings and contacts 
 
 Measure at the **disconnected, E153-side** T2p connector (E153 switched on, set the level on the original). Record the control direction (does it get warmer at a higher level?). Note the Eberspächer/Webasto setting on the original.
 
-| Level | Source value (forum) | Earlier estimate | Measured Ω | Date |
-| --- | ---: | ---: | ---: | --- |
-| 1 | 333 | – | | |
-| 2 | – | approximately 439 | | |
-| 3 | – | approximately 558 | | |
-| 4 | – | approximately 690 | | |
-| 5 | 839 | – | | |
-| 6 | – | approximately 1008 | | |
-| 7 | – | approximately 1201 | | |
-| 8 | – | approximately 1424 | | |
-| 9 | – | approximately 1685 | | |
-| 10 | 1993 | – | | |
+| Level | Source value (forum) | External measurement Pozzi (Q, calculated) | Earlier estimate | Measured Ω | Date |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 | 333 | 344 | – | | |
+| 2 | – | – | approximately 439 | | |
+| 3 | – | – | approximately 558 | | |
+| 4 | – | – | approximately 690 | | |
+| 5 | 839 | 1100 | – | | |
+| 6 | – | – | approximately 1008 | | |
+| 7 | – | – | approximately 1201 | | |
+| 8 | – | – | approximately 1424 | | |
+| 9 | – | – | approximately 1685 | | |
+| 10 | 1993 | 2150 | – | | |
 
 Source of the values 1, 5, 10: Tristan, Pekaway forum, section "Eberspächer", https://forum.pekaway.de/t/webasto-und-der-w-bus-erklart-und-viele-gerate-implementieren/1897 – no evidence for this vehicle. The estimates are not substantiated and are not used.
+External measurement Pozzi: other vehicle; voltages measured on the original E153 (0.7 V, 1.7 V, 2.5 V) and resistances calculated with the source model (the heater control unit feeds approximately 4.9 V through approximately 2.06 kΩ). Level 5 contradicts the forum value. See `reference/External_Measurements_Pozzi_2026-12.md`. In addition to the resistance, measure the open-circuit voltage at T2p (E153 disconnected) and the voltage with the original E153 connected, to check the source model.
 
 | Further heater measurement | To be recorded | Value |
 | --- | --- | --- |
-| T6ap/2 and T6ap/3: which one is S+, which one the operating indicator | Level at off, start, heating, after-run | |
+| T6ap/2 and T6ap/3: which one is S+, which one the operating indicator | Level at off, start, heating, after-run. External measurement (Q): T6ap/3 = S+, T6ap/2 = operating indication | |
+| Current on S+ (T6ap/3) | Current at 12 V with S+ switched on and the heater control unit powered. External measurement: 4.4 kΩ with the heater disconnected, 7 mA to 8 mA powered; repeat measurement announced | |
 | Operating indicator time profile | Start until "on", after-run until "off" | |
 | Installed heater type | Type plate Airtronic/Webasto | |
 
@@ -77,13 +83,13 @@ Source of the values 1, 5, 10: Tristan, Pekaway forum, section "Eberspächer", h
 | Measuring point | To be recorded | Value |
 | --- | --- | --- |
 | T32b/11, /12 | Level and polarity when opening/closing on the original | |
-| T32b/14, /15 | Truth table in all four roof states (closed, opening, open, closing) | |
+| T32b/14, /15 | Truth table in all four roof states (closed, opening, open, closing). External statement (Q): diagnostic menu shows 255 at idle, approximately 106 to 108 at the end position, 0 with ignition off | |
 | Pump after-run | Time from end of command until the pump stops | |
 | T32b/3 | Speed signal: amplitude, pulses per km or frequency at a known speed | |
 | T32b/28, /29, /30 | 86s, D+ (engine off/on), ignition 15a | |
 | T32b/27, T6ap/4 | 58d waveform (PWM?) | |
-| G120 | Resistance per level (empty, 1/3, 2/3, full) | |
-| G126 | Resistance empty/full | |
-| G249 | Characteristic curve (at least 3 points) | |
+| G120 | Resistance per level (empty, 1/3, 2/3, full). External measurement (Q): 6.16 / 2.02 / 0.86 / 0.465 kΩ | |
+| G126 | Resistance empty/full. External measurement (Q): approximately 6.17 kΩ not full, approximately 0.44 kΩ full | |
+| G249 | Characteristic curve (at least 3 points). External measurement (Q): 1.98 kΩ at 5 °C | |
 | AI8 / T32b/32 | Battery voltage, voltage drop across SH21 | |
 | Cerbo | MQTT via its access point (O10) | |
