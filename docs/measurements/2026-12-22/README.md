@@ -28,28 +28,28 @@ and a unit character that is hard to read, PortF, PortH, Shft1 and Shft2 as two 
 ## 3. Readings
 
 Photos 01 to 05: heater on, level 2 (statement Daniel). Photo 06: heater switched off, possibly in
-after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. The
+after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. Photo 11: fridge on level 3, heater off (heater key lit red, fridge symbol lit orange), engine state not recorded; whether the fridge was switched on just before the photo and whether the compressor was running is not recorded. The
 order of photos 01 to 05 relative to the switching of the heater and to starting the engine is not recorded. Values marked "?" are hard to read on the photo.
 
-| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded |
-| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 |
-| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 |
-| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 |
-| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 |
-| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 |
-| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 |
-| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 |
-| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
-| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
-| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 |
-| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? |
-| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 |
-| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 |
-| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
-| Shft2 | FF | FF | FF | FF | FF | FD | ED |
+| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded | off; fridge level 3 |
+| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 | 211 |
+| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 | 126 |
+| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 | 169 |
+| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 | 213? |
+| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 | 213? |
+| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 | 185 |
+| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 | 104? |
+| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.30 |
+| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? | -0.2A? |
+| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 | 42 |
+| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 | 33? |
+| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
+| Shft2 | FF | FF | FF | FF | FF | FD | ED | ED |
 
 ### Fault memory
 
@@ -68,6 +68,9 @@ photo not recorded.
 | Photo 09 (engine off): PortF 52, PortH 33; photos 02 to 06 (engine running): PortF 42, PortH 22. Photo 01 shows the same port values as photo 09 | PortF bit 4 and PortH bits 0 and 4 are vehicle inputs that depend on the engine running (D+ or 86s/15a); photo 01 may have been taken before the engine was started | start and stop the engine with nothing else changed |
 | Shft2: FF heater on, FD heater off, ED engine off (bit 4 also clear) | bit 4 of Shft2 is an output that the E153 switches with the engine running (for example the charging release) | same as above |
 | Fault memory shows `1000` | roof fault: the first digit 1 is the roof group in the code table of the VW California Club thread "Control Panel Diagnostics" (WelshGas, 29 October 2019). Code 1000 itself is not in that table (listed: 1001, 1010, 1100, 1101, 1110, 1111). A separate thread "Roof code 1000" reports the code with a roof that refuses to operate; meaning not confirmed there. Consistent with the defective roof sensor | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
+| Photo 11 (fridge level 3): PortF 42 although the engine is off (photo 09: 52) | PortF bit 4 is not, or not only, engine dependent; it may follow the fridge (demand or compressor feedback). The earlier hypothesis "PortF bit 4 depends on the engine" is therefore uncertain | switch the fridge on and off with the engine off, nothing else changed |
+| Photo 11: Shft1 and Shft2 unchanged against photo 09 | the fridge demand output T32b/10 is either not in Shft1/Shft2 or was already on in photo 09 | same as above |
+| Ub 13.40 (photo 09) to 13.30 (photo 11) with the engine off | battery voltage decaying after the engine stopped | read Ub again after 30 min |
 | Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
 | AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
 | AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
@@ -85,5 +88,6 @@ None of these values is transferred to the profile.
 | `08_software_version.jpg` | software 10.03 |
 | `09_menu_engine_off_ignition_on.jpg` | "Hardware List", engine off, ignition on |
 | `10_diagnostic_codes.jpg` | "DIAGNOSTIC CODES", entry 1000 |
+| `11_menu_fridge_level3.jpg` | "Hardware List", fridge level 3, heater off |
 
 Metadata was removed from the photos before they were added to the repository.
