@@ -112,6 +112,7 @@ None of these values is transferred to the profile.
 | 33 min after the switch-on at 23:31 | 138 | +4 °C display, just changed from +5 °C; approximately +4.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:04 on 23 December 2026 |
 | 33 min after the switch-on at 23:31 | 139 | +4 °C display (between flips; approximately +4.5 °C to +3.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; not a flip point | approximately 00:04 on 23 December 2026 |
 | 42 min after the switch-on at 23:31 | 144 | +2 °C display (not a flip; approximately +1.5 °C to +2.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; check point, not used in the fits | approximately 00:13 on 23 December 2026 |
+| 45 min after the switch-on at 23:31 | 147 | +1 °C display, just changed from +2 °C; approximately +1.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; check point, not used in the fits | approximately 00:16 on 23 December 2026 |
 
 Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
@@ -224,7 +225,7 @@ line of section 5.2:
 | Difference [°C] | 1.5 | 1.2 | 0.9 | 0.6 | 0.3 |
 
 Check after the end of the measurement: AN5 144 while cooling, thermometer display +2 °C (not a flip,
-therefore +1.5 °C to +2.5 °C). The cooling line gives +2.1 °C, the common line +2.8 °C.
+therefore +1.5 °C to +2.5 °C). The cooling line gives +2.1 °C, the common line +2.8 °C. Second check, 45 min after switch-on: AN5 147 at the +2/+1 °C flip (approximately +1.5 °C). The cooling line gives +0.9 °C (0.6 °C too cold), the common line +1.6 °C. Near 0 °C the cooling line is therefore less exact than its scatter of 0.09 °C suggests; its fit points lie between +4.5 °C and +10.5 °C, apart from the two readings of 20:55 and 20:58 that were not taken at a flip.
 
 Interpretation (hypothesis): G817 and the air in the middle of the compartment do not change temperature
 at the same rate. While cooling, the air at a given AN5 is colder than while warming, by up to
