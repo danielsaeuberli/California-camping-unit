@@ -93,7 +93,7 @@ None of these values is transferred to the profile.
 
 | Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 December 2026, approximately 20:15 | 154 | −5 °C to −1 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees"; temperature uncertain |
+| 22 December 2026, approximately 20:15 | 154 | −5 °C to −3 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees", confirmed by Daniel as the valid statement ("−3 to −5"); the value −1 °C is withdrawn |
 | 22 December 2026, approximately 20:42 | 147 | +2 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
 | 22 December 2026, approximately 20:45 | 146 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
 | 22 December 2026, approximately 20:48 | 145 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
@@ -120,7 +120,7 @@ temperature are needed to separate this lag from the characteristic.
 
 Slope from the table (rough, thermometer resolution 1 °C): approximately 1.75 counts per °C between 0 °C and +4 °C, approximately 2.75 counts per °C between +4 °C and +8 °C. The curve is not linear, as expected for an NTC in a voltage divider; a straight line through the 0 °C slope would be wrong by approximately 4 °C at +8 °C.
 
-The point AN5 154 at −5 °C to −1 °C is the coldest point reached (statement Daniel): the fridge had been on maximum from 11:46 to 20:13, approximately 8.5 hours. AN5 read 153 at approximately 18:30 (photo 31) and 151 at approximately 20:10 (photo 32), so the fridge was close to its steady state. This is the cold end of the range for the maximum setting on that day, not a lower limit of the sensor.
+The point AN5 154 at −5 °C to −3 °C is the coldest point reached (statement Daniel): the fridge had been on maximum from 11:46 to 20:13, approximately 8.5 hours. AN5 read 153 at approximately 18:30 (photo 31) and 151 at approximately 20:10 (photo 32), so the fridge was close to its steady state. This is the cold end of the range for the maximum setting on that day, not a lower limit of the sensor.
 
 The points cover approximately −5 °C to +9 °C only. The coldest point should be repeated with the thermometer settled for several minutes, so that its temperature is known to ±1 °C. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
 
