@@ -4,7 +4,7 @@
 
 | Item | Value |
 | --- | --- |
-| Vehicle | VW T6 California, model year 2018 (vehicle of Daniel; to be confirmed that the photo shows this vehicle) |
+| Vehicle | VW T6 California, model year 2018 (vehicle of Daniel; confirmed by Daniel on 22 December 2026 that the photo shows this vehicle) |
 | Date of the photo | not recorded (the photo carries no date in its metadata); sent on 22 December 2026 |
 | Method | photograph through the service opening of the fridge |
 | Evidence class | M (type plate read from the photo) |
@@ -28,7 +28,6 @@
 
 ## 4. Open
 
-- Confirm that the photo shows the own vehicle.
 - Datasheet of the electronics 101N0650: terminal functions (`D/I`, `C`, `P`, `T`), speed setting,
   diagnostic output.
 - Which wires of J1029 go to which terminal of the electronics.
