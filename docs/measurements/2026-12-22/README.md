@@ -94,10 +94,10 @@ None of these values is transferred to the profile.
 | Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | 22 December 2026, approximately 20:15 | 154 | −3 °C to −1 °C | not recorded | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees"; temperature uncertain |
-| 22 December 2026, approximately 20:42 | 147 | +2 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:48 | 145 | +3 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:55 | 147 | +1 °C | not recorded | on (switched on again at 20:49), cooling | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:42 | 147 | +2 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:48 | 145 | +3 °C | not recorded | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:55 | 147 | +1 °C | not recorded | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
 | 22 December 2026, approximately 20:58 | 149 | 0 °C | not recorded | on, cooling | not recorded | direct reading, statement Daniel |
 | 22 December 2026, approximately 21:34 | 142 | +4 °C | not recorded | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
 | 22 December 2026, approximately 22:24 | 131 | +8 °C | not recorded | off, warming | not recorded | direct reading, statement Daniel |
