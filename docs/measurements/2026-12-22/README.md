@@ -106,12 +106,16 @@ The fridge was switched off at approximately 20:13 local time (statement Daniel)
 
 Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only while the fridge is switched on, and holds the last value while it is off. This would explain both observations: AN5 stays at 154 after switching off, and in the morning AN5 showed 185 to 186 with the fridge off and directly after switching it on, a value held from the last time the fridge ran, colder than −3 °C. Daniel adds that a held value colder than −3 °C is plausible in winter: the vehicle and the fridge were cold when the sensor was last read. After switching on, the actual value (115, the warm fridge) appeared and rose while the fridge cooled. Not confirmed. Test: with the fridge off, AN5 must stay at 154 while the thermometer rises; after switching on again, AN5 must change to a lower value matching the warmer fridge, and the time until it changes should be noted. Consequence if confirmed: calibration points can only be recorded with the fridge switched on.
 
+Result of the test (same evening): with the fridge switched off, AN5 changed from 147 (20:42) to 131 (22:24) while the thermometer rose from +2 °C to +8 °C. The E153 therefore reads G817 with the fridge switched off as well; the hypothesis is not supported in this form. That AN5 read 154 for a short time after the switch-off at 20:13 is explained by the slow warming of the sensor. Why AN5 showed 185 to 186 in the morning (photos 01 to 17) remains open.
+
 The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools. The fridge was switched off again at approximately 20:59 (statement Daniel).
 
 The same AN5 value was read at different thermometer temperatures while warming and while cooling
 (147 at +2 °C warming, 147 at +1 °C cooling). The thermometer and the sensor G817 are not at the same
 place and do not follow the fridge at the same speed. Readings in both directions at the same
 temperature are needed to separate this lag from the characteristic.
+
+Slope from the table (rough, thermometer resolution 1 °C): approximately 1.75 counts per °C between 0 °C and +4 °C, approximately 2.75 counts per °C between +4 °C and +8 °C. The curve is not linear, as expected for an NTC in a voltage divider; a straight line through the 0 °C slope would be wrong by approximately 4 °C at +8 °C.
 
 The points cover −3 °C to +8 °C only. Points over the full operating range (approximately −5 °C to
 +20 °C) are required before a value goes into `curves.g817` in the profile.

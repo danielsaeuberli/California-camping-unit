@@ -52,6 +52,9 @@ T2p 8D0 972 623. The terminal part numbers are not known yet.
 | G817 | Further points as required | ditto | | |
 | Fridge compartment and G817 | Several setpoints on the E153, full switch-on/switch-off cycles | Setpoint, temperature at switch-on and at switch-off, times, ambient temperature | | |
 | Sensor fault (only if tested deliberately) | Sensor open circuit | Reaction of E153, reaction of compressor, display fault, D signal; **do not assume code 6 in advance** | | |
+| Secop electronics `C`–`T` | Compressor running (request active) | Resistance R1 (speed): expected approximately 0, 277, 692 or 1523 Ω = 2000, 2500, 3000, 3500 rpm | | |
+| Secop electronics `C`–`P` | Fridge off | Resistance R2 (battery protection); 0 Ω = cut-out 9.6 V, cut-in 10.9 V | | |
+| Secop electronics `D/I` or T32b/9 | Fault present | Flash timing (pulse width, pause, repetition) | | |
 | Type plates | Fridge, compressor, electronics | Photos, part numbers, revisions | compressor BD35F and electronics 101N0650 photographed (`measurements/type-plates/`) | fridge, J1029 open |
 
 ## 2. Heater, setpoint T2p/1–T2p/2

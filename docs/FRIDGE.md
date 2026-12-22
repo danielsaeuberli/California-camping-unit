@@ -15,8 +15,9 @@ For the fridge there is to date **not a single M value**. The external measureme
 | G817 spare part | Dometic 296.9711.01 | H | ditto | find the datasheet of this part; similar sensors do not count as evidence |
 | T32b/9 | Diagnostic line, terminal D of the fridge electronics (J698) | Q | Nr. 133/9 (`E153_Pin_Check_Nr133.md`, row 09) | Level, output type, reference potential, load capacity, coding |
 | T32b/9 "active low" | Diagnostic pulses pull to ground | H | Working hypothesis from Secop standard | measure on the vehicle |
-| T32b/9 codes | 1–5 pulses, approximately 250 ms, approximately 4 s pause; code 6 for open circuit of G817 | H | generic Secop statement (`reference/Research_VW_Wiring_Diagrams_2026-10-30.md`); code 6 not substantiated | do not use as vehicle protocol |
-| T32b/10 | Cooling request to J1029 (part number 7H7 068 455 E), terminal K4; a resistor bridges it to the minus line of J698 | Q | Nr. 133/9 (`E153_Pin_Check_Nr133.md`, row 10) | Polarity, voltage, current, idle state |
+| T32b/9 codes | Codes of the installed electronics 101N0650 ("Actual error", also shown on `D/I`): 1 voltage, 2 fan, 3 motor, 4 speed, 5 thermal, 6 NTC sensor, 7 communication. Pulse timing (approximately 250 ms, approximately 4 s pause) only from the generic statement | Q (codes), H (timing) | Secop operating instructions July 2016 (`measurements/type-plates/README.md` section 3); timing from `reference/Research_VW_Wiring_Diagrams_2026-10-30.md` | code 6 refers to an NTC on `C`–`T` of the Secop electronics, not to G817 at the E153; record the timing on the vehicle |
+| T32b/10 | Cooling request to J1029 (part number 7H7 068 455 E), terminal K4; a resistor bridges it to the minus line of J698 | Q | Nr. 133/9 (`E153_Pin_Check_Nr133.md`, row 10) | Polarity, voltage, current, idle state. Value of the bridging resistor not noted in the transcription; presumably a pull-down of the request line (H), not the speed resistor |
+| Compressor speed | fixed by a resistor R1 in series with the switching contact between `C` and `T` of the Secop electronics, presumably inside J1029; the E153 only switches the request on and off | H | Secop operating instructions (R1 table, valid for 101N0650); J1029 between T32b/10 and `C`/`T`; no value found in the repository, the transcription of Nr. 133 or online (22 December 2026) | measure `C`–`T` with the compressor running; expected approximately 0, 277, 692 or 1523 Ω (2000 to 3500 rpm). Relevant for the energy budget, not for the firmware logic |
 | T32b/10 "+12 V" | E153 switches +12 V | **H** (design assumption) | earlier HARDWARE tables | do **not** activate a 12 V driver for this reason alone |
 | T32b/10 high side and load | The control panel applies +12 V. Load: coil of the K4 relay in J1029, 74 Ω to ground, approximately 160 mA when driven. +12 V applied directly starts the compressor | Q (external measurement, one vehicle) | `reference/External_Measurements_Pozzi_2026-12.md`, 22 December 2026 (corrects 42.7 kΩ from 14 December 2026) | supports the assumption above; `drive` stays `TODO_MEASURE` until our own measurement. Inductive load: freewheeling path needed |
 | E153 output pin 10 | monitored output (fault codes 3100/3101 short circuit/open circuit) | Q | `reference/Research_Camping_Unit.md`, fault code table | whether J1029 accepts a relay contact without a fault message: open |
@@ -61,8 +62,8 @@ For the fridge there is to date **not a single M value**. The external measureme
 
 ## 4. Missing documents
 
-- Photos/transcripts of the type plates: fridge, compressor, compressor electronics (part number, revision).
-- Datasheet of the electronics actually installed (terminals C, T, D, P; diagnostic protocol).
+- Type plate of the fridge itself and of J1029 (compressor BD35F and electronics 101N0650: done, `measurements/type-plates/`).
+- Datasheet of the installed electronics 101N0650: found (Secop operating instructions July 2016, link in `measurements/type-plates/README.md`); flash timing on `D/I` not contained.
 - Datasheet or spare part data for G817 (characteristic curve), for example for Dometic 296.9711.01.
 - Documents for J1029 (7H7 068 455 E): input circuit K4, monitoring.
 - Mentioned in earlier conversations, not present in the repository: `Camping_Unit_modulare_Stueckliste.xlsx`, `Cali_Pinmatrix_und_Messplan_v1.md`, `Camping_Unit_Cali_Gesamtplanung_v1.md`. The VW wiring diagrams (`K0058981600-…`, `N0058981700-…`) are with Daniel; as licensed erWin documents they are not stored in the repository.
