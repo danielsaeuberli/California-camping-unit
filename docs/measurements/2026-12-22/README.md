@@ -96,6 +96,8 @@ None of these values is transferred to the profile.
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
+Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only while the fridge is switched on, and holds the last value while it is off. This would explain both observations: AN5 stays at 154 after switching off, and in the morning AN5 showed 185 to 186 with the fridge off and directly after switching it on, a value held from the last time the fridge ran, colder than −3 °C. After switching on, the actual value (115, the warm fridge) appeared and rose while the fridge cooled. Not confirmed. Test: with the fridge off, AN5 must stay at 154 while the thermometer rises; after switching on again, AN5 must change to a lower value matching the warmer fridge, and the time until it changes should be noted. Consequence if confirmed: calibration points can only be recorded with the fridge switched on.
+
 One point is not a characteristic curve. Three or more points across the range are required before a
 value goes into `curves.g817` in the profile.
 
