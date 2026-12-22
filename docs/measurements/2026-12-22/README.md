@@ -95,6 +95,7 @@ None of these values is transferred to the profile.
 | --- | --- | --- | --- | --- | --- | --- |
 | 22 December 2026, approximately 20:15 | 154 | −3 °C to −1 °C | not recorded | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees"; temperature uncertain |
 | 22 December 2026, approximately 20:42 | 147 | +2 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
