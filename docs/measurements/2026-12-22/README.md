@@ -91,26 +91,34 @@ None of these values is transferred to the profile.
 
 ## 5. Calibration points AN5 against thermometer
 
-| Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| 22 December 2026, approximately 20:15 | 154 | −5 °C to −3 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees", confirmed by Daniel as the valid statement ("−3 to −5"); the value −1 °C is withdrawn |
-| 22 December 2026, approximately 20:42 | 147 | +2 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:45 | 146 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:48 | 145 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:55 | 147 | +1 °C | middle of the fridge compartment, not at G817 | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel |
-| 22 December 2026, approximately 20:58 | 149 | 0 °C | middle of the fridge compartment, not at G817 | on, cooling | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 21:34 | 142 | +4 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:24 | 131 | +8 °C | middle of the fridge compartment, not at G817 | off, warming | not recorded | direct reading, statement Daniel |
-| 22 December 2026, approximately 22:42 | 128 | +9 °C | middle of the fridge compartment, not at G817 | off, warming | off | direct reading, statement Daniel |
-| 22 December 2026, 22:54 (time noted by Daniel when the thermometer changed to +10 °C) | 125 | +10 °C display, just changed from +9 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 23:13 | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel |
-| 22 December 2026, approximately 23:29 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel |
+| Elapsed time since the last switch-over | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source | Clock time (reference only) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 min after the switch-off at 20:13, after 8 h 27 min on maximum (switched on at 11:46) | 154 | −5 °C to −3 °C | middle of the fridge compartment, not at G817 | off (fridge switched off at 20:13) | off | direct reading; Daniel first gave −3 °C, later "154 is more like −1 degrees", later still "between −3 and −5 degrees", confirmed by Daniel as the valid statement ("−3 to −5"); the value −1 °C is withdrawn | approximately 20:15 |
+| 29 min after the switch-off at 20:13 | 147 | +2 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel | approximately 20:42 |
+| 32 min after the switch-off at 20:13 | 146 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel | approximately 20:45 |
+| 35 min after the switch-off at 20:13 | 145 | +3 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:13), warming | off | direct reading, statement Daniel | approximately 20:48 |
+| 6 min after the switch-on at 20:49 | 147 | +1 °C | middle of the fridge compartment, not at G817 | on (switched on again at 20:49), cooling | maximum (assumed unchanged; not stated) | direct reading, statement Daniel | approximately 20:55 |
+| 9 min after the switch-on at 20:49 | 149 | 0 °C | middle of the fridge compartment, not at G817 | on, cooling | not recorded | direct reading, statement Daniel | approximately 20:58 |
+| 35 min after the switch-off at 20:59 | 142 | +4 °C | middle of the fridge compartment, not at G817 | off (switched off at 20:59), warming | not recorded | direct reading, statement Daniel | approximately 21:34 |
+| 1 h 25 min after the switch-off at 20:59 | 131 | +8 °C | middle of the fridge compartment, not at G817 | off, warming | not recorded | direct reading, statement Daniel | approximately 22:24 |
+| 1 h 43 min after the switch-off at 20:59 | 128 | +9 °C | middle of the fridge compartment, not at G817 | off, warming | off | direct reading, statement Daniel | approximately 22:42 |
+| 1 h 55 min after the switch-off at 20:59 | 125 | +10 °C display, just changed from +9 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel | 22:54 (time noted by Daniel when the thermometer changed to +10 °C) |
+| 2 h 14 min after the switch-off at 20:59; 8 min after closing the lid | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel | approximately 23:13 |
+| 2 h 30 min after the switch-off at 20:59 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel | approximately 23:29 |
+| 18 min after the switch-on at 23:31 | 122 | +10 °C display, just changed from +11 °C; approximately +10.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 23:49 |
+| 21 min after the switch-on at 23:31 | 125 | +9 °C display, just changed from +10 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 23:52 |
+| 25 min after the switch-on at 23:31 | 130 | +7 °C display, just changed from +8 °C; approximately +7.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 23:56 |
+| 30 min after the switch-on at 23:31 | 135 | +5 °C display, just changed from +6 °C; approximately +5.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:01 (23 December 2026 if after midnight) |
+| 33 min after the switch-on at 23:31 | 138 | +4 °C display, just changed from +5 °C; approximately +4.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:04 on 23 December 2026 |
+| 33 min after the switch-on at 23:31 | 139 | +4 °C display (between flips; approximately +4.5 °C to +3.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; not a flip point | approximately 00:04 on 23 December 2026 |
+
+Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
 Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only while the fridge is switched on, and holds the last value while it is off. This would explain both observations: AN5 stays at 154 after switching off, and in the morning AN5 showed 185 to 186 with the fridge off and directly after switching it on, a value held from the last time the fridge ran, colder than −3 °C. Daniel adds that a held value colder than −3 °C is plausible in winter: the vehicle and the fridge were cold when the sensor was last read. After switching on, the actual value (115, the warm fridge) appeared and rose while the fridge cooled. Not confirmed. Test: with the fridge off, AN5 must stay at 154 while the thermometer rises; after switching on again, AN5 must change to a lower value matching the warmer fridge, and the time until it changes should be noted. Consequence if confirmed: calibration points can only be recorded with the fridge switched on.
 
-Result of the test (same evening): with the fridge switched off, AN5 changed from 147 (20:42) to 131 (22:24) while the thermometer rose from +2 °C to +8 °C, and was 128 at +9 °C at 22:42. The E153 therefore reads G817 with the fridge switched off as well; the hypothesis is not supported in this form. That AN5 read 154 for a short time after the switch-off at 20:13 is explained by the slow warming of the sensor. Why AN5 showed 185 to 186 in the morning (photos 01 to 17) remains open.
+Result of the test (same evening): with the fridge switched off, AN5 changed from 147 (29 min after the switch-off at 20:13) to 131 (1 h 25 min after the switch-off at 20:59) while the thermometer rose from +2 °C to +8 °C, and was 128 at +9 °C at 22:42. The E153 therefore reads G817 with the fridge switched off as well; the hypothesis is not supported in this form. That AN5 read 154 for a short time after the switch-off at 20:13 is explained by the slow warming of the sensor. Why AN5 showed 185 to 186 in the morning (photos 01 to 17) remains open.
 
 The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools. The fridge was switched off again at approximately 20:59 (statement Daniel).
 
@@ -151,12 +159,51 @@ resistor ≈ 17 kΩ) fits worse (2.4 counts RMS) than the straight line; the B v
 M. Pozzi fits even worse. The reference voltage and the circuit of the E153 input are unknown, so this
 model is not used.
 
-Test planned by Daniel (announced at 23:31): fridge on maximum, read AN5 when the thermometer reaches
-+10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C.
+Test by Daniel: fridge switched on at maximum at approximately 23:31 (time of the announcement);  read AN5 when the thermometer reaches
++10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C. Result at the +11/+10 °C flip while cooling (18 min after switch-on): AN5 122. At the rounding boundary of approximately +10.5 °C the fit gives 123.9, so the reading is 2 counts (approximately 0.7 °C) lower than predicted, within the scatter of the fit. Compared with the +9/+10 °C flip while warming (AN5 125 at approximately +9.5 °C), the difference of 3 counts over approximately 1 °C matches the local slope; no large difference between cooling and warming is visible at this temperature. At the +10/+9 °C flip while cooling (21 min after switch-on) AN5 read 125, the same value as at the +9/+10 °C flip while warming. Both flips are at approximately +9.5 °C, so at this temperature the reading does not depend on the direction (fit: 126.5). At the +8/+7 °C flip (25 min after switch-on) AN5 read 130; the fit gives 131.8 at approximately +7.5 °C. At the +6/+5 °C flip (30 min after switch-on) AN5 read 135; the fit gives 137.1 at approximately +5.5 °C. The four cooling flip points lie 1.5 to 2 counts (approximately 0.5 to 0.8 °C) below the fit, which was made mainly from warming points; the cooling rate was approximately 1 °C per 2.5 minutes between +10.5 °C and +5.5 °C (5 °C in 12 minutes). At the +5/+4 °C flip (33 min after switch-on) AN5 read 138; the fit gives 139.8 at approximately +4.5 °C, again approximately 2 counts above the reading.
 
 The curve applies to the E153 converter only. The firmware reads G817 with its own hardware; there the
 characteristic curve is measured as resistance against temperature, and these AN5 values do not go into
 `curves.g817`.
+
+### 5.2 Final curve (22 and 23 December 2026)
+
+Daniel ended the measurement after the cooling run. The curve below uses 15 points between 0 °C and
+approximately +13.5 °C (8 while warming, 7 while cooling; without 119 at +13 °C, read while the sensor
+was catching up, and without 139, which is not a display flip) plus the coldest point.
+
+![AN5 against temperature](an5_curve.svg)
+
+Curve, in three segments:
+
+| Range of AN5 | Formula | Basis |
+| --- | --- | --- |
+| 149 and below, down to 116 (approximately 0 °C to +13 °C) | T [°C] ≈ 55.61 − 0.3671 × AN5 | fit over 15 points, 0.55 °C RMS, at most 1.0 °C |
+| 149 to 154 (approximately 0 °C to −4 °C) | straight line from (149, +0.9 °C) to (154, −4 °C) | coldest point, its temperature known only to ±1 °C |
+| below 116 and above 154 | the neighbouring segment continued | extrapolated, not measured |
+
+| AN5 | 160 | 154 | 150 | 145 | 140 | 135 | 130 | 125 | 120 | 116 | 110 | 105 | 100 | 97 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| °C | (−10) | −4 | −0.1 | 2.4 | 4.2 | 6.1 | 7.9 | 9.7 | 11.6 | 13.0 | (15.2) | (17.1) | (18.9) | (20) |
+
+Values in brackets are extrapolated. For +20 °C the curve gives AN5 ≈ 97; the uncertainty there is
+estimated at ±2 °C, because the slope of an NTC divider changes outside the measured range. Below
+−4 °C the extrapolation is less reliable still.
+
+Findings:
+
+- Warming and cooling give the same AN5 at the same temperature when the reading is taken at the
+  moment the thermometer display changes (125 at approximately +9.5 °C in both directions). The cooling
+  points lie on average approximately 0.5 °C below the warming points.
+- The curve bends at the cold end: below 0 °C one count corresponds to approximately 0.8 °C, between
+  0 °C and +13 °C to approximately 0.37 °C.
+- Cooling on maximum from +10.5 °C to +5.5 °C took 12 minutes (approximately 1 °C per 2.5 minutes);
+  the fridge was switched on at approximately 23:31 and reached the +5/+4 °C flip after 33 minutes.
+  The compressor speed was not measured; the speed is set by R1 in J1029 and does not depend on the
+  fridge setting (`docs/FRIDGE.md`).
+- The curve relates the E153 raw value AN5 to the air temperature in the middle of the compartment.
+  It is evidence for the E153 and for the method; it does not go into `curves.g817`, because the
+  firmware measures G817 with its own hardware.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
