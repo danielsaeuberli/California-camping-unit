@@ -1,6 +1,6 @@
 # Cali Camping Unit – Hardware
 
-Version 2.2 | 2 November 2026 | Replaces version 1.0 (Pi 5 + XIAO). Change from 2.1: findings from the Viewe repositories (section 6.1): display connector FPC1 without touch INT, reset and backlight; no driver for the 6.8"; dimming not required (decision by Daniel, 2 November 2026). Change from 2.0: Viewe board and Viewe MIPI display instead of Waveshare + Newhaven, no dedicated adapter board. Basis: pin check Nr. 133, Hardware 1.0, wiring plan draft 0.1
+Version 2.3 | 22 December 2026 | Replaces version 1.0 (Pi 5 + XIAO). Change from 2.2: option I/O board M. Pozzi instead of the Sequent cards (appendix C, O24–O28). Change from 2.1: findings from the Viewe repositories (section 6.1): display connector FPC1 without touch INT, reset and backlight; no driver for the 6.8"; dimming not required (decision by Daniel, 2 November 2026). Change from 2.0: Viewe board and Viewe MIPI display instead of Waveshare + Newhaven, no dedicated adapter board. Basis: pin check Nr. 133, Hardware 1.0, wiring plan draft 0.1
 
 Prices are budget values in CHF, not quotations. Status "Confirm/Request/Check" means: clarify before ordering.
 
@@ -16,7 +16,7 @@ An ESP32-P4 takes over control, display and the Victron connection. Pi 5, XIAO E
 | Wake-up | Display and backlight off when not operated; touch remains supplied. The buzzer acknowledges the first touch; it does not trigger any operation. **Open:** Touch INT is not on FPC1. Either a dedicated INT line, if the panel brings it out, or poll touch cyclically via I²C from Light Sleep (quiescent current, O19). Decision after Viewe's answer (O15). |
 | Ignition | via DI10 of the SM-I-009 (optocoupler). No 12 V signal directly to a GPIO. |
 | I²C | Bus 0: SM-H-001 and SM-I-009. Bus 1: touch via FPC1 on GPIO7 (SDA) / GPIO8 (SCL); in the Viewe BSP the audio codecs are also connected there. The P4 is the only master on both. |
-| Sequent cards | Remote-mounted as before. Option: plug the SM-H-001 directly onto the Pi-compatible header; back-feeding as with the Pi does not occur, because board and cards are connected to the same permanent supply rail (O20). |
+| Sequent cards | Option under evaluation: I/O board by M. Pozzi instead of the Sequent cards, the relay module and the setpoint ladder (appendix C). Until a decision: remote-mounted as before. Option: plug the SM-H-001 directly onto the Pi-compatible header; back-feeding as with the Pi does not occur, because board and cards are connected to the same permanent supply rail (O20). |
 | Software | ESP-IDF (C), user interface in LVGL based on the template `Camping_Unit_Oberflaeche_v2.html`. `SOFTWARE_SPEC_v1_0.md` must be rewritten. |
 | Network | WLAN (C6) on the access point of the Cerbo for MQTT; Ethernet of the P4 on the LAN port of the camper router for remote access when the router is on. |
 
@@ -276,6 +276,11 @@ Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board accor
 | O21 | Fridge: electronics type, levels at T32b/9 and /10, G817 characteristic, target range and hysteresis | simulation only; `docs/FRIDGE.md` |
 | O22 | Output type K1–K4 (+12 V, ground, open drain, potential-free contact). Fridge: indication of high side +12 V into a 74 Ω relay coil (approximately 160 mA), external measurement Pozzi | `drive: TODO_MEASURE`, channel does not switch |
 | O23 | Heater setpoint: measure ten steps at T2p, control direction, ladder design. External measurement Pozzi: source approximately 4.9 V through 2.06 kΩ; levels 1, 5, 10 calculated from voltages | Ladder de-energised, do not order items 16/17 |
+| O24 | Option I/O board Pozzi: does Matteo Pozzi permit a driver for his board in this repository (I²C map, channel assignment)? | no driver code; only this appendix C |
+| O25 | Option I/O board Pozzi: header pinout, I²C addresses, 5 V output current of the board compared with the 5 V budget (section 5.1) | requested from Matteo Pozzi |
+| O26 | Option I/O board Pozzi: mechanical arrangement; the board sits in the original E153 housing, the P4 and the 6.8" display are mounted separately; cable length of I²C and 5 V | to be clarified after measurement B1 |
+| O27 | Option I/O board Pozzi: quiescent current measured on the real board | design value only; measure on the test bench |
+| O28 | Option I/O board Pozzi: roof outputs only after the roof measurement on our vehicle (O6); the command assignment T32b/11 and T32b/12 is a hypothesis | roof outputs not connected |
 
 ## Appendix A: Fallback Newhaven NHD-6.8 with DSI adapter board
 
@@ -319,3 +324,37 @@ Only if the installation space behind the E153 cutout does not allow the 181 mm 
 - Before ordering: have the manufacturer confirm the datasheet with pin assignment, the touch controller with INT, the brightness and the temperature range.
 
 Rejected: Waveshare 6.25" DSI (720 × 1560, approximately 159 × 75 mm; aspect ratio 2.2:1, driver only for Raspberry Pi, original version discontinued), CDTech 5.8" 800 × 320 (TN panel), bar displays 480 × 128 (insufficient resolution).
+
+## Appendix C: Option – I/O board by M. Pozzi instead of the Sequent cards
+
+Status 22 December 2026. Under evaluation, not decided. Matteo Pozzi (Vicenza) is developing an I/O board
+for the same E153 replacement. He offered to send a board of version v0.3 (email of 22 December 2026).
+Details of his design were shared privately and are not documented here. This appendix records only
+what is needed to evaluate the option. Source: his statements; nothing is checked by us.
+
+**Properties relevant for this project:**
+
+| Topic | Statement (Matteo Pozzi, 22 December 2026) | Consequence for this project |
+| --- | --- | --- |
+| Vehicle connection | Plugs into the three VW connectors T32b, T6ap and T2p. The original wiring harness stays unchanged; the original E153 can be refitted | Mating connectors, MQS contacts and breakout (items 18–23) are not needed |
+| Pins | Every wired pin of the three connectors, from v0.3 including the roof lines T32b/11, /12, /14 and /15 | Covers the channel assignment of chapter 4 |
+| Controller | No microcontroller of its own. All functions are reached via I²C at 3.3 V | The P4 can be the only master, as required in chapter 0. A driver behind `hal_io_t` is needed; the logic is unchanged (CLAUDE.md, Code) |
+| Supply | Generates 5 V from 12 V and can supply the controller through its header | Check against the 5 V budget (section 5.1) and against item 12 (O25) |
+| Outputs | Protected high-side switches for fridge, S+ and roof; all outputs off at power-up and after a watchdog reset | Matches the external measurement of T32b/10 (relay coil 74 Ω, approximately 160 mA). Release rules S1–S11 stay in our firmware |
+| Heater setpoint | From v0.3 a floating ladder of precision resistors between T2p/1 and T2p/2, switched by relays | Same principle as our design (items 14, 16, 17) |
+| Size | 159.5 × 52 mm, same as the original E153 printed circuit board; fits into the original housing | Mechanical arrangement with the 6.8" display open (O26) |
+| Quiescent current | Design value only, not measured | O27 |
+
+**Items of the bill of materials that the board would replace:** 11, 13, 14, 16, 17, 18, 19, 20, 21,
+22, 23, 41, 43 and 44, together CHF 554.50 in the current budget. Items 12 and 28 to 30 (5 V converter,
+fuse, protection) remain to be checked against the board. The price of the board is not known yet.
+
+**Conditions before a decision:**
+1. Matteo Pozzi permits a driver for his board in this public repository (O24).
+2. Header pinout and I²C map are available (O25).
+3. The roof is measured on our vehicle with the original E153 (O6). The roof outputs of the board are connected only after that (O28).
+4. Quiescent current measured on a real board (O27).
+5. Price and delivery of the board are known.
+
+Until then the Sequent configuration of chapters 3 and 4 applies. No device code for the board is written
+before it is on the bench (CLAUDE.md, Workflow).
