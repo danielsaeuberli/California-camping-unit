@@ -13,15 +13,15 @@ Start with `CLAUDE.md`, `docs/SOFTWARE_SPEC.md`, `docs/HARDWARE.md`. Open work: 
 
 ## Open measurements on the vehicle
 
-Nothing switches in the real profile until these are measured. **No value has been measured on our
-vehicle yet.** Details and blank fields: [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
+Nothing switches in the real profile until these are measured. **No pin value has been measured on our
+vehicle yet**; first raw readings of the diagnostic menu are in [`docs/measurements/2026-12-22/`](docs/measurements/2026-12-22/). Details and blank fields: [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 Pins: T32b = 32-pin, T6ap = 6-pin, T2p = 2-pin at the E153.
 
 | Function | Pins | Still missing | External hint (one other vehicle) |
 | --- | --- | --- | --- |
 | Fridge | T32b/10, /9, /7–8 | Demand output level and current (off, on, cooling); diagnostic line D; G817 curve (3+ points); switching temperatures per level | T32b/10 drives a 74 Ω relay coil, approximately 160 mA; G817 one point |
 | Heater | T2p, T6ap/2–3 | Setpoint resistance for all ten levels; which pin is S+ and which the operating indication; S+ current; temperature per level | T6ap/3 = S+; levels 1, 5, 10 calculated from voltages |
-| Roof | T32b/11, /12, /14, /15 | Command level and polarity; feedback truth table in all four states; pump run-on time | none (manual roof) |
+| Roof | T32b/11, /12, /14, /15 | Command level and polarity; feedback truth table in all four states; pump run-on time. One roof sensor on our vehicle is defective and must be repaired first | none (manual roof) |
 | Vehicle | T32b/3, /27–30, T6ap/4 | Speed pulses per km; 86s, D+, 15a; which 58d line is fitted | none |
 | Tanks, sensors | T32b/16–21, /25–26 | G120 per level, G126 switching direction, G249 curve, shunt N162 value and sign | G120 four levels, G126 two values, G249 one point |
 

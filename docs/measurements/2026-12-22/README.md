@@ -1,0 +1,121 @@
+# Measurement record 22 December 2026: diagnostic menu of the original E153
+
+Evidence class M (measured on our vehicle). Raw values only. The assignment of the menu fields to pins
+and functions is not known; every interpretation in section 4 is a hypothesis (H).
+
+## 1. Header
+
+| Item | Value |
+| --- | --- |
+| Date | 22 December 2026, time not recorded |
+| Vehicle | VW T6 California, VIN …7HZJ…, MY 2018, first registration 20 November 2018 |
+| Control panel E153 | part number 7E7 906 453 C, software 10.03 (shown in the menu, photos 07 and 08) |
+| Measuring instrument | none; values read from the display of the original E153 and photographed |
+| Method | hidden diagnostic menu, "Hardware List" page |
+| Original E153 connected | yes |
+| Engine | photos 01 to 06: running, therefore terminal 15 on (statement Daniel). Photo 09: engine off, ignition on (statement Daniel) |
+| Ambient temperature | not recorded |
+| Roof | state not recorded. Daniel reports that one roof sensor is defective; which sensor is not recorded |
+| Fridge | state not recorded |
+| Mains connection | not recorded |
+
+## 2. Fields shown
+
+The "Hardware List" page on our E153 shows more fields than reported by M. Pozzi (AN0 to AN5):
+AN0 to AN9, Ub, I, PortF, PortH, Shft1, Shft2. Ub is shown with two decimals, I with one or two decimals
+and a unit character that is hard to read, PortF, PortH, Shft1 and Shft2 as two hexadecimal digits.
+
+## 3. Readings
+
+Photos 01 to 05: heater on, level 2 (statement Daniel). Photo 06: heater switched off, possibly in
+after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. Photo 11: fridge on level 3, heater off (heater key lit red, fridge symbol lit orange), engine state not recorded. The fridge was switched on just before the photo (statement Daniel); whether the compressor was running is not recorded. Photos 12 to 15 (taken in this order, engine off, heater off): fridge off (snowflake lit red), fridge on (snowflake lit orange), fridge on, fridge on two minutes later. Photo 16: fridge switched off again; the compressor stops immediately when the fridge is switched off (statement Daniel). Photo 17: fridge switched on again; the compressor starts immediately (statement Daniel). Time from the file name of the original photo: 11:46:25. Photo 18: one minute later (11:47:26), fridge still on, compressor running. Photo 19: two minutes after photo 17 (11:48:09), fridge still on, compressor running. Photo 20: four minutes after photo 17, fridge still on (time not in the file name). Photo 21: 11:52:08 (file name), approximately six minutes after photo 17 (statement Daniel: "after 5 mins"), fridge still on. Photo 22: 11:54:18 (file name), approximately eight minutes after photo 17 (statement Daniel: "after 7 mins"), fridge still on. Photo 23: 11:56:16 (file name), approximately ten minutes after photo 17 (statement Daniel: "after 9 mins"), fridge still on. Photo 24: 11:58:18 (file name), approximately twelve minutes after photo 17, fridge still on. A blurred photo taken at 11:57:44 was not readable and is not included. For photo 24 Daniel read AN5 and AN9 directly from the display: AN5 115, AN9 255 (the photo suggested 245, a misreading). Later, without a photo and without a recorded time, Daniel read AN5 = 116 directly from the display (fridge still on; compressor state not recorded). Photo 25: 12:00:20 (file name), approximately fourteen minutes after the compressor started (statement Daniel: "14 mins"), fridge still on; AN5 middle digit not readable on the photo (1?7; consistent with 117 after the direct reading of 116). Photo 26: 12:01:11 (file name; statement Daniel "after 16 mins"), fridge still on; AN5 1?8 (consistent with 118), Ub back at 13.20. Photo 27: approximately five minutes after photo 26, compressor running (statement Daniel; according to Daniel it ran continuously from photo 17 on); ignition switched off between photos 26 and 27 (statement Daniel). Photo 28: 12:07:06 (file name), engine started again (statement Daniel), fridge on. AN5 read directly by Daniel: 125 at photo 28, 128 one minute later (no photo); compressor state not recorded. Daniel then reported: "AN5 increases with temp dropping". No thermometer was used; the statement is an inference from the compressor running (statement Daniel: "comp running", no thermometer). Photo 29: a few minutes after photo 28 (statement Daniel), engine running, fridge on; AN5 131 (photo reading). Photo 30: a few minutes after photo 29, same state; AN5 136 (photo reading, middle digit not certain). Fridge on its maximum setting in photos 16 to 24 (statement Daniel). Whether the rotary knob was touched between photos 17 and 19 is not recorded. The
+order of photos 01 to 05 relative to the switching of the heater and to starting the engine is not recorded. Values marked "?" are hard to read on the photo.
+
+| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded | off; fridge level 3 | off; fridge off | off; fridge on | off; fridge on | off; fridge on, +2 min | off; fridge off, compressor off | off; fridge on, compressor on | off; fridge on (max), compressor on, +1 min | off; fridge on (max), compressor on, +2 min | off; fridge on (max), compressor on, +4 min | off; fridge on (max), compressor on, 11:52:08 | off; fridge on (max), compressor on, 11:54:18 | off; fridge on (max), compressor on, 11:56:16 | off; fridge on (max), compressor on, 11:58:18 | off; fridge on (max), 12:00:20, compressor state not recorded | off; fridge on (max), 12:01:11, compressor state not recorded | off; fridge on (max), compressor running again; about 5 min after photo 26 | off; fridge on (max); engine running again, 12:07:06 | off; fridge on (max); engine running, a few minutes after photo 28 | off; fridge on (max); engine running, a few minutes after photo 29 |
+| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 | 211 | 210 | 210 | 210 | 209 | 209 | 209 | 209 | 209 | 209 | 209 | 209 | 208 | 208 | 208 | 209 | 208 | 211 | 212 | 212 |
+| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126? | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 |
+| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 | 169 | 170 | 170 | 170 | 170 | 169 | 169 | 169 | 169 | 170 | 170 | 170 | 170 | 170 | 170 | 170 | 171 | 171 | 170 | 169 |
+| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 | 213? | 213 | 212? | 212 | 212? | 212 | 212 | 212 | 213 | 213? | 212 | 213 | 212 | 212 | 212 | 212 | 212 | 213 | 212 | 212 |
+| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 | 213? | 213 | 214 | 214 | 214 | 213 | 214 | 214 | 213 | 213 | 214 | 213 | 214 | 214 | 213 | 213 | 213 | 213 | 214 | 214 |
+| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 | 185 | 185 | 185 | 185 | 185 | 186 | 186 | 183? | 182? | 183 or 188 | 183? | 181? | 1?3 | 115 (read directly) | 1?7 | 1?8 | 122? | 125 (read directly) | 131? | 136? |
+| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 | 104? | 104 | 103 | 103 | 103 | 104 | 103 | 103 | 103 | 103 | 103 | 103 | 103 | 103 | 103 | 103 | 102 | 104 | 104 | 104 |
+| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | **0** | 255 | 255 | 255 |
+| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 (read directly) | 255 | 255 | **0** | 255 | 255 | 255 |
+| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.30 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 | 13.10 | 13.10 | 13.10 | 13.20 | 13.10 | 13.30 | 13.40 | 13.40 |
+| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | 0.2A? (no minus sign) | 0.2A? | 0.2A? |
+| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 | 42 | 42 | 42 | 42 | 52 | 52 | 52 | 52 | 42 | 52 | 52 | 42 | 42 | 42 | 42 | 42 | 52 | 52 | 42 | 52 |
+| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 | 33? | 22? | 22? | 22? | 33? | 33? | 33? | 33? | ?3 | 33? | 33? | 22 | 22? | 22? | 22? | 22? | 33 | 33 | 22? | 33 |
+| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | **?D** (0D?) | 8D | 8D | 8D |
+| Shft2 | FF | FF | FF | FF | FF | FD | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | ED | **E5** | FD | FD | FD |
+
+### Fault memory
+
+The diagnostic menu also has a page "DIAGNOSTIC CODES" (photo 10). It shows the entry `1000` and the
+instruction "ERASE: PRESS ESC 5S". The fault memory was not erased. The back key did not erase it when pressed (duration not recorded). Forum: erase by pressing the centre of the rotary knob, or hold the back key and press the rotary knob for 5 s; then switch the panel off with the I/O key, wait 30 s, switch on. Not checked. Engine and ignition state for this
+photo not recorded.
+
+## 4. Observations and hypotheses
+
+| Observation | Hypothesis (H) | Check |
+| --- | --- | --- |
+| Shft2 changes from FF to FD (bit 1) when the heater is switched off; nothing else changes | Shft1/Shft2 are the output shift registers of the E153; Shft2 bit 1 is the heater S+ output or follows it | switch the heater on and off several times; back-probe T6ap/3 at the same time |
+| PortF changes from 52 to 42 (bit 4) and PortH possibly from 33 to 22 between photo 01 and photo 02 | input change; cause unknown, because the action between the photos is not recorded | repeat with one action per photo |
+| Ub = 13.40 with the engine running | Ub is the supply voltage at T6ap/1 in volts | compare with a multimeter at T6ap/1 |
+| Photo 09 (engine off): I = -0.2 with a minus sign; photos 02 to 06 (engine running): 0.2 without sign | I is the current through the shunt N162 (discharge negative) | compare with the Victron battery monitor at the same time |
+| Photo 09 (engine off): PortF 52, PortH 33; photos 02 to 06 (engine running): PortF 42, PortH 22. Photo 01 shows the same port values as photo 09 | PortF bit 4 and PortH bits 0 and 4 are vehicle inputs that depend on the engine running (D+ or 86s/15a); photo 01 may have been taken before the engine was started | start and stop the engine with nothing else changed |
+| Shft2: FF heater on, FD heater off, ED engine off (bit 4 also clear) | bit 4 of Shft2 is an output that the E153 switches with the engine running (for example the charging release) | same as above |
+| Fault memory shows `1000` | roof fault: the first digit 1 is the roof group in the code table of the VW California Club thread "Control Panel Diagnostics" (WelshGas, 29 October 2019). Code 1000 itself is not in that table (listed: 1001, 1010, 1100, 1101, 1110, 1111). A separate thread "Roof code 1000" reports the code with a roof that refuses to operate; meaning not confirmed there. Consistent with the defective roof sensor | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
+| Photo 11 (fridge level 3): PortF 42 although the engine is off (photo 09: 52) | PortF bit 4 clears when the fridge is switched on (one event). The earlier hypothesis "PortF bit 4 depends on the engine" is withdrawn | switch the fridge on and off with the engine off, nothing else changed |
+| Photo 11: Shft1 and Shft2 unchanged against photo 09 | the fridge demand output T32b/10 is not in Shft1/Shft2, or it is a separate output not shown on this page | same as above |
+| Photos 12 to 15: PortF 42 with the fridge off and directly after switching on; 52 two minutes after switching on. PortH changes together with it (22 / 33). In photos 09 and 11 the opposite direction was seen (52 before, 42 directly after switching on) | PortF bit 4 and PortH bits 0 and 4 do not follow the fridge switch state directly | timed series: fridge on, photo every 30 s for 5 min with time stamp, note when the compressor can be heard; the same with the fridge off |
+| Photo 16 (fridge off, compressor off): PortF 52, PortH 33; photo 12 (fridge off, compressor off): PortF 42, PortH 22 | the bits follow neither the fridge, nor the compressor, nor the engine. Working hypothesis: they are the two phase lines of the rotary knob encoder (both lines equal at a detent, so the value depends on the knob position reached while navigating to the page). Alternative: a door contact or another input changed between the photos | on the "Hardware List" page, turn the knob by one detent (if the page stays open) or leave and re-enter the page, photograph each time without any other change |
+| Photos 16 and 17: fridge off with compressor off, then fridge on with compressor running. No field on the page changes (AN0 to AN9 within ±1, PortF, PortH, Shft1, Shft2, I identical) | the fridge demand output T32b/10 is not shown on this page (not in Shft1/Shft2), and the compressor state is not read back by the E153 on any field of this page | back-probe T32b/10 against T32b/31 with the fridge off and on |
+| AN5 186 (photos 16, 17), then 183 (photo 18, +1 min), 182 (photo 19, +2 min), 183 or 188 (photo 20, +4 min), 183 (photo 21, approximately +6 min), 181 (photo 22, approximately +8 min, middle digit not certain), 1?3 (photo 23, approximately +10 min) and 115 (photo 24, approximately +12 min, read directly from the display by Daniel) after the compressor started; all other analog values within ±1. On the photographed display the digits 3 and 8 cannot be told apart reliably, so the photo readings of photos 18 to 23 are uncertain; given the direct reading of 115 after twelve minutes, their middle digits were probably misread (the values were likely lower) | AN5 is very probably the fridge temperature sensor G817 (T32b/7–8), matching the unverified forum assignment "AN5 = fridge NTC". The value 186 is clearly readable on the enlarged photos 02 and 16, so it was displayed. Hypothesis (Daniel): 186 is an old value that the E153 holds while the fridge is off or has just been switched on; the actual sensor value appears later. AN5 is then 185 to 186 with the fridge off (photos 01 to 16) and rises from 115 to 131 while the fridge cools with the compressor running continuously, so the raw value rises when colder. Not confirmed: when and why the displayed value changes from 18x to the 11x range is unknown, and there is no thermometer reading | switch the fridge off and observe whether AN5 returns to approximately 186 at once or slowly; record AN5 next to a thermometer in the fridge at three or more temperatures |
+| I stays at -0.2 with the compressor running (photo 17), although a running compressor draws several amperes | I is not the current of the living-area battery including the fridge, or the fridge is supplied past the measuring point. The hypothesis "I = current through the shunt N162" is weakened | compare with the Victron battery monitor while switching the fridge |
+| Photo 19: PortF changes from 52 to 42 between photos 18 and 19 with the fridge on and nothing else reported changed; PortH first digit not readable | if the knob was not touched, the encoder hypothesis is withdrawn and PortF bit 4 is a signal that changes by itself (periodic or event driven) | ask Daniel whether the knob was touched; timed series without touching the knob |
+| After the minimum of 115 (approximately 12 min), AN5 rises slowly: 116, 117?, 118? (photos 25, 26), approximately 122 (photo 27), 125, 128 (direct readings), 131 (photo 29), 136 (photo 30); Ub rises from 13.10 to 13.20 in photo 26 | according to Daniel the compressor ran continuously from photo 17 on, so a thermostat cycle (switch-off near 115, switch-on near 122) is not supported. With the hypothesis above, the rise is the fridge cooling down | as above |
+| Photo 27: AN8 and AN9 change from 255 to 0; Shft1 from 8D to ?D (first digit not readable, probably 0D: bit 7 cleared); Shft2 from ED to E5 (bit 3 cleared) | The ignition was switched off between photos 26 and 27 (statement Daniel). AN8 = AN9 = 0 with ignition off matches the external report. Hypothesis: AN8/AN9 are the roof feedback lines T32b/14–15, unpowered without terminal 15 (J768 off); Shft1 bit 7 and Shft2 bit 3 are outputs that the E153 switches off with terminal 15 (for example the roof enable). One switching event; the photo was also taken with the compressor running, so the cause of the register changes is not separated | switch the ignition on and off with nothing else changed, photo each time |
+| Photo 28 (engine running again): AN8 = AN9 = 255, Shft1 8D, Shft2 FD, I without minus sign, Ub 13.30 | second event for each: AN8/AN9 return to 255 and Shft1 bit 7 / Shft2 bit 3 return with terminal 15; Shft2 bit 4 is set with the engine running (FD) and clear with the engine off (ED), as in photos 06 and 09; the sign of I follows charging (engine running) and discharging (engine off). Supports "Shft2 bit 4 = engine-dependent output" and "I = a battery current with sign"; the fridge compressor not changing I (photo 17) is still unexplained | |
+| AN6 105 (photos 01 to 09), 104 (photo 11 and 12), 103 (photos 13 to 15); AN0 213 to 209 over the session | slowly changing temperature inputs | record next to known temperatures |
+| Ub 13.40 (photo 09), 13.30 (photo 11), 13.20 (photos 12 to 22), 13.10 (photos 23 and 24, compressor running for ten minutes and longer) with the engine off | battery voltage decaying after the engine stopped | read Ub again after 30 min |
+| Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
+| AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
+| AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
+| AN0 to AN5 stable within ±1 count | tank and temperature inputs (assignment unknown) | change one sensor state at a time (fill or drain a tank, heat the fridge sensor) |
+
+None of these values is transferred to the profile.
+
+## 5. Photos
+
+| File | Content |
+| --- | --- |
+| `01_menu_heater_on_a.jpg` to `05_menu_heater_on_e.jpg` | "Hardware List", heater on, level 2 |
+| `06_menu_heater_off.jpg` | "Hardware List", heater off, possibly after-run |
+| `07_part_number.jpg` | part number 7E7 906 453 C |
+| `08_software_version.jpg` | software 10.03 |
+| `09_menu_engine_off_ignition_on.jpg` | "Hardware List", engine off, ignition on |
+| `10_diagnostic_codes.jpg` | "DIAGNOSTIC CODES", entry 1000 |
+| `11_menu_fridge_level3.jpg` | "Hardware List", fridge level 3, heater off |
+| `12_menu_fridge_off.jpg` | "Hardware List", fridge off |
+| `13_menu_fridge_on.jpg`, `14_menu_fridge_on_b.jpg` | "Hardware List", fridge on, directly after switching on |
+| `15_menu_fridge_on_after_2min.jpg` | "Hardware List", fridge on, two minutes later |
+| `16_menu_fridge_off_compressor_off.jpg` | "Hardware List", fridge off, compressor off |
+| `17_menu_fridge_on_compressor_on.jpg` | "Hardware List", fridge on, compressor running |
+| `18_menu_fridge_on_after_1min.jpg` | "Hardware List", fridge on, compressor running, one minute later |
+| `19_menu_fridge_on_after_2min.jpg` | "Hardware List", fridge on, compressor running, two minutes later |
+| `20_menu_fridge_on_after_4min.jpg` | "Hardware List", fridge on, four minutes later |
+| `21_menu_fridge_on_after_5min.jpg` | "Hardware List", fridge on, 11:52:08 |
+| `22_menu_fridge_on_after_8min.jpg` | "Hardware List", fridge on, 11:54:18 |
+| `23_menu_fridge_on_after_10min.jpg` | "Hardware List", fridge on, 11:56:16 |
+| `24_menu_fridge_on_after_12min.jpg` | "Hardware List", fridge on, 11:58:18 |
+| `25_menu_fridge_on_1200.jpg` | "Hardware List", fridge on, 12:00:20 |
+| `26_menu_fridge_on_1201.jpg` | "Hardware List", fridge on, 12:01:11 |
+| `27_menu_compressor_restarted.jpg` | "Hardware List", ignition off, compressor running, AN8/AN9 = 0 |
+| `28_menu_engine_running_again.jpg` | "Hardware List", engine running again, 12:07:06 |
+| `29_menu_engine_running_fridge_on.jpg` | "Hardware List", engine running, fridge on, a few minutes after photo 28 |
+| `30_menu_engine_running_fridge_on_b.jpg` | "Hardware List", engine running, fridge on, a few minutes after photo 29 |
+
+Metadata was removed from the photos before they were added to the repository.
