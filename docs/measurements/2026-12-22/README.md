@@ -111,6 +111,7 @@ None of these values is transferred to the profile.
 | 30 min after the switch-on at 23:31 | 135 | +5 °C display, just changed from +6 °C; approximately +5.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:01 (23 December 2026 if after midnight) |
 | 33 min after the switch-on at 23:31 | 138 | +4 °C display, just changed from +5 °C; approximately +4.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:04 on 23 December 2026 |
 | 33 min after the switch-on at 23:31 | 139 | +4 °C display (between flips; approximately +4.5 °C to +3.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; not a flip point | approximately 00:04 on 23 December 2026 |
+| 42 min after the switch-on at 23:31 | 144 | +2 °C display (not a flip; approximately +1.5 °C to +2.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; check point, not used in the fits | approximately 00:13 on 23 December 2026 |
 
 Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
@@ -204,6 +205,33 @@ Findings:
 - The curve relates the E153 raw value AN5 to the air temperature in the middle of the compartment.
   It is evidence for the E153 and for the method; it does not go into `curves.g817`, because the
   firmware measures G817 with its own hardware.
+
+### 5.3 Separate lines for warming and cooling (suggestion Daniel)
+
+Fitted separately, each direction lies on a straight line with a much smaller scatter than the common
+line of section 5.2:
+
+| Direction | Points | Formula | Scatter (RMS) |
+| --- | --- | --- | --- |
+| Warming (fridge off) | 8 | T [°C] ≈ 54.11 − 0.3527 × AN5 | 0.27 °C |
+| Cooling (fridge on, maximum) | 7 | T [°C] ≈ 57.85 − 0.3873 × AN5 | 0.09 °C |
+| Both (section 5.2) | 15 | T [°C] ≈ 55.61 − 0.3671 × AN5 | 0.55 °C |
+
+| AN5 | 149 | 144 | 135 | 125 | 116 |
+| --- | --- | --- | --- | --- | --- |
+| Warming line [°C] | 1.6 | 3.3 | 6.5 | 10.0 | 13.2 |
+| Cooling line [°C] | 0.1 | 2.1 | 5.6 | 9.4 | 12.9 |
+| Difference [°C] | 1.5 | 1.2 | 0.9 | 0.6 | 0.3 |
+
+Check after the end of the measurement: AN5 144 while cooling, thermometer display +2 °C (not a flip,
+therefore +1.5 °C to +2.5 °C). The cooling line gives +2.1 °C, the common line +2.8 °C.
+
+Interpretation (hypothesis): G817 and the air in the middle of the compartment do not change temperature
+at the same rate. While cooling, the air at a given AN5 is colder than while warming, by up to
+approximately 1.5 °C near 0 °C. The common line lies between the two and is the best estimate when the
+fridge is in a steady state. A display can choose the line by the state of the request (cooling line
+while the compressor is requested, warming line otherwise); whether that is worth the complexity is
+decided when the firmware curve for G817 is measured.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
