@@ -131,6 +131,33 @@ Thermometer resolution (statement Daniel): the display shows whole degrees and r
 
 The points cover approximately −5 °C to +14 °C only. The coldest point should be repeated with the thermometer settled for several minutes, so that its temperature is known to ±1 °C. Points up to approximately +20 °C are required before a value goes into `curves.g817` in the profile.
 
+### 5.1 Fitted curve (hypothesis, not in the profile)
+
+Fit over the ten points from 0 °C to approximately +13.5 °C (without the uncertain coldest point and
+without 119 at +13 °C, which was read while the sensor was still catching up after the lid had been open):
+
+    T [°C] ≈ 57.2 − 0.377 × AN5      (residual 0.56 °C RMS, at most 1.0 °C)
+
+| AN5 | 154 | 149 | 138 | 125 | 116 | 105 |
+| --- | --- | --- | --- | --- | --- | --- |
+| T from the fit | (−0.9) | 1.0 | 5.2 | 10.1 | 13.5 | (17.6) |
+
+Values in brackets are outside the fitted range. A straight line is adequate between 0 °C and +14 °C
+only. It does not hold outside: the coldest point (AN5 154) was −5 °C to −3 °C according to Daniel,
+while the line gives −0.9 °C. This is the expected behaviour of an NTC in a voltage divider: towards
+cold the NTC resistance rises and one count corresponds to more degrees. A model of a 10 kΩ NTC on the
+ground side of a divider with a fixed resistor and an 8-bit converter (best fit B ≈ 2900, fixed
+resistor ≈ 17 kΩ) fits worse (2.4 counts RMS) than the straight line; the B value of 3950 reported by
+M. Pozzi fits even worse. The reference voltage and the circuit of the E153 input are unknown, so this
+model is not used.
+
+Test planned by Daniel (announced at 23:31): fridge on maximum, read AN5 when the thermometer reaches
++10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C.
+
+The curve applies to the E153 converter only. The firmware reads G817 with its own hardware; there the
+characteristic curve is measured as resistance against temperature, and these AN5 values do not go into
+`curves.g817`.
+
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
 AN5 has no physical unit. It is presumably the result of the analog-to-digital converter of the E153.
