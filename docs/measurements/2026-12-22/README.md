@@ -98,6 +98,7 @@ None of these values is transferred to the profile.
 | 22 December 2026, approximately 20:45 | 146 | +3 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
 | 22 December 2026, approximately 20:48 | 145 | +3 °C | not recorded | not recorded | not recorded | direct reading, statement Daniel |
 | 22 December 2026, approximately 20:55 | 147 | +1 °C | not recorded | on (switched on again at 20:49), cooling | not recorded | direct reading, statement Daniel |
+| 22 December 2026, approximately 20:58 | 149 | 0 °C | not recorded | on, cooling | not recorded | direct reading, statement Daniel |
 
 The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. Photo 32 (approximately 20:10, fridge on) shows AN5 = 151; Daniel confirms 154 as the value belonging to the thermometer reading of −3 °C, so the calibration table holds only that point.
 
@@ -105,8 +106,13 @@ Hypothesis (Daniel, after the switch-off): the E153 reads the sensor G817 only w
 
 The points at 147, 146 and 145 were read after the switch-off at 20:13 (fridge state at each reading not stated). The fridge was switched on again at approximately 20:49 (statement Daniel), to record a point at 0 °C while it cools.
 
-One point is not a characteristic curve. Three or more points across the range are required before a
-value goes into `curves.g817` in the profile.
+The same AN5 value was read at different thermometer temperatures while warming and while cooling
+(147 at +2 °C warming, 147 at +1 °C cooling). The thermometer and the sensor G817 are not at the same
+place and do not follow the fridge at the same speed. Readings in both directions at the same
+temperature are needed to separate this lag from the characteristic.
+
+The points cover −3 °C to +3 °C only. Points over the full operating range (approximately −5 °C to
++20 °C) are required before a value goes into `curves.g817` in the profile.
 
 ## 6. Interpretation of the AN5 raw value (hypothesis)
 
