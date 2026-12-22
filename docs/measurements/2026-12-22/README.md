@@ -28,28 +28,28 @@ and a unit character that is hard to read, PortF, PortH, Shft1 and Shft2 as two 
 ## 3. Readings
 
 Photos 01 to 05: heater on, level 2 (statement Daniel). Photo 06: heater switched off, possibly in
-after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. Photo 11: fridge on level 3, heater off (heater key lit red, fridge symbol lit orange), engine state not recorded. The fridge was switched on just before the photo (statement Daniel); whether the compressor was running is not recorded. Photos 12 to 15 (taken in this order, engine off, heater off): fridge off (snowflake lit red), fridge on (snowflake lit orange), fridge on, fridge on two minutes later. The
+after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. Photo 11: fridge on level 3, heater off (heater key lit red, fridge symbol lit orange), engine state not recorded. The fridge was switched on just before the photo (statement Daniel); whether the compressor was running is not recorded. Photos 12 to 15 (taken in this order, engine off, heater off): fridge off (snowflake lit red), fridge on (snowflake lit orange), fridge on, fridge on two minutes later. Photo 16: fridge switched off again; the compressor stops immediately when the fridge is switched off (statement Daniel). The
 order of photos 01 to 05 relative to the switching of the heater and to starting the engine is not recorded. Values marked "?" are hard to read on the photo.
 
-| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 | 11 | 12 | 13 | 14 | 15 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded | off; fridge level 3 | off; fridge off | off; fridge on | off; fridge on | off; fridge on, +2 min |
-| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 | 211 | 210 | 210 | 210 | 209 |
-| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126? | 126 |
-| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 | 169 | 170 | 170 | 170 | 170 |
-| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 | 213? | 213 | 212? | 212 | 212? |
-| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 | 213? | 213 | 214 | 214 | 214 |
-| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 | 185 | 185 | 185 | 185 | 185 |
-| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 | 104? | 104 | 103 | 103 | 103 |
-| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
-| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
-| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.30 | 13.20 | 13.20 | 13.20 | 13.20 |
-| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? |
-| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 | 42 | 42 | 42 | 42 | 52 |
-| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 | 33? | 22? | 22? | 22? | 33? |
-| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
-| Shft2 | FF | FF | FF | FF | FF | FD | ED | ED | ED | ED | ED | ED |
+| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 | 11 | 12 | 13 | 14 | 15 | 16 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded | off; fridge level 3 | off; fridge off | off; fridge on | off; fridge on | off; fridge on, +2 min | off; fridge off, compressor off |
+| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 | 211 | 210 | 210 | 210 | 209 | 209 |
+| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126 | 126? | 126 | 126 |
+| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 | 169 | 170 | 170 | 170 | 170 | 169 |
+| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 | 213? | 213 | 212? | 212 | 212? | 212 |
+| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 | 213? | 213 | 214 | 214 | 214 | 213 |
+| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 | 185 | 185 | 185 | 185 | 185 | 186 |
+| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 | 104? | 104 | 103 | 103 | 103 | 104 |
+| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.30 | 13.20 | 13.20 | 13.20 | 13.20 | 13.20 |
+| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? | -0.2A? |
+| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 | 42 | 42 | 42 | 42 | 52 | 52 |
+| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 | 33? | 22? | 22? | 22? | 33? | 33? |
+| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
+| Shft2 | FF | FF | FF | FF | FF | FD | ED | ED | ED | ED | ED | ED | ED |
 
 ### Fault memory
 
@@ -70,9 +70,10 @@ photo not recorded.
 | Fault memory shows `1000` | roof fault: the first digit 1 is the roof group in the code table of the VW California Club thread "Control Panel Diagnostics" (WelshGas, 29 October 2019). Code 1000 itself is not in that table (listed: 1001, 1010, 1100, 1101, 1110, 1111). A separate thread "Roof code 1000" reports the code with a roof that refuses to operate; meaning not confirmed there. Consistent with the defective roof sensor | read again after the roof sensor is repaired, before erasing; ask M. Pozzi which code his E153 shows |
 | Photo 11 (fridge level 3): PortF 42 although the engine is off (photo 09: 52) | PortF bit 4 clears when the fridge is switched on (one event). The earlier hypothesis "PortF bit 4 depends on the engine" is withdrawn | switch the fridge on and off with the engine off, nothing else changed |
 | Photo 11: Shft1 and Shft2 unchanged against photo 09 | the fridge demand output T32b/10 is not in Shft1/Shft2, or it is a separate output not shown on this page | same as above |
-| Photos 12 to 15: PortF 42 with the fridge off and directly after switching on; 52 two minutes after switching on. PortH changes together with it (22 / 33). In photos 09 and 11 the opposite direction was seen (52 before, 42 directly after switching on) | PortF bit 4 and PortH bits 0 and 4 do not follow the fridge switch state directly. They change with a delay; candidates: compressor running (start delay of the compressor electronics), relay K4 cycling, or a slow periodic signal such as the diagnostic line D | timed series: fridge on, photo every 30 s for 5 min with time stamp, note when the compressor can be heard; the same with the fridge off |
+| Photos 12 to 15: PortF 42 with the fridge off and directly after switching on; 52 two minutes after switching on. PortH changes together with it (22 / 33). In photos 09 and 11 the opposite direction was seen (52 before, 42 directly after switching on) | PortF bit 4 and PortH bits 0 and 4 do not follow the fridge switch state directly | timed series: fridge on, photo every 30 s for 5 min with time stamp, note when the compressor can be heard; the same with the fridge off |
+| Photo 16 (fridge off, compressor off): PortF 52, PortH 33; photo 12 (fridge off, compressor off): PortF 42, PortH 22 | the bits follow neither the fridge, nor the compressor, nor the engine. Working hypothesis: they are the two phase lines of the rotary knob encoder (both lines equal at a detent, so the value depends on the knob position reached while navigating to the page). Alternative: a door contact or another input changed between the photos | on the "Hardware List" page, turn the knob by one detent (if the page stays open) or leave and re-enter the page, photograph each time without any other change |
 | AN6 105 (photos 01 to 09), 104 (photo 11 and 12), 103 (photos 13 to 15); AN0 213 to 209 over the session | slowly changing temperature inputs | record next to known temperatures |
-| Ub 13.40 (photo 09), 13.30 (photo 11), 13.20 (photos 12 to 15) with the engine off | battery voltage decaying after the engine stopped | read Ub again after 30 min |
+| Ub 13.40 (photo 09), 13.30 (photo 11), 13.20 (photos 12 to 16) with the engine off | battery voltage decaying after the engine stopped | read Ub again after 30 min |
 | Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
 | AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
 | AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
@@ -94,5 +95,6 @@ None of these values is transferred to the profile.
 | `12_menu_fridge_off.jpg` | "Hardware List", fridge off |
 | `13_menu_fridge_on.jpg`, `14_menu_fridge_on_b.jpg` | "Hardware List", fridge on, directly after switching on |
 | `15_menu_fridge_on_after_2min.jpg` | "Hardware List", fridge on, two minutes later |
+| `16_menu_fridge_off_compressor_off.jpg` | "Hardware List", fridge off, compressor off |
 
 Metadata was removed from the photos before they were added to the repository.
