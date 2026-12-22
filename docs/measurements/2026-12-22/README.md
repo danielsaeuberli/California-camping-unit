@@ -112,7 +112,7 @@ None of these values is transferred to the profile.
 | 33 min after the switch-on at 23:31 | 138 | +4 °C display, just changed from +5 °C; approximately +4.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 00:04 on 23 December 2026 |
 | 33 min after the switch-on at 23:31 | 139 | +4 °C display (between flips; approximately +4.5 °C to +3.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; not a flip point | approximately 00:04 on 23 December 2026 |
 | 42 min after the switch-on at 23:31 | 144 | +2 °C display (not a flip; approximately +1.5 °C to +2.5 °C) | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; check point, not used in the fits | approximately 00:13 on 23 December 2026 |
-| 45 min after the switch-on at 23:31 | 147 | +1 °C display, just changed from +2 °C; approximately +1.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; check point, not used in the fits | approximately 00:16 on 23 December 2026 |
+| 45 min after the switch-on at 23:31 | 147 | +1 °C display, just changed from +2 °C; approximately +1.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel; calibration point (Daniel), used in the fits of sections 5.2 and 5.3 | approximately 00:16 on 23 December 2026 |
 
 Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
@@ -170,8 +170,8 @@ characteristic curve is measured as resistance against temperature, and these AN
 
 ### 5.2 Final curve (22 and 23 December 2026)
 
-Daniel ended the measurement after the cooling run. The curve below uses 15 points between 0 °C and
-approximately +13.5 °C (8 while warming, 7 while cooling; without 119 at +13 °C, read while the sensor
+Daniel ended the measurement after the cooling run. The curve below uses 16 points between 0 °C and
+approximately +13.5 °C (8 while warming, 8 while cooling, including the check point AN5 147 at the +2/+1 °C flip that Daniel asked to be used as a calibration point; without 119 at +13 °C, read while the sensor
 was catching up, and without 139, which is not a display flip) plus the coldest point.
 
 ![AN5 against temperature](an5_curve.svg)
@@ -180,13 +180,13 @@ Curve, in three segments:
 
 | Range of AN5 | Formula | Basis |
 | --- | --- | --- |
-| 149 and below, down to 116 (approximately 0 °C to +13 °C) | T [°C] ≈ 55.61 − 0.3671 × AN5 | fit over 15 points, 0.55 °C RMS, at most 1.0 °C |
+| 149 and below, down to 116 (approximately 0 °C to +13 °C) | T [°C] ≈ 55.74 − 0.3681 × AN5 | fit over 16 points, 0.53 °C RMS, at most 1.0 °C |
 | 149 to 154 (approximately 0 °C to −4 °C) | straight line from (149, +0.9 °C) to (154, −4 °C) | coldest point, its temperature known only to ±1 °C |
 | below 116 and above 154 | the neighbouring segment continued | extrapolated, not measured |
 
 | AN5 | 160 | 154 | 150 | 145 | 140 | 135 | 130 | 125 | 120 | 116 | 110 | 105 | 100 | 97 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| °C | (−10) | −4 | −0.1 | 2.4 | 4.2 | 6.1 | 7.9 | 9.7 | 11.6 | 13.0 | (15.2) | (17.1) | (18.9) | (20) |
+| °C | (−10) | −4 | −0.1 | 2.4 | 4.2 | 6.0 | 7.9 | 9.7 | 11.6 | 13.0 | (15.2) | (17.1) | (18.9) | (20) |
 
 Values in brackets are extrapolated. For +20 °C the curve gives AN5 ≈ 97; the uncertainty there is
 estimated at ±2 °C, because the slope of an NTC divider changes outside the measured range. Below
@@ -215,17 +215,17 @@ line of section 5.2:
 | Direction | Points | Formula | Scatter (RMS) |
 | --- | --- | --- | --- |
 | Warming (fridge off) | 8 | T [°C] ≈ 54.11 − 0.3527 × AN5 | 0.27 °C |
-| Cooling (fridge on, maximum) | 7 | T [°C] ≈ 57.85 − 0.3873 × AN5 | 0.09 °C |
-| Both (section 5.2) | 15 | T [°C] ≈ 55.61 − 0.3671 × AN5 | 0.55 °C |
+| Cooling (fridge on, maximum) | 8 | T [°C] ≈ 56.82 − 0.3793 × AN5 | 0.20 °C |
+| Both (section 5.2) | 16 | T [°C] ≈ 55.74 − 0.3681 × AN5 | 0.53 °C |
 
 | AN5 | 149 | 144 | 135 | 125 | 116 |
 | --- | --- | --- | --- | --- | --- |
 | Warming line [°C] | 1.6 | 3.3 | 6.5 | 10.0 | 13.2 |
-| Cooling line [°C] | 0.1 | 2.1 | 5.6 | 9.4 | 12.9 |
-| Difference [°C] | 1.5 | 1.2 | 0.9 | 0.6 | 0.3 |
+| Cooling line [°C] | 0.3 | 2.2 | 5.6 | 9.4 | 12.8 |
+| Difference [°C] | 1.3 | 1.1 | 0.9 | 0.6 | 0.4 |
 
 Check after the end of the measurement: AN5 144 while cooling, thermometer display +2 °C (not a flip,
-therefore +1.5 °C to +2.5 °C). The cooling line gives +2.1 °C, the common line +2.8 °C. Second check, 45 min after switch-on: AN5 147 at the +2/+1 °C flip (approximately +1.5 °C). The cooling line gives +0.9 °C (0.6 °C too cold), the common line +1.6 °C. Near 0 °C the cooling line is therefore less exact than its scatter of 0.09 °C suggests; its fit points lie between +4.5 °C and +10.5 °C, apart from the two readings of 20:55 and 20:58 that were not taken at a flip.
+therefore +1.5 °C to +2.5 °C). With the lines before the refit below, the cooling line gave +2.1 °C and the common line +2.8 °C; with the refitted lines +2.2 °C and +2.7 °C. Second check, 45 min after switch-on: AN5 147 at the +2/+1 °C flip (approximately +1.5 °C). The cooling line gives +0.9 °C (0.6 °C too cold), the common line +1.6 °C. Near 0 °C the cooling line is therefore less exact than its scatter of 0.09 °C suggests; its fit points lie between +4.5 °C and +10.5 °C, apart from the two readings of 20:55 and 20:58 that were not taken at a flip. At Daniel's request the point is used as a further calibration point; the lines of sections 5.2 and 5.3 above are the fits including it (cooling line before: 57.85 − 0.3873 × AN5, 0.09 °C RMS; common line before: 55.61 − 0.3671 × AN5, 0.55 °C RMS).
 
 Interpretation (hypothesis): G817 and the air in the middle of the compartment do not change temperature
 at the same rate. While cooling, the air at a given AN5 is colder than while warming, by up to
