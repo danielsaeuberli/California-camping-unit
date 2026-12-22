@@ -58,7 +58,7 @@ Assignment of connector T10ba at J604 according to two threads in the TX-Board. 
 ## 5. Fridge (J698) and control unit J1029
 
 - According to the forum, the California fridge contains a Danfoss/Secop **BD35F** (replaces Frigomatic 1E50960). Check the type plate.
-- Speed resistor R1 according to the Secop datasheet (electronics 101N0242/0510/0680; other values for AEO variants):
+- Speed resistor R1 according to the Secop datasheet (electronics 101N0242/0510/0680; other values for AEO variants). The Secop operating instructions of July 2016 (DES.S.100.F2.02) list the same table for 101N0650, the electronics installed in our vehicle (`../measurements/type-plates/README.md`):
 
 | R1 | Speed |
 | --- | --- |
