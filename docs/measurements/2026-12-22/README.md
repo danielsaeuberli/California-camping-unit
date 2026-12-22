@@ -88,7 +88,31 @@ photo not recorded.
 
 None of these values is transferred to the profile.
 
-## 5. Photos
+## 5. Interpretation of the AN5 raw value (hypothesis)
+
+AN5 has no physical unit. It is presumably the result of the analog-to-digital converter of the E153.
+None of the following is confirmed by a measurement.
+
+| Item | Statement | Basis |
+| --- | --- | --- |
+| Range | 0 to 255 (8-bit converter) | AN8 and AN9 show exactly 255 at idle and 0 with the ignition off, which is the full range of an 8-bit converter |
+| Relation to voltage | AN5 ≈ voltage at the input ÷ reference voltage × 255 | usual behaviour of a converter; reference voltage unknown |
+| Example with 5 V reference | one count ≈ 19.6 mV; 115 ≈ 2.25 V, 136 ≈ 2.67 V | assumption of a 5 V reference, not confirmed |
+| Circuit | a fixed resistor in the E153 feeds the NTC G817; the voltage across the NTC is converted | usual circuit for an NTC input; G817 type NTC 10 kΩ (external report M. Pozzi) |
+| Direction | colder → higher NTC resistance → higher voltage → higher AN5, if the NTC is on the ground side of the divider | consistent with the course observed on 22 December 2026 (AN5 rises from 115 to 136 while the fridge cools) |
+
+Converting AN5 to a temperature requires the reference voltage and the value of the fixed resistor,
+both unknown. The single external point (20.7 kΩ at 9 °C) is not sufficient without them.
+
+Two ways to the characteristic curve:
+
+1. Record AN5 together with a thermometer reading in the fridge at three to five temperatures across the
+   range, including the switch-off point. The curve is fitted to these pairs directly; the internal
+   values of the E153 are then not needed.
+2. Measure the voltage between T32b/7 and T32b/8 by back-probing while the E153 shows AN5. This gives
+   the reference voltage and the value of the fixed resistor, and from them the whole curve.
+
+## 6. Photos
 
 | File | Content |
 | --- | --- |
