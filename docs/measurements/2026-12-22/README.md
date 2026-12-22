@@ -93,8 +93,9 @@ None of these values is transferred to the profile.
 | Date, time | AN5 | Temperature | Thermometer, position | Compressor | Fridge setting | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | 22 December 2026, approximately 20:10 | 151 | −3 °C | not recorded | not recorded | maximum | photo 32, statement Daniel |
+| 22 December 2026, approximately 20:15 | 154 | −3 °C | not recorded | off (fridge switched off at 20:13) | off | direct reading, statement Daniel |
 
-The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up.
+The fridge was switched off at approximately 20:13 local time (statement Daniel), to record further points while it warms up. After switching off, AN5 did not jump to approximately 186 but read 154 at −3 °C. The hypothesis "186 is a value held while the fridge is off" is therefore not supported; AN5 follows the sensor with the fridge off. Why 185 to 186 was shown in photos 01 to 17 remains open. The two points at −3 °C differ by 3 counts (thermometer resolution, sensor and thermometer at different places, or lag); this is the present uncertainty of one point.
 
 One point is not a characteristic curve. Three or more points across the range are required before a
 value goes into `curves.g817` in the profile.
