@@ -105,6 +105,7 @@ None of these values is transferred to the profile.
 | 1 h 55 min after the switch-off at 20:59 | 125 | +10 °C display, just changed from +9 °C; approximately +9.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel | 22:54 (time noted by Daniel when the thermometer changed to +10 °C) |
 | 2 h 14 min after the switch-off at 20:59; 8 min after closing the lid | 119 | +13 °C | middle of the fridge compartment, not at G817 | off, warming; lid opened until the thermometer showed +13 °C (approximately 23:05), then closed; read approximately 8 minutes after closing | off | direct reading, statement Daniel | approximately 23:13 |
 | 2 h 30 min after the switch-off at 20:59 | 116 | +14 °C display, just changed from +13 °C; approximately +13.5 °C | middle of the fridge compartment, not at G817 | off, warming, lid closed | off | direct reading, statement Daniel | approximately 23:29 |
+| 18 min after the switch-on at 23:31 | 122 | +10 °C display, just changed from +11 °C; approximately +10.5 °C | middle of the fridge compartment, not at G817 | on (maximum), cooling, lid closed | maximum | direct reading, statement Daniel | approximately 23:49 |
 
 Elapsed time is counted from the last switch-over of the fridge (on or off), because the fridge temperature depends on it and not on the time of day. Switch-overs on 22 December 2026 (statements Daniel): on at 11:46, off at 20:13, on at 20:49, off at 20:59, on (maximum) at approximately 23:31 (time of the message in which Daniel announced it). Clock times are the arrival times of Daniel's messages unless noted otherwise and are kept for reference only.
 
@@ -154,7 +155,7 @@ M. Pozzi fits even worse. The reference voltage and the circuit of the E153 inpu
 model is not used.
 
 Test by Daniel: fridge switched on at maximum at approximately 23:31 (time of the announcement);  read AN5 when the thermometer reaches
-+10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C.
++10 °C and +5 °C while cooling. The fit predicts AN5 ≈ 125 at +10 °C and ≈ 138 at +5 °C. Result at the +11/+10 °C flip while cooling (18 min after switch-on): AN5 122. At the rounding boundary of approximately +10.5 °C the fit gives 123.9, so the reading is 2 counts (approximately 0.7 °C) lower than predicted, within the scatter of the fit. Compared with the +9/+10 °C flip while warming (AN5 125 at approximately +9.5 °C), the difference of 3 counts over approximately 1 °C matches the local slope; no large difference between cooling and warming is visible at this temperature.
 
 The curve applies to the E153 converter only. The firmware reads G817 with its own hardware; there the
 characteristic curve is measured as resistance against temperature, and these AN5 values do not go into
