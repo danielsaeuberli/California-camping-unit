@@ -13,7 +13,7 @@ and functions is not known; every interpretation in section 4 is a hypothesis (H
 | Measuring instrument | none; values read from the display of the original E153 and photographed |
 | Method | hidden diagnostic menu, "Hardware List" page |
 | Original E153 connected | yes |
-| Engine | running, therefore terminal 15 on |
+| Engine | photos 01 to 06: running, therefore terminal 15 on (statement Daniel). Photo 09: engine off, ignition on (statement Daniel) |
 | Ambient temperature | not recorded |
 | Roof | state not recorded. Daniel reports that one roof sensor is defective; which sensor is not recorded |
 | Fridge | state not recorded |
@@ -28,28 +28,28 @@ and a unit character that is hard to read, PortF, PortH, Shft1 and Shft2 as two 
 ## 3. Readings
 
 Photos 01 to 05: heater on, level 2 (statement Daniel). Photo 06: heater switched off, possibly in
-after-run (statement Daniel). The order of photos 01 to 05 relative to the switching of the heater is
-not recorded. Values marked "?" are hard to read on the photo.
+after-run (statement Daniel). Photo 09: engine off, ignition on; heater state not recorded. The
+order of photos 01 to 05 relative to the switching of the heater and to starting the engine is not recorded. Values marked "?" are hard to read on the photo.
 
-| Field | 01 | 02 | 03 | 04 | 05 | 06 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? |
-| AN0 | 212 | 213 | 213 | 212 | 212 | 212 |
-| AN1 | 126? | 126 | 126 | 126 | 126 | 126 |
-| AN2 | 170 | 171 | 170 | 170 | 170 | 171 |
-| AN3 | 213 | 212 | 212 | 213 | 213 | 212 |
-| AN4 | 214 | 214 | 214 | 214 | 213 | 214 |
-| AN5 | 186 | 186 | 186 | 186 | 186 | 186 |
-| AN6 | 105 | 105 | 105 | 105 | 105 | 105 |
-| AN7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| AN8 | 255 | 255 | 255 | 255 | 255 | 255 |
-| AN9 | 255 | 255 | 255 | 255 | 255 | 255 |
-| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 |
-| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? |
-| PortF | 52 | 42 | 42 | 42 | 42 | 42 |
-| PortH | 33? | 22 | 22 | 22 | 22 | 22 |
-| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D |
-| Shft2 | FF | FF | FF | FF | FF | FD |
+| Field | 01 | 02 | 03 | 04 | 05 | 06 | 09 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Heater | on, level 2 | on, level 2 | on, level 2 | on, level 2 | on, level 2 | off, after-run? | not recorded |
+| AN0 | 212 | 213 | 213 | 212 | 212 | 212 | 212 |
+| AN1 | 126? | 126 | 126 | 126 | 126 | 126 | 126 |
+| AN2 | 170 | 171 | 170 | 170 | 170 | 171 | 171 |
+| AN3 | 213 | 212 | 212 | 213 | 213 | 212 | 213 |
+| AN4 | 214 | 214 | 214 | 214 | 213 | 214 | 214 |
+| AN5 | 186 | 186 | 186 | 186 | 186 | 186 | 186 |
+| AN6 | 105 | 105 | 105 | 105 | 105 | 105 | 105 |
+| AN7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| AN8 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| AN9 | 255 | 255 | 255 | 255 | 255 | 255 | 255 |
+| Ub | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 | 13.40 |
+| I | 0.28? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | 0.2A? | -0.2A? |
+| PortF | 52 | 42 | 42 | 42 | 42 | 42 | 52 |
+| PortH | 33? | 22 | 22 | 22 | 22 | 22 | 33 |
+| Shft1 | 8D | 8D | 8D | 8D | 8D | 8D | 8D |
+| Shft2 | FF | FF | FF | FF | FF | FD | ED |
 
 ## 4. Observations and hypotheses
 
@@ -58,6 +58,10 @@ not recorded. Values marked "?" are hard to read on the photo.
 | Shft2 changes from FF to FD (bit 1) when the heater is switched off; nothing else changes | Shft1/Shft2 are the output shift registers of the E153; Shft2 bit 1 is the heater S+ output or follows it | switch the heater on and off several times; back-probe T6ap/3 at the same time |
 | PortF changes from 52 to 42 (bit 4) and PortH possibly from 33 to 22 between photo 01 and photo 02 | input change; cause unknown, because the action between the photos is not recorded | repeat with one action per photo |
 | Ub = 13.40 with the engine running | Ub is the supply voltage at T6ap/1 in volts | compare with a multimeter at T6ap/1 |
+| Photo 09 (engine off): I = -0.2 with a minus sign; photos 02 to 06 (engine running): 0.2 without sign | I is the current through the shunt N162 (discharge negative) | compare with the Victron battery monitor at the same time |
+| Photo 09 (engine off): PortF 52, PortH 33; photos 02 to 06 (engine running): PortF 42, PortH 22. Photo 01 shows the same port values as photo 09 | PortF bit 4 and PortH bits 0 and 4 are vehicle inputs that depend on the engine running (D+ or 86s/15a); photo 01 may have been taken before the engine was started | start and stop the engine with nothing else changed |
+| Shft2: FF heater on, FD heater off, ED engine off (bit 4 also clear) | bit 4 of Shft2 is an output that the E153 switches with the engine running (for example the charging release) | same as above |
+| Ub = 13.40 also with the engine off | surface charge directly after stopping the engine, or charging from mains; mains connection not recorded | read Ub again after 30 min |
 | AN8 = AN9 = 255 | matches the idle value 255 reported by M. Pozzi for the roof feedback; on our vehicle one roof sensor is defective, so the value cannot be assigned to a roof state | repeat after repair, in all four roof states |
 | AN6 = 105 | close to the end-position value 106 to 108 reported by M. Pozzi; function unknown | record AN6 while the roof moves |
 | AN0 to AN5 stable within ±1 count | tank and temperature inputs (assignment unknown) | change one sensor state at a time (fill or drain a tank, heat the fridge sensor) |
@@ -72,5 +76,6 @@ None of these values is transferred to the profile.
 | `06_menu_heater_off.jpg` | "Hardware List", heater off, possibly after-run |
 | `07_part_number.jpg` | part number 7E7 906 453 C |
 | `08_software_version.jpg` | software 10.03 |
+| `09_menu_engine_off_ignition_on.jpg` | "Hardware List", engine off, ignition on |
 
 Metadata was removed from the photos before they were added to the repository.
