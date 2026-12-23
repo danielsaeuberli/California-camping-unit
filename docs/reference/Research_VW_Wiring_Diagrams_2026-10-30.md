@@ -13,6 +13,21 @@ Source: VW "Stromlaufpläne" (wiring diagrams) Nr. 133/2–10 and "Einbauseite" 
 
 Not published: the ten resistance levels at T2p; whether more resistance means warmer or colder; voltage/current at T6ap/3; voltage and behaviour of T6ap/2 during start, heating and run-on. The planned ladder 1750–2179 Ω and the S+ relay to +12 V are therefore not validated. Order the final resistors only after measurement on the original E153.
 
+### Addition 23 December 2026: heater diagram Nr. 62 (temperature sensor G18)
+
+Source: VW wiring diagram K0058981600 "Grundausstattung ab Juni 2015", Nr. 62 "Zusatzluftheizung (7VA), (7VF), (7VG), (7VM), ab Juni 2015", sheets 62/2 to 62/5 (edition 11.2017). Sheets 62/4 and 62/5 show J604 together with E153, so Nr. 62 applies to vehicles with camping equipment. Values only; the diagram itself is licensed and is not stored in the repository.
+
+| Item | Sheet | Content |
+| --- | --- | --- |
+| G18 "Temperaturfühler" (temperature sensor) | 62/2 | two wires 0.22 mm² bl from J604 directly to G18, without a connector in between; not marked as a variant (no asterisk) |
+| T10ba/4 | 62/2 | supply 2.5 mm² rt ← fuse SH11 25 A ← A1 second battery |
+| T10ba/8 | 62/2 | ground 2.5 mm² br → ground point 35 under the front passenger seat |
+| T10ba/3 | 62/2 | diagnosis 0.35 mm² bl/ws → B444 → diagnostic connector U31, T16/7 |
+| T10ba/5, /6 | 62/2 | dosing pump V54 (vehicles without auxiliary water heater) or V386 (with) |
+| T2dh, T2de | 62/2 | glow plug Q9 and combustion air blower V6, on J604 directly |
+
+The legend gives no mounting place for G18 (for comparison, G249 is listed as "am Fahrzeugboden", on the vehicle floor). The short direct 0.22 mm² connection without a connector suggests a sensor close to the heater, but where it measures (heater air intake or cabin) is not stated (H). G18 is connected only to J604, not to E153: the E153 cannot read it, and the interior temperature is not available on the E153 lines. Check: find G18 at the heater under the front passenger seat and see whether it sits in the intake air stream.
+
 ## Fridge J698/J1029
 
 - T32b/10 ge 0.5 mm² → control input T6bj/3
