@@ -240,8 +240,6 @@ Evidence and open points: `docs/FRIDGE.md`. Measurement tasks: `docs/MEASUREMENT
 ### 7.4 Tanks, 7.5 Temperatures, 7.6 Vehicle, 7.7 Energy
 As in version 1.0. Change in 7.6: speed via the edge counter of the SM-I-009, window 1 s, "moving" at or above `speed.moving_min_edges`.
 
----
-
 ### 7.8 Climate with Bluetooth interior sensors (`climate`, planned)
 
 Decision by Daniel, 23 December 2026: interior temperature sensors are received over Bluetooth Low Energy directly by the main processor board (ESP32-C6 of the Viewe board), not through the Cerbo. Status: planned; not part of milestones M1 to M8. Device code only after the hardware is on the bench (CLAUDE.md).
@@ -257,6 +255,8 @@ Background: the heater J604 regulates with its own sensor G18 (wiring diagram Nr
 - **Further uses, once the sensors are available:** night setback and pre-heating by time, frost warning together with G249, condensation warning from the humidity.
 - **Code structure:** the advertisement decoder (bytes in, values with quality out) and the `climate` module are pure C and tested on the host; the scan runs in device code and delivers raw advertisements through the queue.
 - **Power:** scan duty cycle as low as the update interval allows; part of O19.
+
+---
 
 ## 8. Measuring mode (`measure`)
 
