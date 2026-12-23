@@ -284,6 +284,7 @@ Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board accor
 | O28 | Option I/O board Pozzi: roof outputs only after the roof measurement on our vehicle (O6); the command assignment T32b/11 and T32b/12 is a hypothesis | roof outputs not connected |
 | O29 | Bluetooth LE through the ESP32-C6 with the host on the P4 (ESP-Hosted): supported with our ESP-IDF version? Coexistence with WLAN to the Cerbo; additional current while scanning | check on the bench; no BLE code before that |
 | O30 | Interior sensor model: BTHome v2 or Ruuvi format 5, temperature and humidity, battery life, number and mounting positions (living area, roof bed) | none selected, not budgeted |
+| O31 | Presence sensor (proposal Daniel, 23 December 2026): PIR motion or mmWave radar (detects people asleep), received over BLE if available, otherwise wired; position | none selected, not budgeted |
 
 ## Appendix A: Fallback Newhaven NHD-6.8 with DSI adapter board
 
