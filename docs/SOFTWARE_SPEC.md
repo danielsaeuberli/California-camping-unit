@@ -242,6 +242,22 @@ As in version 1.0. Change in 7.6: speed via the edge counter of the SM-I-009, wi
 
 ---
 
+### 7.8 Climate with Bluetooth interior sensors (`climate`, planned)
+
+Decision by Daniel, 23 December 2026: interior temperature sensors are received over Bluetooth Low Energy directly by the main processor board (ESP32-C6 of the Viewe board), not through the Cerbo. Status: planned; not part of milestones M1 to M8. Device code only after the hardware is on the bench (CLAUDE.md).
+
+Background: the heater J604 regulates with its own sensor G18 (wiring diagram Nr. 62/2), which is connected only to J604. The E153 lines carry no interior temperature (`docs/measurements/2026-12-22/README.md`, section 4.1). The unit therefore needs its own interior sensors to regulate the temperature where people are.
+
+- **Reception:** passive BLE advertisements only; no pairing, no connection, nothing is sent to the sensors. The ESP32-P4 has no radio; Bluetooth runs on the ESP32-C6 of the Viewe board, with the host on the P4 (O29).
+- **Formats:** BTHome v2 and Ruuvi data format 5. The sensor model is open (O30). Encrypted BTHome only with the key in the profile.
+- **Profile:** `climate.sensors[]` with address, format and role (for example `living`, `bed`, `outside_check`); no address in the code. `climate.stale_s` and `climate.step_interval_s` in the profile (`TODO_MEASURE` until set).
+- **Quality:** each value carries the time of the last reception. Older than `climate.stale_s`: quality `stale`, display grey, correction off. Sensor battery low: message.
+- **Control (cascade):** the heater keeps its own loop. While the heater is in phase `heating`, `climate` changes the heater level by one step at most every `climate.step_interval_s`, between a lower and an upper level set by the user, so that the selected sensor approaches the target temperature. `climate` never switches the heater on or off; on/off remains a user operation or a schedule set by the user. S7 applies to every level change. Requires O23 (control direction and levels) and `release.heater`.
+- **Fallback:** without a valid sensor value the heater stays at the level set by the user. A failure of Bluetooth or of the sensors changes nothing else.
+- **Further uses, once the sensors are available:** night setback and pre-heating by time, frost warning together with G249, condensation warning from the humidity.
+- **Code structure:** the advertisement decoder (bytes in, values with quality out) and the `climate` module are pure C and tested on the host; the scan runs in device code and delivers raw advertisements through the queue.
+- **Power:** scan duty cycle as low as the update interval allows; part of O19.
+
 ## 8. Measuring mode (`measure`)
 
 As in version 1.0, chapter 8, with these changes:
@@ -346,3 +362,5 @@ M1 and M2 run without hardware and can start immediately.
 | O21 | Fridge: type of compressor electronics, levels T32b/9 and T32b/10, G817 characteristic curve, setpoint range and hysteresis of the E153 | `TODO_MEASURE`, simulation only (`docs/FRIDGE.md`) |
 | O22 | Output type per channel (K1–K4): +12 V, ground, open drain, potential-free contact | `drive: TODO_MEASURE`, channel does not switch |
 | O23 | Heater setpoint: resistance per level, control direction, ladder design | Ladder de-energised (`docs/MEASUREMENTS.md` 2) |
+| O29 | Bluetooth LE on the Viewe board: BLE through the ESP32-C6 with the host on the P4 (ESP-Hosted), coexistence with WLAN to the Cerbo, current with scanning | `climate` without sensors; heater at the user level |
+| O30 | Interior sensor model (BTHome v2 or Ruuvi format 5, temperature and humidity, battery life, number and positions) | none selected |

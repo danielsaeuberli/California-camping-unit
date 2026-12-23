@@ -19,6 +19,7 @@ An ESP32-P4 takes over control, display and the Victron connection. Pi 5, XIAO E
 | Sequent cards | Option under evaluation: I/O board by M. Pozzi instead of the Sequent cards, the relay module and the setpoint ladder (appendix C). Until a decision: remote-mounted as before. Option: plug the SM-H-001 directly onto the Pi-compatible header; back-feeding as with the Pi does not occur, because board and cards are connected to the same permanent supply rail (O20). |
 | Software | ESP-IDF (C), user interface in LVGL based on the template `Camping_Unit_Oberflaeche_v2.html`. `SOFTWARE_SPEC_v1_0.md` must be rewritten. |
 | Network | WLAN (C6) on the access point of the Cerbo for MQTT; Ethernet of the P4 on the LAN port of the camper router for remote access when the router is on. |
+| Interior sensors | Bluetooth LE sensors (temperature, humidity), received by the ESP32-C6 of the Viewe board (decision by Daniel, 23 December 2026; SOFTWARE_SPEC 7.8). Model open (O30), reception to be confirmed on the bench (O29). |
 
 **Consequences:**
 - No dedicated board for the display, provided Viewe solves the supply and the switching off of the backlight without additional lines. FPC1 carries only 3.3 V; the Viewe BSP switches the backlight via GPIO23 and the LCD reset via GPIO22, neither of them on FPC1 (O15).
@@ -281,6 +282,8 @@ Fallback in case of a negative answer: Newhaven NHD-6.8 with adapter board accor
 | O26 | Option I/O board Pozzi: mechanical arrangement; the board sits in the original E153 housing, the P4 and the 6.8" display are mounted separately; cable length of I²C and 5 V | to be clarified after measurement B1 |
 | O27 | Option I/O board Pozzi: quiescent current measured on the real board | design value only; measure on the test bench |
 | O28 | Option I/O board Pozzi: roof outputs only after the roof measurement on our vehicle (O6); the command assignment T32b/11 and T32b/12 is a hypothesis | roof outputs not connected |
+| O29 | Bluetooth LE through the ESP32-C6 with the host on the P4 (ESP-Hosted): supported with our ESP-IDF version? Coexistence with WLAN to the Cerbo; additional current while scanning | check on the bench; no BLE code before that |
+| O30 | Interior sensor model: BTHome v2 or Ruuvi format 5, temperature and humidity, battery life, number and mounting positions (living area, roof bed) | none selected, not budgeted |
 
 ## Appendix A: Fallback Newhaven NHD-6.8 with DSI adapter board
 
